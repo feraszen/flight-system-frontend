@@ -33,3 +33,7 @@ The frontend uses an environment-based API root and appends `/airports`. Develop
 This is a verified compatibility slice of the existing API, not approval of Darrell's final sprint contract. Legacy records have no flight number, scheduled times, status or gates. The UI labels database IDs as `Record #...` and does not invent unavailable fields. There is no date filter or claim of a live airline feed.
 
 The UI does not fabricate records or silently switch to mocks when a request fails. All five management CRUD interfaces remain pending; planned management sections do not count as implemented CRUD.
+
+## Proposed administration design
+
+The five forms in [admin-design.md](admin-design.md) are isolated sample workflows. Field names, statuses and validation rules are proposals for review, not approved DTOs. No administration API writes are implemented.

@@ -6,7 +6,7 @@ React/Vite frontend for the Semester 4 Final Sprint. Owner: Feras; reviewer and 
 
 Implemented: responsive layout; arrivals/departures/admin routes; airport selection; real flight-record retrieval with airport/direction filtering; loading, empty, error/retry and refresh states; runtime response validation; unit/component tests; browser tests; GitHub Actions workflow.
 
-Not implemented: final scheduled-flight contract (flight numbers, timestamps, status and gates), five entity CRUD pages, and AWS deployment. Administration sections are clearly marked Planned. The local read-only React → legacy API → isolated MySQL path has been verified. No mock-data fallback is shipped in the app. Test fixtures are used only in isolated automated tests.
+Administration includes interactive design previews for Airport, Airline, Aircraft, Gate and Flight: forms, search, sample create/edit/delete, relationship validation and reviewable error states. Open `/admin`. Sample changes reset on reload or when leaving administration; they never call the API. Proposed fields await contract approval. Real CRUD persistence, the final scheduled-flight contract and AWS deployment remain pending. The public board continues to use the actual legacy API without a sample-data fallback. See [administration design and test scenarios](docs/admin-design.md).
 
 ## Run locally (Node 24)
 

@@ -58,7 +58,7 @@ describe('application foundation', () => {
     for (const entity of ['Airports', 'Airlines', 'Aircraft', 'Gates', 'Flights']) {
       expect(screen.getByRole('heading', { name: entity })).toBeInTheDocument()
     }
-    expect(screen.getAllByText('Planned')).toHaveLength(5)
+    expect(screen.getAllByText('Design preview')).toHaveLength(5)
   })
 
   it('handles unknown routes with a way back', () => {

@@ -13,3 +13,7 @@ These are planned acceptance checks. Automated fixture-based browser checks are 
 | M07 | Repeat M01/M03/M05 on AWS | Browser/API/DB all function with HTTPS | Pending deployment |
 
 For each manual execution record date, environment, commit, result and evidence. Never use production secrets or personal records in screenshots.
+
+## Administration design preview
+
+Follow [AD-01 through AD-13](admin-design.md). Preview changes are temporary; verify no API requests from administration. Real API persistence tests remain pending contract approval.

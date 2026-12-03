@@ -62,3 +62,7 @@ Days are relative and require the real deadline. Review already completed work i
 ## Definition of done
 
 Small feature branch; meaningful test; clean build; successful CI; teammate review; updated documentation; evidence linked to the task. Retrospectives record an action, owner and due date, without personal blame.
+
+## Administration design checkpoint - 2026-12-03
+
+Card 08: five interactive sample form/table workflows and AD-01 through AD-13 scenarios prepared for review on feature/admin-design-preview. Actual CRUD integration and final contract-compatible fixtures depend on card 05.

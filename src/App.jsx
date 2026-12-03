@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, Route, Routes } from 'react-router-dom'
 import { listAirports, listFlights } from './lib/api'
 import FlightList from './features/flights/FlightList'
+import AdminPreview from './features/admin/AdminPreview'
 
 function FlightBoard({ direction, loadAirports, loadFlights }) {
   const [state, setState] = useState({ status: 'loading', airports: [] })
@@ -48,23 +49,6 @@ function FlightBoard({ direction, loadAirports, loadFlights }) {
   )
 }
 
-function Administration() {
-  const entities = [
-    ['Airports', 'Airport codes, locations and time zones.'],
-    ['Airlines', 'Airline names and identifying codes.'],
-    ['Aircraft', 'Aircraft capacity and airline assignments.'],
-    ['Gates', 'Gates and their airport assignments.'],
-    ['Flights', 'Schedules, routes, gates and flight status.'],
-  ]
-  return <><div className="page-heading"><div><p className="eyebrow">OPERATIONS</p>
-    <h1>Administration</h1><p>Management pages are being prepared for the five project entities.</p></div></div>
-    <section className="admin-list" aria-label="Management scope">
-      {entities.map(([name, description]) => <article className="panel admin-row" key={name}>
-        <div><h2>{name}</h2><p>{description}</p></div><span className="badge">Planned</span>
-      </article>)}
-    </section></>
-}
-
 export default function App({ loadAirports = listAirports, loadFlights = listFlights }) {
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
@@ -80,7 +64,7 @@ export default function App({ loadAirports = listAirports, loadFlights = listFli
       <Routes>
         <Route path="/" element={<FlightBoard direction="arrivals" loadAirports={loadAirports} loadFlights={loadFlights} />} />
         <Route path="/departures" element={<FlightBoard direction="departures" loadAirports={loadAirports} loadFlights={loadFlights} />} />
-        <Route path="/admin" element={<Administration />} />
+        <Route path="/admin/*" element={<AdminPreview />} />
         <Route path="*" element={<section className="panel"><h1>Page not found</h1><Link to="/">Return to arrivals</Link></section>} />
       </Routes>
     </main>
