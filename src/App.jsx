@@ -45,7 +45,7 @@ function FlightBoard({ direction, loadAirports, loadFlights }) {
         {state.status === 'ready' && airport && <div className="airport-picker">
           <label htmlFor="airport">Airport</label>
           <select id="airport" value={String(airport.id)} onChange={(event) => setSelectedId(event.target.value)}>
-            {state.airports.map((item) => <option key={item.id} value={String(item.id)}>{item.code} — {item.name}</option>)}
+            {state.airports.map((item) => <option key={item.id} value={String(item.id)}>{item.iataCode} — {item.name}</option>)}
           </select>
         </div>}
       </section>

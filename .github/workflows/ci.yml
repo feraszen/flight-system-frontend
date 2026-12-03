@@ -65,7 +65,7 @@ jobs:
         run: |
           docker network create skylink-smoke
           docker run --detach --name skylink-api-fixture --network skylink-smoke node:24-alpine \
-            node -e 'require("node:http").createServer((req,res)=>{res.setHeader("Content-Type","application/json");res.end(JSON.stringify([{id:1,code:"YYZ",name:"Toronto Pearson"}]))}).listen(8080,"0.0.0.0")'
+            node -e 'require("node:http").createServer((req,res)=>{res.setHeader("Content-Type","application/json");res.end(JSON.stringify([{id:1,iataCode:"YYZ",name:"Toronto Pearson",city:"Toronto",country:"Canada",timezone:"America/Toronto"}]))}).listen(8080,"0.0.0.0")'
           docker run --detach --name skylink-frontend-smoke --network skylink-smoke \
             --publish 127.0.0.1:8088:8080 --env API_UPSTREAM=http://skylink-api-fixture:8080 skylink-frontend:ci
       - name: Check health, SPA route and API proxy

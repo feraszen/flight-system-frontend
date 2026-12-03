@@ -5,10 +5,12 @@ RUN npm ci
 COPY . .
 ARG VITE_API_BASE_URL=/api
 ENV VITE_API_BASE_URL=${VITE_API_BASE_URL}
+ARG VITE_ADMIN_API_BASE_URL=/api
+ENV VITE_ADMIN_API_BASE_URL=${VITE_ADMIN_API_BASE_URL}
 RUN npm run build
 
 FROM nginxinc/nginx-unprivileged:stable-alpine AS runtime
-ENV API_UPSTREAM=http://host.docker.internal:8080
+ENV API_UPSTREAM=http://host.docker.internal:8081
 COPY --chown=101:101 docker/default.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 8080

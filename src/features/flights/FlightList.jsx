@@ -21,12 +21,14 @@ export default function FlightList({ airport, direction, loadFlights }) {
     setAttempt((value) => value + 1)
   }
 
+  const timeKey = isArrival ? 'scheduledArrival' : 'scheduledDeparture'
   const flights = state.flights.filter((flight) =>
-    (isArrival ? flight.arrivalAirport.id : flight.departureAirport.id) === airport.id)
+    (isArrival ? flight.destinationAirportId : flight.originAirportId) === airport.id)
+    .sort((a, b) => Date.parse(a[timeKey]) - Date.parse(b[timeKey]))
 
-  return <section className="panel flight-panel" aria-label={`${title} at ${airport.code}`}>
+  return <section className="panel flight-panel" aria-label={`${title} at ${airport.iataCode}`}>
     <div className="panel-heading">
-      <div><h2>{airport.code} · {title}</h2><span>{airport.name}</span></div>
+      <div><h2>{airport.iataCode} · {title}</h2><span>{airport.name} · All scheduled times UTC</span></div>
       <button className="secondary-button" disabled={state.status === 'loading'} onClick={refresh}>Refresh flights</button>
     </div>
     <div aria-live="polite">
@@ -40,16 +42,21 @@ export default function FlightList({ airport, direction, loadFlights }) {
         <p>Select another airport or refresh flight information.</p>
       </div>}
       {state.status === 'ready' && flights.length > 0 && <table className="flight-table">
-        <caption className="visually-hidden">{title} at {airport.code}</caption>
-        <thead><tr><th scope="col">Record</th><th scope="col">{isArrival ? 'From' : 'To'}</th>
-          <th scope="col">Airline</th><th scope="col">Aircraft</th></tr></thead>
+        <caption className="visually-hidden">{title} at {airport.iataCode}</caption>
+        <thead><tr><th scope="col">Flight</th><th scope="col">{isArrival ? 'From' : 'To'}</th>
+          <th scope="col">Airline</th><th scope="col">Aircraft</th><th scope="col">Scheduled (UTC)</th><th scope="col">Gate</th><th scope="col">Status</th></tr></thead>
         <tbody>{flights.map((flight) => {
-          const otherAirport = isArrival ? flight.departureAirport : flight.arrivalAirport
+          const otherCode = isArrival ? flight.originAirportCode : flight.destinationAirportCode
+          const gate = isArrival ? flight.arrivalGateNumber : flight.departureGateNumber
+          const scheduled = flight[timeKey]
           return <tr key={flight.id}>
-            <th scope="row" data-label="Record">Record #{flight.id}</th>
-            <td data-label={isArrival ? 'From' : 'To'}><strong>{otherAirport.code}</strong><span>{otherAirport.name}</span></td>
-            <td data-label="Airline">{flight.aircraft.airlineName}</td>
-            <td data-label="Aircraft">{flight.aircraft.type}</td>
+            <th scope="row" data-label="Flight">{flight.flightNumber}</th>
+            <td data-label={isArrival ? 'From' : 'To'}><strong>{otherCode}</strong></td>
+            <td data-label="Airline">{flight.airlineName}</td>
+            <td data-label="Aircraft">{flight.aircraftModel}</td>
+            <td data-label="Scheduled (UTC)"><time dateTime={scheduled}>{new Date(scheduled).toISOString().slice(0, 16).replace('T', ' ')} UTC</time></td>
+            <td data-label="Gate">{gate || 'Unassigned'}</td>
+            <td data-label="Status">{flight.status}</td>
           </tr>
         })}</tbody>
       </table>}

@@ -37,8 +37,8 @@ button { min-height: 2.75rem; padding: .625rem 1rem; background: var(--accent); 
 .flight-message { padding: 1.5rem; }
 .secondary-button { background: white; color: var(--accent); border: 1px solid var(--accent); }
 button:disabled { opacity: .6; cursor: wait; }
-.flight-table { width: 100%; border-collapse: collapse; text-align: left; }
-.flight-table th, .flight-table td { padding: 1rem 1.5rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+.flight-table { width: 100%; border-collapse: collapse; text-align: left; table-layout: fixed; }
+.flight-table th, .flight-table td { padding: 1rem .75rem; border-bottom: 1px solid var(--border); vertical-align: top; overflow-wrap: anywhere; }
 .flight-table thead { background: #f4f7f8; font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; }
 .flight-table th[scope="row"] { white-space: nowrap; font-size: .875rem; }
 .flight-table td span { display: block; font-size: .75rem; color: var(--muted); margin-top: .25rem; }

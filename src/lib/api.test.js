@@ -1,14 +1,15 @@
 import { describe, expect, it, vi } from 'vitest'
 import { createApiClient } from './api'
+import { finalAirports, finalFlights } from '../test/final-flight-fixtures'
 
 describe('airport API boundary', () => {
   it('uses the configured root and forwards cancellation', async () => {
-    const records = [{ id: 1, code: 'YYZ', name: 'Toronto Pearson' }]
+    const records = [finalAirports[0]]
     const fetcher = vi.fn().mockResolvedValue(new Response(JSON.stringify(records)))
     const signal = new AbortController().signal
     await expect(createApiClient('https://example.com/api/', fetcher).listAirports(signal)).resolves.toEqual(records)
     expect(fetcher).toHaveBeenCalledWith('https://example.com/api/airports', {
-      headers: { Accept: 'application/json' }, signal,
+      method: 'GET', headers: { Accept: 'application/json' }, signal,
     })
   })
 
@@ -44,19 +45,18 @@ describe('airport API boundary', () => {
 })
 
 describe('flight API boundary', () => {
-  const airport = { id: 1, code: 'YYZ', name: 'Toronto Pearson' }
-  const flight = { id: 1, departureAirport: airport, arrivalAirport: { ...airport, id: 2, code: 'DXB' }, aircraft: { id: 1, type: 'Boeing 737 MAX', airlineName: 'Air Canada' } }
-  it('reads the verified legacy flight endpoint and forwards cancellation', async () => {
+  const flight = finalFlights[0]
+  it('reads final flight records and forwards cancellation', async () => {
     const fetcher = vi.fn().mockResolvedValue(new Response(JSON.stringify([flight])))
     const signal = new AbortController().signal
     await expect(createApiClient('/api/', fetcher).listFlights(signal)).resolves.toEqual([flight])
-    expect(fetcher).toHaveBeenCalledWith('/api/flights', { headers: { Accept: 'application/json' }, signal })
+    expect(fetcher).toHaveBeenCalledWith('/api/flights', { method: 'GET', headers: { Accept: 'application/json' }, signal })
   })
   it('accepts a real empty flight list', async () => {
     const fetcher = vi.fn().mockResolvedValue(new Response('[]'))
     await expect(createApiClient('/api', fetcher).listFlights()).resolves.toEqual([])
   })
-  it.each([{ content: [] }, [null], [{ ...flight, arrivalAirport: null }], [{ ...flight, aircraft: { id: 1 } }]])('rejects incomplete flight data', async (records) => {
+  it.each([{ content: [] }, [null], [{ ...flight, destinationAirportId: null }], [{ ...flight, aircraftId: '1' }]])('rejects incomplete flight data', async (records) => {
     const fetcher = vi.fn().mockResolvedValue(new Response(JSON.stringify(records)))
     await expect(createApiClient('/api', fetcher).listFlights()).rejects.toThrow('Unexpected flight response')
   })
