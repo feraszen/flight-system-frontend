@@ -58,6 +58,28 @@ In restricted Windows sessions, automatic preview-server teardown can hang after
 - `docs/deployment-handoff.md`: Docker/AWS integration steps and ownership.
 - `docs/evidence/2026-12-02-foundation.md`: verification results and limitations.
 
+## Docker increment
+
+Branch `feature/frontend-docker` is based on the unmerged `feature/frontend-foundation` branch. Review foundation first; the Docker increment should become a separate PR after foundation merges.
+
+```bash
+docker compose config --quiet
+docker compose up --build -d
+docker compose ps
+curl http://localhost:8088/healthz
+curl http://localhost:8088/departures
+curl http://localhost:8088/api/airports
+docker compose logs frontend
+```
+
+Open http://localhost:8088. The image builds Vite with Node 24 and serves the static result with unprivileged NGINX on container port 8080. SPA routes fall back to index.html. Compose binds only localhost port 8088. NGINX forwards `/api/` to the separately running host API at `http://host.docker.internal:8080`; an unavailable API produces a real connection error. The `/healthz` endpoint checks frontend serving, not database availability.
+
+When integrating with Darrell's Compose network, set `API_UPSTREAM` to the confirmed backend service URL, for example `http://api:8080` only if its service is actually named `api`. A proxy needs the server root, without a trailing `/api`; the browser already sends `/api/...`. Do not put credentials into this value. Amplify uses the separately configured HTTPS API URL; it does not run this local NGINX proxy.
+
+`docker compose stop` stops this frontend service. Its configuration does not start or modify MySQL.
+
+Compose configuration validation passed locally. Docker engine calls from the assistant session returned pipe access denied even after Docker Desktop opened, so image build and container execution remain unverified. A separate GitHub Actions job is configured to build and smoke-test health, SPA routing and API proxy using an isolated API fixture. Remote workflow execution remains pending repository creation.
+
 ## Team and Git workflow
 
 Keep frontend and backend in separate repositories. The local implementation branch is `feature/frontend-foundation`. The `flight-system-frontend` branch in the old API/CLI repository is not an independent frontend repository.
