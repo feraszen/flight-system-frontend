@@ -60,6 +60,8 @@ In restricted Windows sessions, automatic preview-server teardown can hang after
 
 ## Docker increment
 
+For a separate local MySQL with newly generated credentials on port 3307, run `bash scripts/start-mysql-dev.sh`, then `bash scripts/start-legacy-api.sh` in another terminal. See [local MySQL instructions](docs/local-mysql.md). Existing host MySQL on port 3306 is preserved.
+
 Branch `feature/frontend-docker` is based on the unmerged `feature/frontend-foundation` branch. Review foundation first; the Docker increment should become a separate PR after foundation merges.
 
 ```bash
