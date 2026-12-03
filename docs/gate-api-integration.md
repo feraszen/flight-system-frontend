@@ -6,7 +6,9 @@ Writable fields: `gateNumber`, `terminal`, `airportId`. Responses also contain `
 
 Create/read/PUT/delete, search, empty/error/retry states and confirmed deletion are implemented. No airports means creation is disabled with a link to airport management. Save errors keep the draft; delete conflicts retain the row. Row actions and confirmation identify airport/terminal/gate, avoiding ambiguity across airports. Referenced gates cannot be reassigned to another airport; the backend rejects this.
 
-## Real-service acceptance — pending
+## Real-service acceptance
+
+December 3: Feras confirmed the requested Gate create/read/update/reload/cancel-delete/delete tests succeeded and then confirmed the demonstration gates were added successfully. Real-service duplicate/reference conflicts and container-restart persistence remain separate follow-up checks. This is manual user evidence, not assistant-executed HTTP capture.
 
 1. Add a disposable gate TEST1, terminal TEST, choosing YYZ from the real dropdown.
 2. Save and reload; verify the gate's airport and terminal persist.
@@ -19,4 +21,4 @@ Create/read/PUT/delete, search, empty/error/retry states and confirmed deletion 
 
 Feras confirmed Aircraft real-service CRUD/reload/cancel-delete tests succeeded in chat, following the disposable-aircraft checklist. This is manual user evidence, not assistant-executed HTTP capture. It does not establish live reference conflicts, container restart persistence or AWS behavior. Airport/Airline acceptance was previously confirmed in the same way.
 
-Gate automated boundary/component and intercepted browser tests cover typed airport IDs, terminal requiredness, CRUD/reload, cancellation and referenced-record rejection. These are frontend evidence; Gate real-service acceptance remains pending Feras execution. Flight integration, final public-board migration, PR reviews and AWS verification remain pending.
+Gate automated boundary/component and intercepted browser tests cover typed airport IDs, terminal requiredness, CRUD/reload, cancellation and referenced-record rejection. These are frontend evidence, separate from the user-confirmed real-service checks above. Flight real-service acceptance, final public-board migration, PR reviews and AWS verification remain pending.
