@@ -10,7 +10,9 @@ Administration includes interactive design previews for Airport, Airline, Aircra
 
 ## Run locally (Node 24)
 
-Connected airline management is available at `/management/airlines` using the same explicit admin API URL. See [airline integration and acceptance scenarios](docs/airline-api-integration.md). Airport CRUD against the real local backend was [manually verified and confirmed by Feras](docs/evidence/2026-12-03-airport-manual-crud.md); airline real-service acceptance remains pending.
+Connected aircraft management is available at `/management/aircraft`, with airline dropdowns populated from the real API and positive-integer capacity validation. See [aircraft setup and manual scenarios](docs/aircraft-api-integration.md). Feras confirmed the Airline CRUD/reload manual tests succeeded; Aircraft real-service acceptance remains pending.
+
+Connected airline management is available at `/management/airlines` using the same explicit admin API URL. See [airline integration and acceptance scenarios](docs/airline-api-integration.md). Airport CRUD against the real local backend was [manually verified and confirmed by Feras](docs/evidence/2026-12-03-airport-manual-crud.md); Feras confirmed airline real-service CRUD and reload checks succeeded.
 
 Connected Airport CRUD is available at `/management/airports` after setting `VITE_ADMIN_API_BASE_URL` to Darrell's final API root and restarting Vite. It uses `iataCode` and `timezone`, not the legacy DTO. See [configuration and real-service test checklist](docs/airport-api-integration.md). The five sample previews remain at `/admin`; the public board still uses the legacy API. Airport local real-service acceptance was confirmed by Feras; see the linked evidence.
 

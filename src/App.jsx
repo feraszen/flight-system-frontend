@@ -5,6 +5,7 @@ import FlightList from './features/flights/FlightList'
 import AdminPreview from './features/admin/AdminPreview'
 import AirportManagement from './features/admin/AirportManagement'
 import AirlineManagement from './features/admin/AirlineManagement'
+import AircraftManagement from './features/admin/AircraftManagement'
 
 function FlightBoard({ direction, loadAirports, loadFlights }) {
   const [state, setState] = useState({ status: 'loading', airports: [] })
@@ -69,6 +70,7 @@ export default function App({ loadAirports = listAirports, loadFlights = listFli
         <Route path="/admin/*" element={<AdminPreview />} />
         <Route path="/management/airports" element={<AirportManagement />} />
         <Route path="/management/airlines" element={<AirlineManagement />} />
+        <Route path="/management/aircraft" element={<AircraftManagement />} />
         <Route path="*" element={<section className="panel"><h1>Page not found</h1><Link to="/">Return to arrivals</Link></section>} />
       </Routes>
     </main>
