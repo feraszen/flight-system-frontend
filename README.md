@@ -4,9 +4,9 @@ React/Vite frontend for the Semester 4 Final Sprint. Owner: Feras; reviewer and 
 
 ## Current increment
 
-Implemented: responsive starter layout; arrivals/departures/admin routes; airport selection using a real HTTP client; loading, empty and error/retry states; runtime response validation; unit/component tests; browser smoke tests; GitHub Actions workflow.
+Implemented: responsive layout; arrivals/departures/admin routes; airport selection; real flight-record retrieval with airport/direction filtering; loading, empty, error/retry and refresh states; runtime response validation; unit/component tests; browser tests; GitHub Actions workflow.
 
-Not implemented: live flight retrieval, five entity CRUD pages, full integration with MySQL, Docker verification, AWS deployment. Administration sections are clearly marked Planned. No mock-data fallback is shipped in the app. Test fixtures are used only in automated tests.
+Not implemented: final scheduled-flight contract (flight numbers, timestamps, status and gates), five entity CRUD pages, and AWS deployment. Administration sections are clearly marked Planned. The local read-only React → legacy API → isolated MySQL path has been verified. No mock-data fallback is shipped in the app. Test fixtures are used only in isolated automated tests.
 
 ## Run locally (Node 24)
 
@@ -17,7 +17,7 @@ cp .env.example .env
 npm run dev
 ```
 
-Open http://127.0.0.1:5173. The API should run separately at http://localhost:8080. Vite proxies `/api` to that API during development. The starter consumes `GET /api/airports`, verified in the user-provided midterm source. If the server is unavailable, a connection error is expected; do not interpret it as a working full stack.
+Open http://127.0.0.1:5173. The API should run separately at http://localhost:8080. Vite proxies `/api` to that API during development. The app reads `GET /api/airports` and `GET /api/flights`, verified in the existing midterm source. Flight records are filtered by arrival/departure airport IDs. Record IDs are explicitly labelled as records, not airline flight numbers. If a service is unavailable, the relevant error state is shown.
 
 For a separately hosted HTTPS backend, set the browser-visible `VITE_API_BASE_URL` including `/api`; restart development or rebuild production. Never put passwords in `VITE_*` or commit `.env`.
 
@@ -42,12 +42,21 @@ PowerShell equivalent: `$env:PLAYWRIGHT_CHANNEL='chrome'; npm run test:e2e`.
 
 Browser tests start the production preview themselves on port 4173 and intercept the airport endpoint with explicit test fixtures. They verify the UI, not a real Spring Boot/MySQL deployment.
 
+An additional opt-in live test uses the actual API/MySQL and Vite on ports 8080/5173. With those running and `npm run build` completed, run in Git Bash:
+
+```bash
+SKYLINK_LIVE_API=1 PLAYWRIGHT_CHANNEL=chrome npm run test:e2e
+```
+
+This verifies all six arrival/departure airport combinations and captures desktop/mobile evidence. It expects YYZ, DXB, FRA and nonempty flights. It sends only reads. CI skips this developer-machine-specific check explicitly and runs the isolated browser tests. Detailed evidence: [live flight board](docs/evidence/2026-12-02-live-flight-board.md).
+
 In restricted Windows sessions, automatic preview-server teardown can hang after successful tests. Start `npm run preview` in a separate terminal first; the tests reuse it and return normally. Stop that preview terminal with Ctrl+C when finished. This workaround was verified locally; Ubuntu CI manages its own server.
 
 ## Files and responsibilities
 
 - `src/App.jsx`: routes, layout, airport selection and management scope.
 - `src/lib/api.js`: HTTP and airport response boundary.
+- `src/features/flights/FlightList.jsx`: flight retrieval, filtering, refresh and table rendering.
 - `src/index.css`: responsive styles and visible keyboard focus.
 - `src/**/*.test.*`: Vitest and Testing Library checks.
 - `e2e/foundation.spec.js`: browser scenarios against the built app.
@@ -80,7 +89,7 @@ When integrating with Darrell's Compose network, set `API_UPSTREAM` to the confi
 
 `docker compose stop` stops this frontend service. Its configuration does not start or modify MySQL.
 
-Compose configuration validation passed locally. Docker engine calls from the assistant session returned pipe access denied even after Docker Desktop opened, so image build and container execution remain unverified. A separate GitHub Actions job is configured to build and smoke-test health, SPA routing and API proxy using an isolated API fixture. Remote workflow execution remains pending repository creation.
+Compose configuration validation passed locally. Docker engine calls from the assistant session returned pipe access denied even after Docker Desktop opened. The image build/runtime and proxy checks subsequently passed on GitHub Actions in [run 47009571655](https://github.com/feraszen/flight-system-frontend/actions/runs/47009571655); this does not establish local Docker access or AWS deployment.
 
 ## Team and Git workflow
 
@@ -92,7 +101,7 @@ Tracking: [shared Trello board](https://trello.com/b/WACY6XOu). Existing cards 0
 
 ## Next integration checkpoint
 
-Darrell publishes the final five-entity API and contract; both developers review it. Then select an actual airport, display real arrivals/departures from MySQL, and retain proof before expanding CRUD. The repository supplied on Dec 2 still contains the midterm API/CLI structure at commit `15755b282d01234785746e8858f28c778b4170d7`.
+The local read-only flight board now uses actual records from the midterm API/MySQL and has browser evidence. Next Darrell publishes the final five-entity API and both developers approve its contract before extending scheduled flights and CRUD. The repository supplied on Dec 2 contains the midterm API/CLI structure at commit `15755b282d01234785746e8858f28c778b4170d7`.
 
 ## Official references
 

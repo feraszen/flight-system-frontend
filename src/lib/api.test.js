@@ -42,3 +42,26 @@ describe('airport API boundary', () => {
     expect(fetcher).toHaveBeenCalledTimes(1)
   })
 })
+
+describe('flight API boundary', () => {
+  const airport = { id: 1, code: 'YYZ', name: 'Toronto Pearson' }
+  const flight = { id: 1, departureAirport: airport, arrivalAirport: { ...airport, id: 2, code: 'DXB' }, aircraft: { id: 1, type: 'Boeing 737 MAX', airlineName: 'Air Canada' } }
+  it('reads the verified legacy flight endpoint and forwards cancellation', async () => {
+    const fetcher = vi.fn().mockResolvedValue(new Response(JSON.stringify([flight])))
+    const signal = new AbortController().signal
+    await expect(createApiClient('/api/', fetcher).listFlights(signal)).resolves.toEqual([flight])
+    expect(fetcher).toHaveBeenCalledWith('/api/flights', { headers: { Accept: 'application/json' }, signal })
+  })
+  it('accepts a real empty flight list', async () => {
+    const fetcher = vi.fn().mockResolvedValue(new Response('[]'))
+    await expect(createApiClient('/api', fetcher).listFlights()).resolves.toEqual([])
+  })
+  it.each([{ content: [] }, [null], [{ ...flight, arrivalAirport: null }], [{ ...flight, aircraft: { id: 1 } }]])('rejects incomplete flight data', async (records) => {
+    const fetcher = vi.fn().mockResolvedValue(new Response(JSON.stringify(records)))
+    await expect(createApiClient('/api', fetcher).listFlights()).rejects.toThrow('Unexpected flight response')
+  })
+  it('does not hide an HTTP failure as an empty flight board', async () => {
+    const fetcher = vi.fn().mockResolvedValue(new Response('Unavailable', { status: 503 }))
+    await expect(createApiClient('/api', fetcher).listFlights()).rejects.toThrow('(503)')
+  })
+})

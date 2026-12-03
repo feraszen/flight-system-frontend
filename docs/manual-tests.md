@@ -9,7 +9,7 @@ These are planned acceptance checks. Automated fixture-based browser checks are 
 | M03 | Open `/departures` directly and refresh | Departures route loads without a hosting 404 | Local preview automated; hosting pending |
 | M04 | Use 390px mobile viewport and keyboard Tab | No horizontal overflow; skip link and navigation usable | Browser automation passed locally |
 | M05 | Create/edit/delete each of the five entities and reload | Stored data and relationship errors behave per contract | Pending CRUD |
-| M06 | Change airport on the board | Real arrivals/departures filtered correctly | Pending flight contract |
+| M06 | Change airport on the board | Real arrivals/departures filtered correctly | Passed locally for all six combinations against legacy API/MySQL; final schedules/status contract still pending |
 | M07 | Repeat M01/M03/M05 on AWS | Browser/API/DB all function with HTTPS | Pending deployment |
 
 For each manual execution record date, environment, commit, result and evidence. Never use production secrets or personal records in screenshots.

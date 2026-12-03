@@ -33,6 +33,16 @@ label { font-weight: 650; font-size: .875rem; }
 select { width: 100%; min-height: 3rem; padding: .75rem; background: white; border: 1px solid #8da3ae; border-radius: .25rem; color: inherit; }
 button { min-height: 2.75rem; padding: .625rem 1rem; background: var(--accent); border: none; border-radius: .25rem; color: white; cursor: pointer; }
 .flight-panel { padding: 0; overflow: hidden; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.flight-message { padding: 1.5rem; }
+.secondary-button { background: white; color: var(--accent); border: 1px solid var(--accent); }
+button:disabled { opacity: .6; cursor: wait; }
+.flight-table { width: 100%; border-collapse: collapse; text-align: left; }
+.flight-table th, .flight-table td { padding: 1rem 1.5rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+.flight-table thead { background: #f4f7f8; font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; }
+.flight-table th[scope="row"] { white-space: nowrap; font-size: .875rem; }
+.flight-table td span { display: block; font-size: .75rem; color: var(--muted); margin-top: .25rem; }
+.flight-table tbody tr:last-child > * { border-bottom: 0; }
 .panel-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; padding: 1.5rem; border-bottom: 1px solid var(--border); }
 .panel-heading span { color: var(--muted); font-size: .875rem; }
 .empty-state { text-align: center; padding: 3rem 1.5rem; }
@@ -50,5 +60,11 @@ button { min-height: 2.75rem; padding: .625rem 1rem; background: var(--accent); 
   .page-heading { align-items: flex-start; flex-direction: column; }
   .panel { padding: 1rem; }
   .flight-panel { padding: 0; }
+  .flight-table, .flight-table tbody, .flight-table tr { display: block; }
+  .flight-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .flight-table tr { padding: 1rem; border-bottom: 1px solid var(--border); }
+  .flight-table th[scope="row"], .flight-table td { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: .25rem .75rem; padding: .5rem 0; border: 0; overflow-wrap: anywhere; }
+  .flight-table [data-label]::before { content: attr(data-label); color: var(--muted); font-size: .75rem; font-weight: 400; }
+  .flight-table td span { grid-column: 2; margin: 0; }
   .site-footer { padding: 1.5rem 1rem; }
 }

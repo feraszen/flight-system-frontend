@@ -26,4 +26,10 @@ The frontend uses an environment-based API root and appends `/airports`. Develop
 - Confirm airline/aircraft and airport/gate relationships and conflict behavior.
 - Agree CORS for the Amplify origin and local development; agree how administration writes are protected during public deployment.
 
-The UI does not fabricate flight records or silently switch to mock data when a server request fails. Arrivals/departures routes currently provide navigation and airport selection; flight retrieval and all CRUD remain pending. Five planned management sections do not count as implemented CRUD.
+## Verified legacy flight read contract
+
+`GET /api/flights` returns an array with numeric `id`, `departureAirport` and `arrivalAirport` objects (`id`, `code`, `name`), and an `aircraft` object (`id`, `type`, `airlineName`). The current frontend validates this shape and filters arrival/departure airport IDs locally. It uses the selected airport to display the other end of the route, airline and aircraft. Passenger details returned by the legacy API are not rendered on the public board.
+
+This is a verified compatibility slice of the existing API, not approval of Darrell's final sprint contract. Legacy records have no flight number, scheduled times, status or gates. The UI labels database IDs as `Record #...` and does not invent unavailable fields. There is no date filter or claim of a live airline feed.
+
+The UI does not fabricate records or silently switch to mocks when a request fails. All five management CRUD interfaces remain pending; planned management sections do not count as implemented CRUD.

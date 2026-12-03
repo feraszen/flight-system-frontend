@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Route, Routes } from 'react-router-dom'
-import { listAirports } from './lib/api'
+import { listAirports, listFlights } from './lib/api'
+import FlightList from './features/flights/FlightList'
 
-function FlightBoard({ direction, loadAirports }) {
+function FlightBoard({ direction, loadAirports, loadFlights }) {
   const [state, setState] = useState({ status: 'loading', airports: [] })
   const [selectedId, setSelectedId] = useState('')
   const [attempt, setAttempt] = useState(0)
@@ -42,13 +43,7 @@ function FlightBoard({ direction, loadAirports }) {
           </select>
         </div>}
       </section>
-      {airport && <section className="panel flight-panel" aria-live="polite">
-        <div className="panel-heading"><h2>{airport.code} · {title}</h2><span>{airport.name}</span></div>
-        <div className="empty-state"><span aria-hidden="true">↗</span>
-          <h3>Flight information is not connected yet.</h3>
-          <p>Airport information is available. Flight updates will appear here when the service is connected.</p>
-        </div>
-      </section>}
+      {airport && <FlightList airport={airport} direction={direction} loadFlights={loadFlights} />}
     </>
   )
 }
@@ -70,7 +65,7 @@ function Administration() {
     </section></>
 }
 
-export default function App({ loadAirports = listAirports }) {
+export default function App({ loadAirports = listAirports, loadFlights = listFlights }) {
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
     <header className="site-header"><div className="header-inner">
@@ -83,8 +78,8 @@ export default function App({ loadAirports = listAirports }) {
     </div></header>
     <main id="main" className="main-content">
       <Routes>
-        <Route path="/" element={<FlightBoard direction="arrivals" loadAirports={loadAirports} />} />
-        <Route path="/departures" element={<FlightBoard direction="departures" loadAirports={loadAirports} />} />
+        <Route path="/" element={<FlightBoard direction="arrivals" loadAirports={loadAirports} loadFlights={loadFlights} />} />
+        <Route path="/departures" element={<FlightBoard direction="departures" loadAirports={loadAirports} loadFlights={loadFlights} />} />
         <Route path="/admin" element={<Administration />} />
         <Route path="*" element={<section className="panel"><h1>Page not found</h1><Link to="/">Return to arrivals</Link></section>} />
       </Routes>
