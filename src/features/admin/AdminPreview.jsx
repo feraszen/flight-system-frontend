@@ -87,6 +87,7 @@ export default function AdminPreview() {
       {Object.entries(definitions).map(([key, value]) => <NavLink to={`/admin/${key}`} key={key}>{value.title}</NavLink>)}
     </nav>
     <p><Link to="/management/airports">Open connected airport management</Link> · Saves to the configured final API; preview forms below remain temporary.</p>
+    <p><Link to="/management/airlines">Open connected airline management</Link> · Saves to the configured final API.</p>
     <Routes>
       <Route index element={<><div className="page-heading"><div><p className="eyebrow">OPERATIONS</p><h1>Administration</h1><p>Explore proposed forms and workflows for the five management areas.</p></div></div>
         <section className="admin-list" aria-label="Management scope">{Object.entries(definitions).map(([key, value]) => <article className="panel admin-row" key={key}>

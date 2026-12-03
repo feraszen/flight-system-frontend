@@ -61,6 +61,8 @@ Days are relative and require the real deadline. Review already completed work i
 
 ## Definition of done
 
+December 3 integration update: Airport real-service manual CRUD passed per Feras; evidence in docs/evidence/2026-12-03-airport-manual-crud.md. Airline connected UI/client and automated verification are the next slice; real-service acceptance pending. PR review and AWS remain outstanding.
+
 Small feature branch; meaningful test; clean build; successful CI; teammate review; updated documentation; evidence linked to the task. Retrospectives record an action, owner and due date, without personal blame.
 
 ## Administration design checkpoint - 2026-12-03

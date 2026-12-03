@@ -6,11 +6,13 @@ React/Vite frontend for the Semester 4 Final Sprint. Owner: Feras; reviewer and 
 
 Implemented: responsive layout; arrivals/departures/admin routes; airport selection; real flight-record retrieval with airport/direction filtering; loading, empty, error/retry and refresh states; runtime response validation; unit/component tests; browser tests; GitHub Actions workflow.
 
-Administration includes interactive design previews for Airport, Airline, Aircraft, Gate and Flight: forms, search, sample create/edit/delete, relationship validation and reviewable error states. Open `/admin`. Sample changes reset on reload or when leaving administration; they never call the API. Proposed fields await contract approval. Real CRUD persistence, the final scheduled-flight contract and AWS deployment remain pending. The public board continues to use the actual legacy API without a sample-data fallback. See [administration design and test scenarios](docs/admin-design.md).
+Administration includes interactive design previews for Airport, Airline, Aircraft, Gate and Flight: forms, search, sample create/edit/delete, relationship validation and reviewable error states. Open `/admin`. Sample changes reset on reload or when leaving administration; they never call the API. Proposed fields await contract approval. Airport and Airline connected CRUD are separate routes described below. The other connected entities, final flight-board migration and AWS deployment remain pending. The public board continues to use the actual legacy API without a sample-data fallback. See [administration design and test scenarios](docs/admin-design.md).
 
 ## Run locally (Node 24)
 
-Connected Airport CRUD is available at `/management/airports` after setting `VITE_ADMIN_API_BASE_URL` to Darrell's final API root and restarting Vite. It uses `iataCode` and `timezone`, not the legacy DTO. See [configuration and real-service test checklist](docs/airport-api-integration.md). The five sample previews remain at `/admin`; the public board still uses the legacy API. Final-backend persistence verification is pending the correct backend URL.
+Connected airline management is available at `/management/airlines` using the same explicit admin API URL. See [airline integration and acceptance scenarios](docs/airline-api-integration.md). Airport CRUD against the real local backend was [manually verified and confirmed by Feras](docs/evidence/2026-12-03-airport-manual-crud.md); airline real-service acceptance remains pending.
+
+Connected Airport CRUD is available at `/management/airports` after setting `VITE_ADMIN_API_BASE_URL` to Darrell's final API root and restarting Vite. It uses `iataCode` and `timezone`, not the legacy DTO. See [configuration and real-service test checklist](docs/airport-api-integration.md). The five sample previews remain at `/admin`; the public board still uses the legacy API. Airport local real-service acceptance was confirmed by Feras; see the linked evidence.
 
 ```bash
 cd "$HOME/Documents/Codex/flight-system-frontend"

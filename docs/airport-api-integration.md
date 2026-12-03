@@ -14,7 +14,9 @@ VITE_ADMIN_API_BASE_URL=http://localhost:8081/api
 
 Restart `npm run dev`; open `http://127.0.0.1:5173/management/airports`. Darrell must allow the frontend origin through `APP_CORS_ORIGINS` (including `http://127.0.0.1:5173` when using this URL). The setting is public, contains no password, and is separate from `VITE_API_BASE_URL`. Empty configuration disables the connected page. This switch is not access control; public deployment still requires the agreed backend admin protection or restricted demo access.
 
-## Real-service acceptance scenario — pending execution
+## Real-service acceptance scenario
+
+Update December 3: Feras confirmed successful local create/read/update/cancel-delete/delete and browser reload checks. See [manual evidence](evidence/2026-12-03-airport-manual-crud.md). Real-service duplicate/reference rejection and container restart persistence remain separate follow-up checks.
 
 1. Use a dedicated local test database and verify the configured final API URL.
 2. Open the page; confirm airports come from GET, or a useful empty/error state appears.
@@ -36,7 +38,7 @@ $env:PLAYWRIGHT_CHANNEL='chrome'
 npm run test:e2e
 ```
 
-CI applies that environment value only to its browser-test build. The browser fixture simulates persistence across reload; it proves frontend HTTP behavior, **not** Spring Boot/MySQL or AWS persistence. Other previews assert zero API calls. Real-service evidence awaits the final backend URL and execution of the checklist above.
+CI applies that environment value only to its browser-test build. The browser fixture simulates persistence across reload; it proves frontend HTTP behavior, **not** Spring Boot/MySQL or AWS persistence. Other previews assert zero API calls. Airport happy-path CRUD and reload evidence is recorded in the linked user-confirmed report. Remaining real-service error scenarios are listed above.
 
 ## Tracker
 
@@ -44,6 +46,7 @@ CI applies that environment value only to its browser-test build. The browser fi
 |---|---|
 | Airport final-contract client and connected UI | Implemented; awaiting teammate review |
 | Unit/component and isolated browser verification | See PR/check results |
-| Final-backend/MySQL CRUD verification | Pending final API URL |
-| Airline, Aircraft, Gate and Flight real CRUD | Pending subsequent slices |
+| Final-backend/MySQL CRUD verification | Happy-path CRUD/reload confirmed by Feras; real-service conflict/restart checks pending |
+| Airline CRUD | Connected implementation prepared; real-service verification pending |
+| Aircraft, Gate and Flight connected CRUD | Pending subsequent slices |
 | Final public flight-board migration / AWS admin protection | Pending coordination with Darrell |
