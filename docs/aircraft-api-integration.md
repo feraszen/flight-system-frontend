@@ -4,7 +4,9 @@ Route `/management/aircraft`, linked from `/admin`; uses `VITE_ADMIN_API_BASE_UR
 
 Writable fields: `registrationNumber`, `manufacturer`, `model`, numeric positive integer `capacity`, numeric `airlineId`. Responses also contain numeric `id` and `airlineName`. POST creates, PUT fully replaces writable fields, DELETE uses the returned ID. Server 400/409 messages preserve the draft or existing row. Backend reference restrictions remain authoritative.
 
-## Real-service acceptance — pending
+## Real-service acceptance
+
+December 3: Feras explicitly confirmed successful requested Aircraft create/read/update/reload/cancel-delete/delete tests on the local final backend. Real-service duplicate/reference conflict and container-restart tests remain separate follow-up checks. This is manual user evidence, not independent assistant execution.
 
 1. Ensure at least one airline exists; use a disposable registration such as DEMO-TEST, manufacturer Boeing, model 737 MAX, capacity 180, and select the real airline from the dropdown.
 2. Create, refresh and reload; verify registration, capacity and company remain correct.
@@ -17,4 +19,4 @@ Writable fields: `registrationNumber`, `manufacturer`, `model`, numeric positive
 
 Airport and Airline local CRUD/reload/cancel-delete were manually confirmed successful by Feras in chat. These are user-executed checks, not independent assistant captures or AWS/container-restart evidence. Airport details: [manual report](evidence/2026-12-03-airport-manual-crud.md).
 
-Aircraft unit/component and intercepted browser checks exercise payload types, actual-ID selection, required relationships, capacity, conflicts, reload and confirmation. Fixture reload is not real database persistence. Real aircraft acceptance is pending Feras execution; Gate and Flight connected CRUD, final public-board migration, PR review and AWS verification remain pending.
+Aircraft unit/component and intercepted browser checks exercise payload types, actual-ID selection, required relationships, capacity, conflicts, reload and confirmation. Fixture reload is not real database persistence. Happy-path real aircraft acceptance was confirmed by Feras above. Gate real-service acceptance, Flight connected CRUD, final public-board migration, PR review and AWS verification remain pending.

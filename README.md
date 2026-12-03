@@ -10,7 +10,9 @@ Administration includes interactive design previews for Airport, Airline, Aircra
 
 ## Run locally (Node 24)
 
-Connected aircraft management is available at `/management/aircraft`, with airline dropdowns populated from the real API and positive-integer capacity validation. See [aircraft setup and manual scenarios](docs/aircraft-api-integration.md). Feras confirmed the Airline CRUD/reload manual tests succeeded; Aircraft real-service acceptance remains pending.
+Connected gate management is at `/management/gates`, using actual airports and required terminal/gate fields. See [gate integration and acceptance](docs/gate-api-integration.md). Feras confirmed Aircraft CRUD/reload manual tests succeeded; Gate real-service acceptance remains pending.
+
+Connected aircraft management is available at `/management/aircraft`, with airline dropdowns populated from the real API and positive-integer capacity validation. See [aircraft setup and manual scenarios](docs/aircraft-api-integration.md). Feras confirmed the Airline CRUD/reload manual tests succeeded; Feras confirmed Aircraft real-service CRUD and reload checks succeeded.
 
 Connected airline management is available at `/management/airlines` using the same explicit admin API URL. See [airline integration and acceptance scenarios](docs/airline-api-integration.md). Airport CRUD against the real local backend was [manually verified and confirmed by Feras](docs/evidence/2026-12-03-airport-manual-crud.md); Feras confirmed airline real-service CRUD and reload checks succeeded.
 

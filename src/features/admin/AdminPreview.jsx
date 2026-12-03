@@ -89,6 +89,7 @@ export default function AdminPreview() {
     <p><Link to="/management/airports">Open connected airport management</Link> · Saves to the configured final API; preview forms below remain temporary.</p>
     <p><Link to="/management/airlines">Open connected airline management</Link> · Saves to the configured final API.</p>
     <p><Link to="/management/aircraft">Open connected aircraft management</Link> · Uses airlines from the configured final API.</p>
+    <p><Link to="/management/gates">Open connected gate management</Link> · Uses airports from the configured final API.</p>
     <Routes>
       <Route index element={<><div className="page-heading"><div><p className="eyebrow">OPERATIONS</p><h1>Administration</h1><p>Explore proposed forms and workflows for the five management areas.</p></div></div>
         <section className="admin-list" aria-label="Management scope">{Object.entries(definitions).map(([key, value]) => <article className="panel admin-row" key={key}>
