@@ -16,9 +16,13 @@ Example test fixture (not live backend evidence):
 
 The frontend uses an environment-based API root and appends `/airports`. Development defaults to `/api`, proxied by Vite to `http://localhost:8080`. Production must use an HTTPS API root or an explicitly configured same-origin proxy.
 
-## Needed from Darrell before substantial integration
+## Published final-sprint proposal — December 3, 2026
 
-- Push the final sprint implementation and `docs/api-contract.md`; identify the agreed branch/commit and open a PR.
+Darrell has published [docs/api-contract.md](https://github.com/dralodrec/Flight-Management-System-with-Docker-API-AWS/blob/main/docs/api-contract.md), blob `164d297e74a161f074d4af71c7b2f2bd2762d133`. The connected airport page implements its Airport CRUD fields and HTTP behavior. See [configuration, tests and remaining integration work](airport-api-integration.md). Contract team review, the actual local final-API URL and real database verification remain pending. The legacy public board is intentionally separate.
+
+## Remaining coordination
+
+- Confirm the final backend startup URL/port and review the published contract together.
 - Approve CRUD request/response examples for Airport, Airline, Aircraft, Gate and Flight.
 - Confirm IDs, required/optional fields, response status codes and errors.
 - Confirm flight number, departure/arrival timestamps and time-zone rules, status values and allowed transitions.
@@ -32,8 +36,8 @@ The frontend uses an environment-based API root and appends `/airports`. Develop
 
 This is a verified compatibility slice of the existing API, not approval of Darrell's final sprint contract. Legacy records have no flight number, scheduled times, status or gates. The UI labels database IDs as `Record #...` and does not invent unavailable fields. There is no date filter or claim of a live airline feed.
 
-The UI does not fabricate records or silently switch to mocks when a request fails. All five management CRUD interfaces remain pending; planned management sections do not count as implemented CRUD.
+The public UI does not fabricate records or silently switch to mocks when a request fails. Airport has a separate connected CRUD implementation; the other four connected entity workflows remain pending. Sample design previews do not count as database CRUD evidence.
 
 ## Proposed administration design
 
-The five forms in [admin-design.md](admin-design.md) are isolated sample workflows. Field names, statuses and validation rules are proposals for review, not approved DTOs. No administration API writes are implemented.
+The five forms in [admin-design.md](admin-design.md) remain isolated sample workflows. `/management/airports` is a separate final-contract client with real HTTP writes when explicitly configured. Real backend persistence has not yet been verified in this increment.

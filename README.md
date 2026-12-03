@@ -10,6 +10,8 @@ Administration includes interactive design previews for Airport, Airline, Aircra
 
 ## Run locally (Node 24)
 
+Connected Airport CRUD is available at `/management/airports` after setting `VITE_ADMIN_API_BASE_URL` to Darrell's final API root and restarting Vite. It uses `iataCode` and `timezone`, not the legacy DTO. See [configuration and real-service test checklist](docs/airport-api-integration.md). The five sample previews remain at `/admin`; the public board still uses the legacy API. Final-backend persistence verification is pending the correct backend URL.
+
 ```bash
 cd "$HOME/Documents/Codex/flight-system-frontend"
 npm ci
@@ -31,6 +33,8 @@ npm run build
 npx playwright install chromium
 npm run test:e2e
 ```
+
+To run the connected-airport browser scenario, build with `VITE_ADMIN_API_BASE_URL=/api` first. Its network calls are intercepted by the test. Normal development leaves that setting empty until the final API is configured. See the PowerShell commands in [airport integration](docs/airport-api-integration.md).
 
 To use an already installed Google Chrome on Windows Git Bash instead of downloading Chromium:
 

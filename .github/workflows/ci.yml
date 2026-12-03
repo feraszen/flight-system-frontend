@@ -29,6 +29,9 @@ jobs:
       - run: npm run lint
       - run: npm run test:coverage
       - run: npm run build
+        env:
+          # Browser tests intercept this URL; no deployed write endpoint is used.
+          VITE_ADMIN_API_BASE_URL: /api
       - run: npm audit --audit-level=high
       - name: Upload unit test coverage
         if: always()
