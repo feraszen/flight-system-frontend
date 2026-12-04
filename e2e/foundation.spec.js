@@ -20,9 +20,9 @@ test('airport selection and route navigation work in the production build', asyn
   await expect(page.getByText('DEMO102', { exact: true })).toBeVisible()
   await expect(page.getByText('DEMO101', { exact: true })).not.toBeVisible()
   await page.getByRole('link', { name: 'Administration', exact: true }).click()
-  await expect(page.getByRole('heading', { name: 'Administration' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Administrator sign in' })).toBeVisible()
   await page.reload()
-  await expect(page.getByRole('heading', { name: 'Administration' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Administrator sign in' })).toBeVisible()
   expect(pageErrors).toEqual([])
 })
 

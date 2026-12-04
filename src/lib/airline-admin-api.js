@@ -1,7 +1,8 @@
+import { authenticatedFetch } from './admin-session'
 export const airlineFields = ['name', 'iataCode', 'country']
 const validAirline = row => row && Number.isInteger(row.id) && row.id > 0 && airlineFields.every(key => typeof row[key] === 'string' && row[key].trim())
 
-export function createAirlineAdminApi(baseUrl, fetcher = globalThis.fetch) {
+export function createAirlineAdminApi(baseUrl, fetcher = authenticatedFetch) {
   const root = `${baseUrl.replace(/\/+$/, '')}/airlines`
   const itemUrl = id => {
     if (!Number.isInteger(id) || id <= 0) throw new Error('Invalid airline ID')

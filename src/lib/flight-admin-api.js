@@ -1,9 +1,10 @@
+import { authenticatedFetch } from './admin-session'
 import { flightKeys, flightStatuses } from './flight-contract'
 export const flightFields = flightKeys
 const validId = value => Number.isInteger(value) && value > 0
 const validFlight = row => row && ['id', 'airlineId', 'aircraftId', 'originAirportId', 'destinationAirportId'].every(key => validId(row[key])) && ['departureGateId', 'arrivalGateId'].every(key => row[key] === null || validId(row[key])) && ['flightNumber', 'airlineName', 'aircraftModel', 'originAirportCode', 'destinationAirportCode'].every(key => typeof row[key] === 'string' && row[key].trim()) && ['scheduledDeparture', 'scheduledArrival'].every(key => typeof row[key] === 'string' && row[key].endsWith('Z') && !Number.isNaN(Date.parse(row[key]))) && flightStatuses.includes(row.status)
 
-export function createFlightAdminApi(baseUrl, fetcher = globalThis.fetch) {
+export function createFlightAdminApi(baseUrl, fetcher = authenticatedFetch) {
   const root = `${baseUrl.replace(/\/+$/, '')}/flights`
   const itemUrl = id => {
     if (!Number.isInteger(id) || id <= 0) throw new Error('Invalid flight ID')

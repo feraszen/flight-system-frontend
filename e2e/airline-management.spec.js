@@ -1,3 +1,4 @@
+import { signInForTest } from './admin-auth-helper'
 import { expect, test } from '@playwright/test'
 
 test('connected airline CRUD persists through reload and handles conflict without losing drafts', async ({ page }) => {
@@ -23,7 +24,7 @@ test('connected airline CRUD persists through reload and handles conflict withou
     records = records.filter(row => row.id !== id)
     return route.fulfill({ status: 204 })
   })
-  await page.goto('/management/airlines')
+  await page.goto('/management/airlines'); await signInForTest(page)
   await page.getByRole('button', { name: 'Add airline' }).click()
   await page.getByRole('button', { name: 'Save airline' }).click()
   await expect(page.getByLabel('Name', { exact: true })).toBeFocused()
@@ -34,7 +35,7 @@ test('connected airline CRUD persists through reload and handles conflict withou
   await expect(page.getByLabel('Name', { exact: true })).toHaveValue('Demo Airline')
   await page.getByRole('button', { name: 'Save airline' }).click()
   await expect(page.getByRole('cell', { name: 'Demo Airline', exact: true })).toBeVisible()
-  await page.reload()
+  await page.reload(); await signInForTest(page)
   await page.getByRole('button', { name: 'Edit ZZ' }).click()
   await page.getByLabel('Name', { exact: true }).fill('Updated Demo')
   await page.getByRole('button', { name: 'Save airline' }).click()
@@ -47,7 +48,7 @@ test('connected airline CRUD persists through reload and handles conflict withou
   await page.getByRole('button', { name: 'Delete ZZ' }).click()
   await page.getByRole('button', { name: 'Confirm delete' }).click()
   await expect(page.getByText('No airlines yet. Add an airline to begin.')).toBeVisible()
-  await page.reload()
+  await page.reload(); await signInForTest(page)
   await expect(page.getByText('No airlines yet. Add an airline to begin.')).toBeVisible()
   expect(writes).toEqual(['POST', 'POST', 'PUT', 'DELETE'])
 })

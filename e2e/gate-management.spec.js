@@ -1,3 +1,4 @@
+import { signInForTest } from './admin-auth-helper'
 import { expect, test } from '@playwright/test'
 
 test('gate CRUD uses numeric airport ids and keeps referenced gates on conflict', async ({ page }) => {
@@ -19,7 +20,7 @@ test('gate CRUD uses numeric airport ids and keeps referenced gates on conflict'
     records = [{ ...values, id: 17, airportCode: 'YYZ' }]
     return route.fulfill({ status: method === 'POST' ? 201 : 200, json: records[0] })
   })
-  await page.goto('/management/gates')
+  await page.goto('/management/gates'); await signInForTest(page)
   await page.getByRole('button', { name: 'Add gate', exact: true }).click()
   await page.getByRole('button', { name: 'Save gate' }).click()
   await expect(page.getByLabel('Gate number', { exact: true })).toBeFocused()
@@ -28,11 +29,11 @@ test('gate CRUD uses numeric airport ids and keeps referenced gates on conflict'
   await page.getByLabel('Terminal', { exact: true }).fill('1')
   await page.getByLabel('Airport', { exact: true }).selectOption('42')
   await page.getByRole('button', { name: 'Save gate' }).click()
-  await page.reload()
+  await page.reload(); await signInForTest(page)
   await page.getByRole('button', { name: 'Edit YYZ / 1 / TEST1' }).click()
   await page.getByLabel('Terminal', { exact: true }).fill('2')
   await page.getByRole('button', { name: 'Save gate' }).click()
-  await page.reload()
+  await page.reload(); await signInForTest(page)
   await expect(page.getByRole('button', { name: 'Edit YYZ / 2 / TEST1' })).toBeVisible()
   await page.setViewportSize({ width: 390, height: 844 })
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
@@ -44,6 +45,6 @@ test('gate CRUD uses numeric airport ids and keeps referenced gates on conflict'
   await expect(page.getByText('Gate referenced by flight', { exact: true })).toBeVisible()
   await expect(page.getByRole('rowheader', { name: 'TEST1' })).toBeVisible()
   await page.getByRole('button', { name: 'Confirm delete' }).click()
-  await page.reload()
+  await page.reload(); await signInForTest(page)
   await expect(page.getByText('No gates yet. Add a gate to begin.')).toBeVisible()
 })

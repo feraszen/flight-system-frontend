@@ -1,5 +1,7 @@
 # Final Sprint test acceptance register — December 3, 2026
 
+December 4 update: Darrell added JWT protection. Earlier December 3 passes below predate authentication. Feras has now confirmed real sign-in, disposable CRUD for all five entities, flight-status propagation, sign-out/re-login/reload behavior and rejection of referenced Air Canada deletion with the company retained after refresh. [Administrator integration](admin-auth-integration.md) records detailed manual evidence and its limits. Timed expiry and cloud validation remain pending. The earlier assistant login probe returned 401 and is retained as historical evidence, superseded by later successful user login.
+
 This register supersedes historical pending labels in manual-tests.md. Environment: final API localhost:8081, Docker MySQL host 3308, React/Vite. The midterm API on 8080 is separate. Passes below are Feras's manual confirmations and supplied screenshots/logs in the project conversation, not independent assistant HTTP captures. Exact commit pairs were not recorded during those manual executions.
 
 | Scenario | Local result | Evidence / limitation |

@@ -1,3 +1,4 @@
+import { signInForTest } from './admin-auth-helper'
 import { expect, test } from '@playwright/test'
 import { finalAirports, finalFlights } from '../src/test/final-flight-fixtures'
 
@@ -12,7 +13,7 @@ for (const width of [320, 390, 768, 1024, 1440]) test(`boards and connected flig
   }
     await page.setViewportSize({ width, height: 900 })
     for (const path of ['/', '/departures', '/management/flights']) {
-      await page.goto(path)
+      await page.goto(path); await signInForTest(page)
       if (path.includes('management')) await page.getByRole('button', { name: 'Add flight', exact: true }).click()
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)

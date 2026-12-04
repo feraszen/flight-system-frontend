@@ -1,3 +1,4 @@
+import { signInForTest } from './admin-auth-helper'
 import { expect, test } from '@playwright/test'
 
 test('flight CRUD validates relationships and UTC, recovers conflicts and persists through reload', async ({ page }) => {
@@ -25,7 +26,7 @@ test('flight CRUD validates relationships and UTC, recovers conflicts and persis
     records = [{ ...values, id: 9, airlineName: 'Air Canada', aircraftModel: '737', originAirportCode: 'YYZ', destinationAirportCode: 'DXB', departureGateNumber: 'A1', arrivalGateNumber: 'B2' }]
     return route.fulfill({ status: method === 'POST' ? 201 : 200, json: records[0] })
   })
-  await page.goto('/management/flights')
+  await page.goto('/management/flights'); await signInForTest(page)
   await page.getByRole('button', { name: 'Add flight', exact: true }).click()
   await page.getByLabel('Flight number', { exact: true }).fill('test01')
   await page.getByLabel('Airline', { exact: true }).selectOption('11')
@@ -54,11 +55,11 @@ test('flight CRUD validates relationships and UTC, recovers conflicts and persis
   await expect(page.getByLabel('Flight number', { exact: true })).toHaveValue('test01')
   await page.getByRole('button', { name: 'Save flight' }).click()
   await expect(page.getByRole('rowheader', { name: 'TEST01' })).toBeVisible()
-  await page.reload()
+  await page.reload(); await signInForTest(page)
   await page.getByRole('button', { name: 'Edit TEST01' }).click()
   await page.getByLabel('Status', { exact: true }).selectOption('BOARDING')
   await page.getByRole('button', { name: 'Save flight' }).click()
-  await page.reload()
+  await page.reload(); await signInForTest(page)
   await expect(page.getByRole('cell', { name: 'BOARDING', exact: true })).toBeVisible()
   await page.setViewportSize({ width: 390, height: 844 })
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
@@ -67,7 +68,7 @@ test('flight CRUD validates relationships and UTC, recovers conflicts and persis
   expect(writes).toEqual(['POST', 'POST', 'PUT'])
   await page.getByRole('button', { name: 'Delete TEST01' }).click()
   await page.getByRole('button', { name: 'Confirm delete' }).click()
-  await page.reload()
+  await page.reload(); await signInForTest(page)
   await expect(page.getByText('No flights yet. Add a flight to begin.')).toBeVisible()
   expect(errors).toEqual([])
 })

@@ -70,6 +70,8 @@ For a shared backend network, set `API_UPSTREAM` to the actual service root, wit
 
 ## Documentation and workflow
 
+- [Administrator login and JWT setup / acceptance](docs/admin-auth-integration.md)
+
 - [Current test acceptance register](docs/test-acceptance-register.md), [demo video script](docs/demo-video-script.md) and [mobile readiness](docs/mobile-demo-readiness.md)
 
 - [Current contract status](docs/api-contract-status.md)

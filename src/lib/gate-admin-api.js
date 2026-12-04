@@ -1,7 +1,8 @@
+import { authenticatedFetch } from './admin-session'
 export const gateFields = ['gateNumber', 'terminal', 'airportId']
 const validGate = row => row && Number.isInteger(row.id) && row.id > 0 && ['gateNumber', 'terminal', 'airportCode'].every(key => typeof row[key] === 'string' && row[key].trim()) && Number.isInteger(row.airportId) && row.airportId > 0
 
-export function createGateAdminApi(baseUrl, fetcher = globalThis.fetch) {
+export function createGateAdminApi(baseUrl, fetcher = authenticatedFetch) {
   const root = `${baseUrl.replace(/\/+$/, '')}/gates`
   const itemUrl = id => {
     if (!Number.isInteger(id) || id <= 0) throw new Error('Invalid gate ID')

@@ -4,6 +4,8 @@ Suggested duration 7–9 minutes; confirm the assignment's exact limit before re
 
 ## Preparation
 
+JWT update: open `/management/airports` and sign in with the locally configured administrator credentials before the CRUD segment. Keep the password/token out of the recording; show only successful sign-in and session controls. Reload requires signing in again. Include Sign out and demonstrate public boards remain accessible. See [authentication acceptance](admin-auth-integration.md); do not present pre-JWT manual checks as authenticated acceptance.
+
 Record frontend and backend commits with `git rev-parse HEAD`. Start the existing backend using `docker compose --env-file .env -p skylink-final up -d --build`, wait for health, then start React using `npm run dev` in the frontend repository. Confirm YYZ/DXB/FRA and four demo flights; do not blindly reseed existing data. Prepare a disposable airport with a unique code. Close `.env`, credentials and personal windows. Do not delete database volumes.
 
 | Time | Screen and action | English narration |
