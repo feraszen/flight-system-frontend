@@ -70,6 +70,8 @@ For a shared backend network, set `API_UPSTREAM` to the actual service root, wit
 
 ## Documentation and workflow
 
+- [Current test acceptance register](docs/test-acceptance-register.md), [demo video script](docs/demo-video-script.md) and [mobile readiness](docs/mobile-demo-readiness.md)
+
 - [Current contract status](docs/api-contract-status.md)
 - [Airport](docs/airport-api-integration.md), [Airline](docs/airline-api-integration.md), [Aircraft](docs/aircraft-api-integration.md), [Gate](docs/gate-api-integration.md), [Flight](docs/flight-api-integration.md) setup and acceptance checklists
 - [Implementation plan](docs/implementation-plan.md), [manual scenarios](docs/manual-tests.md), [deployment handoff](docs/deployment-handoff.md)

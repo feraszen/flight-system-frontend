@@ -1,5 +1,7 @@
 # Manual user stories
 
+Current final-system results are maintained in [the acceptance register](test-acceptance-register.md). The table below is the original planning baseline; its pending labels are historical and must not override the newer register.
+
 These are planned acceptance checks. Automated fixture-based browser checks are recorded separately. Do not mark live backend checks passed without running them.
 
 | ID | User story and steps | Expected result | Live status |
