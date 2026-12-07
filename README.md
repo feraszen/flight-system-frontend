@@ -70,6 +70,8 @@ For a shared backend network, set `API_UPSTREAM` to the actual service root, wit
 
 ## Documentation and workflow
 
+- AWS handoff: `amplify.yml` builds against `https://d1xef1cm8smnyi.cloudfront.net/api`; see [deployment handoff](docs/deployment-handoff.md) for review gates, SPA rules and cloud acceptance. Local `.env` remains independent.
+
 - [Administrator login and JWT setup / acceptance](docs/admin-auth-integration.md)
 
 - [Current test acceptance register](docs/test-acceptance-register.md), [demo video script](docs/demo-video-script.md) and [mobile readiness](docs/mobile-demo-readiness.md)

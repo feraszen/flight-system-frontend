@@ -1,5 +1,7 @@
 # Final Sprint test acceptance register — December 3, 2026
 
+December 7 cloud update: Feras confirmed AWS administrator login, all five disposable CRUD flows including reload/re-login checks, flight status propagation/removal on public boards, and referenced Air Canada deletion rejection with retention after refresh. SPA route HTTP 200 and static asset checks were independently verified after Darrell's rewrite fix. See [AWS acceptance](cloud-acceptance-2026-12-07.md) for scope and limitations. Cloud server restart/backup recovery and timed expiry remain separate.
+
 December 4 update: Darrell added JWT protection. Earlier December 3 passes below predate authentication. Feras has now confirmed real sign-in, disposable CRUD for all five entities, flight-status propagation, sign-out/re-login/reload behavior and rejection of referenced Air Canada deletion with the company retained after refresh. [Administrator integration](admin-auth-integration.md) records detailed manual evidence and its limits. Timed expiry and cloud validation remain pending. The earlier assistant login probe returned 401 and is retained as historical evidence, superseded by later successful user login.
 
 This register supersedes historical pending labels in manual-tests.md. Environment: final API localhost:8081, Docker MySQL host 3308, React/Vite. The midterm API on 8080 is separate. Passes below are Feras's manual confirmations and supplied screenshots/logs in the project conversation, not independent assistant HTTP captures. Exact commit pairs were not recorded during those manual executions.
@@ -13,7 +15,7 @@ This register supersedes historical pending labels in manual-tests.md. Environme
 | Restart existing Docker containers and retain data | Passed, user-confirmed | Supplied Docker/startup logs; not volume deletion, backup restoration or AWS |
 | API outage/retry, duplicate creates and full reassignment restrictions | Pending live execution | Isolated automated coverage must not be presented as real database evidence |
 | Physical phone, assistive technology and manual keyboard walkthrough | Pending manual execution | Browser emulation is separate |
-| AWS HTTPS, deployed CORS, admin access control and cloud persistence | Pending Darrell deployment and integration | No cloud success inferred from CI |
+| AWS HTTPS, deployed CORS, admin login, five CRUD flows and reload persistence | Passed to documented scope, December 7 | User-executed cloud acceptance plus assistant read/route checks; not inferred from CI, server restart or backup restore |
 
 Automated baseline on prior head 90fd715: 126 unit/component/model tests; 13 isolated browser tests passed and one optional actual-API test skipped. New mobile regression results are recorded separately in mobile-demo-readiness.md. GitHub Actions results must be tied to the current commit/run before final submission.
 
