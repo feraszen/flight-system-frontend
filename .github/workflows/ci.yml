@@ -2,7 +2,7 @@ name: Frontend CI
 
 on:
   pull_request:
-    branches: [main, chore/amplify-cloud-deployment, feature/green-identity-preview, feature/live-tickers, feature/flight-board-branding, feature/compact-sticky-header, feature/admin-design-preview-v2, feature/admin-all-pages-preview]
+    branches: [main, chore/amplify-cloud-deployment, feature/green-identity-preview, feature/live-tickers, feature/flight-board-branding, feature/compact-sticky-header, feature/admin-design-preview-v2, feature/admin-all-pages-preview, feature/connected-admin-identity]
   push:
     branches: [main, 'feature/**', 'fix/**', 'chore/**']
   workflow_dispatch:

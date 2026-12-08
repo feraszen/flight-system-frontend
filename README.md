@@ -4,7 +4,7 @@ React/Vite frontend for the Semester 4 Final Sprint. Feras owns frontend/UI; Dar
 
 ## Current application
 
-- `/`: arrivals; `/departures`: departures. Both read the final API on port 8081, select actual airports, filter by destination/origin ID and sort by the relevant scheduled time. Tables show flight number, other airport, airline, aircraft model, UTC schedule, gate and status. Missing gates show Unassigned. Refresh reads current API data; errors never fall back to sample records.
+- `/`: approved green Home; `/arrivals`: arrivals; `/departures`: departures. Both flight boards read the configured final API (local port 8081 by default), select actual airports, filter by destination/origin ID and sort by the relevant scheduled time. Tables show flight number, other airport, airline, aircraft model, UTC schedule, gate and status. Missing gates show Unassigned. Refresh reads current API data; errors never fall back to sample records.
 - `/management/airports`, `/management/airlines`, `/management/aircraft`, `/management/gates`, `/management/flights`: connected CRUD, relationship selection, validation, error recovery and confirmed deletion.
 - `/admin`: labelled historical design preview with links to connected pages. Sample changes there are temporary and do not call the API.
 
@@ -94,3 +94,5 @@ Official references: [Vite](https://vite.dev/guide/), [Vitest](https://vitest.de
 - [Interactive administration design preview: setup, scope and tests](docs/admin-design-preview-v2.md)
 
 Approved connected administration layout: [rollout and validation](docs/connected-admin-identity.md).
+
+Default green interface and deployment routing: [canonical routes, compatibility redirects and Darrell deployment steps](docs/default-green-routes.md).

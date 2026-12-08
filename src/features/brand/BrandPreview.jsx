@@ -3,6 +3,7 @@ import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import FlightBoard from '../flights/FlightBoard'
 import AdminAccess from '../admin/AdminAccess'
 import AdminDesignPreview from '../admin/AdminDesignPreview'
+import AdminPreview from '../admin/AdminPreview'
 import AirportManagement from '../admin/AirportManagement'
 import AirlineManagement from '../admin/AirlineManagement'
 import AircraftManagement from '../admin/AircraftManagement'
@@ -12,7 +13,7 @@ import LiveTicker from './LiveTicker'
 import { loadAirportWeather, summarizeFlights } from './live-feeds'
 import './brand-preview.css'
 
-const base = '/preview'
+const base = ''
 const brand = 'Sky Link SMART AIRPORT & TRAVEL MANAGEMENT'
 const copyrightYear = new Date().getFullYear()
 function ExternalTraffic() {
@@ -40,7 +41,7 @@ function About() {
     <div className="founder-grid"><section className="panel"><h2>Contact — academic demo details</h2><dl><dt>Email</dt><dd><a href="mailto:info@skylink.com">info@skylink.com</a></dd><dt>Web</dt><dd>skylink.ca</dd><dt>Phone</dt><dd>+1 (709) 999-9999</dd></dl><p className="fine-print">Contact details supplied for this academic demonstration.</p></section><section className="panel"><h2>Learning through practice</h2><p>Exploring software engineering with Java, JavaScript, Python, HTML, CSS, HTTP, REST APIs, testing and cloud tools.</p><p className="fine-print">Technologies describe learning goals and project tooling.</p><ExternalTraffic /></section></div></>
 }
 function Documentation() {
-  return <section className="panel"><h1>Project documentation</h1><p>Academic software project by Feras Zen and Darrell Declaro. Flight records come from the configured project API. Flight updates poll the project API every minute and are labelled demo records, not worldwide flight news. The weather ticker displays 24-hour model forecasts from Open-Meteo, refreshed every 30 minutes, with source, forecast period and fetch time.</p><p>Administrator sessions use memory-only JWTs; reloading requires signing in again. Never share passwords or tokens.</p><ul><li><a href="https://github.com/feraszen/flight-system-frontend" target="_blank" rel="noopener noreferrer">Frontend repository and README ↗</a></li><li><a href="https://github.com/dralodrec/Flight-Management-System-with-Docker-API-AWS" target="_blank" rel="noopener noreferrer">Backend repository and API documentation ↗</a></li></ul><p>Existing project tests and deployment documentation remain in the repositories. Forecasts are not airport instrument observations or aviation briefing products. This preview does not claim a commercial service.</p></section>
+  return <section className="panel"><h1>Project documentation</h1><p>Academic software project by Feras Zen and Darrell Declaro. Flight records come from the configured project API. Flight updates poll the project API every minute and are labelled demo records, not worldwide flight news. The weather ticker displays 24-hour model forecasts from Open-Meteo, refreshed every 30 minutes, with source, forecast period and fetch time.</p><p>Administrator sessions use memory-only JWTs; reloading requires signing in again. Never share passwords or tokens.</p><ul><li><a href="https://github.com/feraszen/flight-system-frontend" target="_blank" rel="noopener noreferrer">Frontend repository and README ↗</a></li><li><a href="https://github.com/dralodrec/Flight-Management-System-with-Docker-API-AWS" target="_blank" rel="noopener noreferrer">Backend repository and API documentation ↗</a></li></ul><p>Existing project tests and deployment documentation remain in the repositories. Forecasts are not airport instrument observations or aviation briefing products. This application is an academic demonstration.</p></section>
 }
 function Footer() {
   const [notice, setNotice] = useState('')
@@ -63,14 +64,17 @@ export default function BrandPreview({ loadAirports, loadFlights, loadWeather = 
     }
   }, [])
   const loadFlightUpdates = useCallback(async signal => summarizeFlights(await loadFlights(signal)), [loadFlights])
-  const { search } = useLocation()
+  const { pathname, search } = useLocation()
+  const legacySandbox = pathname === '/admin' || pathname.startsWith('/admin/')
+  const designSandbox = pathname.startsWith('/preview/admin-design') || pathname === '/admin' || pathname.startsWith('/admin/')
   const initialAirportId = new URLSearchParams(search).get('airport') || ''
-  return <div className="brand-preview" id="preview-top"><a className="skip-link" href="#preview-main">Skip to content</a><header ref={headerRef} className="brand-header"><Link className="brand-logo" to={`${base}/home`} aria-label="Sky Link preview home"><img src="/brand-preview/skylink-transparent.png" alt="Sky Link SMART AIRPORT & TRAVEL MANAGEMENT" /></Link><nav aria-label="Preview navigation">{[['Home','home'],['Arrivals','arrivals'],['Departures','departures'],['Administration','management/airports'],['About us','about']].map(([name,path]) => <NavLink key={path} to={`${base}/${path}`}>{name}</NavLink>)}</nav><span className="preview-label">DESIGN PREVIEW</span></header><LiveTicker load={loadFlightUpdates} interval={60000} /><LiveTicker weather load={loadWeather} interval={1800000} /><main id="preview-main" className="brand-main"><Routes>
-    <Route path="/preview" element={<Home loadAirports={loadAirports} />} /><Route path="/preview/home" element={<Home loadAirports={loadAirports} />} />
-    <Route path="/preview/arrivals" element={<FlightBoard key={search} initialAirportId={initialAirportId} direction="arrivals" loadAirports={loadAirports} loadFlights={loadFlights} />} /><Route path="/preview/departures" element={<FlightBoard direction="departures" loadAirports={loadAirports} loadFlights={loadFlights} />} />
+  return <div className="brand-preview" id="preview-top"><a className="skip-link" href="#preview-main">Skip to content</a><header ref={headerRef} className="brand-header"><Link className="brand-logo" to="/" aria-label="Sky Link home"><img src="/brand-preview/skylink-transparent.png" alt="Sky Link SMART AIRPORT & TRAVEL MANAGEMENT" /></Link><nav aria-label="Main navigation">{[['Home','home'],['Arrivals','arrivals'],['Departures','departures'],['Administration','management/airports'],['About us','about']].map(([name,path]) => <NavLink key={path} to={path === 'home' ? '/' : `${base}/${path}`} end={path === 'home'}>{name}</NavLink>)}</nav>{designSandbox && <span className="preview-label">DESIGN PREVIEW</span>}</header>{!legacySandbox && <><LiveTicker load={loadFlightUpdates} interval={60000} /><LiveTicker weather load={loadWeather} interval={1800000} /></>}<main id="preview-main" className="brand-main"><Routes>
+    <Route path="/" element={<Home loadAirports={loadAirports} />} /><Route path="/home" element={<Home loadAirports={loadAirports} />} />
+    <Route path="/arrivals" element={<FlightBoard key={search} initialAirportId={initialAirportId} direction="arrivals" loadAirports={loadAirports} loadFlights={loadFlights} />} /><Route path="/departures" element={<FlightBoard key={search} initialAirportId={initialAirportId} direction="departures" loadAirports={loadAirports} loadFlights={loadFlights} />} />
+    <Route path="/admin/*" element={<AdminPreview />} />
     <Route path="/preview/admin-design/*" element={<AdminDesignPreview />} />
-    <Route path="/preview/about" element={<About />} /><Route path="/preview/documentation" element={<Documentation />} />
-    <Route path="/preview/management" element={<div className="connected-management"><AdminAccess basePath="/preview/management" workspace /></div>}><Route path="airports" element={<AirportManagement />} /><Route path="airlines" element={<AirlineManagement branded />} /><Route path="aircraft" element={<AircraftManagement branded prerequisiteHref="/preview/management/airlines" />} /><Route path="gates" element={<GateManagement branded prerequisiteHref="/preview/management/airports" />} /><Route path="flights" element={<FlightManagement branded prerequisiteHref="/preview/management/airports" />} /></Route>
-    <Route path="*" element={<section className="panel"><h1>Preview page not found</h1><p>Use the navigation in the header to continue.</p></section>} />
+    <Route path="/about" element={<About />} /><Route path="/documentation" element={<Documentation />} />
+    <Route path="/management" element={<div className="connected-management"><AdminAccess basePath="/management" workspace /></div>}><Route path="airports" element={<AirportManagement />} /><Route path="airlines" element={<AirlineManagement branded />} /><Route path="aircraft" element={<AircraftManagement branded prerequisiteHref="/management/airlines" />} /><Route path="gates" element={<GateManagement branded prerequisiteHref="/management/airports" />} /><Route path="flights" element={<FlightManagement branded prerequisiteHref="/management/airports" />} /></Route>
+    <Route path="*" element={<section className="panel"><h1>Page not found</h1><p>Use the navigation in the header to continue.</p><Link to="/">Return Home</Link></section>} />
     </Routes></main><Footer /></div>
 }

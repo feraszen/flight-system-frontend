@@ -5,7 +5,7 @@ import ConnectedAdminWorkspace from './ConnectedAdminWorkspace'
 
 it('shows read-only API counts and explicitly identifies real connected writes', async () => {
   const loaders = Object.fromEntries(['airports', 'airlines', 'aircraft', 'gates', 'flights'].map(key => [key, vi.fn().mockResolvedValue([])]))
-  render(<MemoryRouter initialEntries={['/preview/management/airports']}><ConnectedAdminWorkspace loaders={loaders}><h1>Manage airports</h1></ConnectedAdminWorkspace></MemoryRouter>)
+  render(<MemoryRouter initialEntries={['/management/airports']}><ConnectedAdminWorkspace loaders={loaders}><h1>Manage airports</h1></ConnectedAdminWorkspace></MemoryRouter>)
   expect(await screen.findByText('API snapshot loaded')).toBeInTheDocument()
   expect(screen.getByText(/Changes are saved to the configured API/)).toBeInTheDocument()
   expect(screen.queryByText('Interactive design preview')).not.toBeInTheDocument()

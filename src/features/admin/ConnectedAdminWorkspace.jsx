@@ -15,7 +15,7 @@ const metrics = [['airports', 'Airport', 'Airports', '⌂'], ['airlines', 'Airli
 
 // Mounted only inside AdminAccess after authentication. These loaders are read-only;
 // children retain the real authenticated CRUD adapters and existing session boundary.
-export default function ConnectedAdminWorkspace({ children, basePath = '/preview/management', loaders = defaultLoaders }) {
+export default function ConnectedAdminWorkspace({ children, basePath = '/management', loaders = defaultLoaders }) {
   const { pathname } = useLocation()
   const resource = metrics.find(([key]) => pathname === `${basePath}/${key}`)?.[0]
   const overview = pathname === basePath || pathname === `${basePath}/`

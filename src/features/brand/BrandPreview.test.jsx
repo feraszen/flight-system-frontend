@@ -33,8 +33,8 @@ it('removes the redundant UTC TIME label from the flight information heading', (
   expect(screen.getByRole('heading', { name: 'Departures', exact: true })).toBeInTheDocument()
   expect(screen.queryByText('UTC TIME', { exact: true })).not.toBeInTheDocument()
 })
-it('retains the original arrivals route', async () => {
+it('serves the approved Home at the root', async () => {
   setup('/')
   expect(await screen.findByText('No airports available.')).toBeInTheDocument()
-  expect(screen.queryByRole('heading', { name: /Your airport network/ })).not.toBeInTheDocument()
+  expect(screen.getByRole('heading', { name: /Your airport network/ })).toBeInTheDocument()
 })

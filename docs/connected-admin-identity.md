@@ -39,3 +39,7 @@ Before deployment: teammate review, passing Actions, dependency-ordered merges, 
 | Amplify preview and real cloud smoke test | Pending after review |
 
 Trello: https://trello.com/c/NqaWVTNv/18-sky-link-interactive-administration-redesign-five-management-pages
+
+## Default-route promotion
+
+The follow-up [default green routes](default-green-routes.md) promotes this connected layout to `/management/*` and redirects its old `/preview/management/*` links. Read that document for the current deployment paths.

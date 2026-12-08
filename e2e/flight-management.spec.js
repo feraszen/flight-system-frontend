@@ -60,7 +60,7 @@ test('flight CRUD validates relationships and UTC, recovers conflicts and persis
   await page.getByLabel('Status', { exact: true }).selectOption('BOARDING')
   await page.getByRole('button', { name: 'Save flight' }).click()
   await page.reload(); await signInForTest(page)
-  await expect(page.getByRole('cell', { name: 'BOARDING', exact: true })).toBeVisible()
+  await expect(page.getByRole('row').filter({ has: page.getByRole('rowheader', { name: 'TEST01' }) }).locator('[data-flight-status="BOARDING"]')).toBeVisible()
   await page.setViewportSize({ width: 390, height: 844 })
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   await page.getByRole('button', { name: 'Delete TEST01' }).click()

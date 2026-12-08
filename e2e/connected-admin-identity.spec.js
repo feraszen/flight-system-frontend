@@ -20,7 +20,7 @@ test('approved connected identity preserves sign-in, authenticated writes and se
     return route.fulfill({ json: path.endsWith('/airports') ? airports : [] })
   })
   await page.route('https://api.open-meteo.com/**', route => route.fulfill({ json: weatherFixtures }))
-  await page.goto('/preview/management/airports')
+  await page.goto('/management/airports')
   await expect(page.getByRole('heading', { name: 'Administrator sign in' })).toBeVisible()
   await expect(page.getByRole('navigation', { name: 'Management navigation' })).toHaveCount(0)
   await page.getByLabel('Administrator password').fill('isolated-fixture-password')

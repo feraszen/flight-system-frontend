@@ -7,7 +7,7 @@ test('final boards show all six airport counts and reload status without writes'
   page.on('pageerror', error => errors.push(error.message))
   await page.route('**/api/airports', route => { methods.push(route.request().method()); return route.fulfill({ json: finalAirports }) })
   await page.route('**/api/flights', route => { methods.push(route.request().method()); return route.fulfill({ json: flights }) })
-  for (const [path, title, counts] of [['/', 'Arrivals', [2, 1, 1]], ['/departures', 'Departures', [1, 2, 1]]]) {
+  for (const [path, title, counts] of [['/arrivals', 'Arrivals', [2, 1, 1]], ['/departures', 'Departures', [1, 2, 1]]]) {
     await page.goto(path)
     for (let index = 0; index < finalAirports.length; index++) {
       const airport = finalAirports[index]
@@ -18,7 +18,7 @@ test('final boards show all six airport counts and reload status without writes'
       await expect(table.getByRole('columnheader', { name: 'Gate', exact: true })).toBeVisible()
     }
   }
-  await page.goto('/')
+  await page.goto('/arrivals')
   await expect(page.getByRole('rowheader', { name: 'DEMO102' })).toBeVisible()
   flights = flights.map(row => row.id === 2 ? { ...row, status: 'CANCELLED' } : row)
   await page.getByRole('button', { name: 'Refresh flights' }).click()
