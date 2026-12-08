@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test'
 import { finalAirports, finalFlights } from '../src/test/final-flight-fixtures'
+import { weatherFixtures } from '../src/test/weather-fixtures'
+
+test.beforeEach(async ({ page }) => { await page.route('https://api.open-meteo.com/**', route => route.fulfill({ json: weatherFixtures })) })
 
 test('green preview navigation, motion controls and responsive layout', async ({ page }, testInfo) => {
   const errors = []

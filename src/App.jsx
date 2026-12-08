@@ -10,9 +10,9 @@ import FlightManagement from './features/admin/FlightManagement'
 import AdminAccess from './features/admin/AdminAccess'
 import BrandPreview from './features/brand/BrandPreview'
 
-export default function App({ loadAirports = listAirports, loadFlights = listFlights }) {
+export default function App({ loadAirports = listAirports, loadFlights = listFlights, loadWeather }) {
   const location = useLocation()
-  if (location.pathname === '/preview' || location.pathname.startsWith('/preview/')) return <BrandPreview loadAirports={loadAirports} loadFlights={loadFlights} />
+  if (location.pathname === '/preview' || location.pathname.startsWith('/preview/')) return <BrandPreview loadAirports={loadAirports} loadFlights={loadFlights} loadWeather={loadWeather} />
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
     <header className="site-header"><div className="header-inner">

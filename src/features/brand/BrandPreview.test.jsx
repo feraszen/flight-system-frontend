@@ -4,11 +4,11 @@ import { MemoryRouter } from 'react-router-dom'
 import { expect, it, vi } from 'vitest'
 import App from '../../App'
 
-const setup = path => render(<MemoryRouter initialEntries={[path]}><App loadAirports={vi.fn().mockResolvedValue([])} loadFlights={vi.fn().mockResolvedValue([])} /></MemoryRouter>)
-it('offers a separate home preview without claiming sample weather is real', async () => {
+const setup = path => render(<MemoryRouter initialEntries={[path]}><App loadAirports={vi.fn().mockResolvedValue([])} loadFlights={vi.fn().mockResolvedValue([])} loadWeather={vi.fn().mockResolvedValue(['YYZ · test forecast'])} /></MemoryRouter>)
+it('offers a separate home preview with attributed forecasts and labelled project flights', async () => {
   setup('/preview/home')
   expect(screen.getByRole('heading', { name: /Your airport network/ })).toBeInTheDocument()
-  expect(screen.getByText(/Illustrative data, not a live forecast/)).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: /Open-Meteo/ })).toBeInTheDocument()
   const user = userEvent.setup()
   await user.click(screen.getByRole('button', { name: 'Pause flight updates' }))
   expect(screen.getByRole('button', { name: 'Resume flight updates' })).toHaveAttribute('aria-pressed', 'true')

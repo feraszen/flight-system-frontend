@@ -25,7 +25,7 @@ Open `http://127.0.0.1:5173/preview/home`. These command-scoped public URLs do n
 - Existing protected CRUD components and memory-only administrator authentication are reused, with navigation contained within `/preview/management/*`.
 - About us credits Feras Zen (Frontend & UI/UX) and Darrell Declaro (Backend & DevOps). Supplied email, website and phone are labelled academic demo details.
 - Footer includes the requested copyright wording, repository/documentation links, demo-only social buttons, Home links on subpages and Back to top.
-- Black/white aviation and blue/black 24-hour weather tickers contain **illustrative samples**, not live information. Both have pause/resume buttons, pause on hover/focus and respect reduced motion. External traffic tracking links to `https://globe.airplanes.live/` in a separate tab.
+- Black/white flight updates poll the project API every minute and are labelled demo records. Blue/black weather uses actual 24-hour Open-Meteo forecasts, refreshed every 30 minutes. See [live ticker contract](live-tickers.md). Both have pause/resume buttons, pause on hover/focus and respect reduced motion. External traffic tracking links to `https://globe.airplanes.live/` in a separate tab.
 
 ## Validation and review
 
@@ -33,4 +33,4 @@ Run `npm run lint`, `npm test`, `npm run build`, and `npm run test:e2e`. New tes
 
 The existing Frontend CI workflow runs lint, coverage, build, dependency audit, browser tests and a Docker smoke test on `feature/**` pushes. This change also adds PR checks for the current stacked deployment base branch. No quality gate or existing test is removed.
 
-Darrell: review this PR after its base PRs, then configure a separate Amplify branch preview if needed. Import the `/preview` SPA rules from `amplify-rewrites.json` for that preview environment. Do not replace the submission site's deployment branch until visual acceptance, passing CI and teammate review. The original tested route set remains the fallback. Aviationstack and real weather services remain outside this change.
+Darrell: review this PR after its base PRs, then configure a separate Amplify branch preview if needed. Import the `/preview` SPA rules from `amplify-rewrites.json` for that preview environment. Do not replace the submission site's deployment branch until visual acceptance, passing CI and teammate review. The original tested route set remains the fallback. Aviationstack remains outside this change. Weather source and live ticker scope are documented in [live tickers](live-tickers.md).

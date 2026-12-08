@@ -86,3 +86,5 @@ Use small feature branches, PRs, successful GitHub Actions and teammate review b
 Official references: [Vite](https://vite.dev/guide/), [Vitest](https://vitest.dev/guide/features.html), [Playwright web servers](https://playwright.dev/docs/test-webserver).
 
 - [Sky Link interactive identity preview and testing guide](docs/green-identity-preview.md)
+
+- [Flight updates and real 24-hour weather: sources, refresh and tests](docs/live-tickers.md)

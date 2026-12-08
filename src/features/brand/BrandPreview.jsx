@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import FlightBoard from '../flights/FlightBoard'
 import AdminAccess from '../admin/AdminAccess'
@@ -7,20 +7,13 @@ import AirlineManagement from '../admin/AirlineManagement'
 import AircraftManagement from '../admin/AircraftManagement'
 import GateManagement from '../admin/GateManagement'
 import FlightManagement from '../admin/FlightManagement'
+import LiveTicker from './LiveTicker'
+import { loadAirportWeather, summarizeFlights } from './live-feeds'
 import './brand-preview.css'
 
 const base = '/preview'
 const brand = 'Sky Link SMART AIRPORT & TRAVEL MANAGEMENT'
 const copyrightYear = new Date().getFullYear()
-function Ticker({ weather = false }) {
-  const [paused, setPaused] = useState(false)
-  const label = weather ? '24h weather' : 'Flight updates'
-  const text = weather ? 'SAMPLE FORECAST · YYZ 4°C cloudy · DXB 27°C clear · FRA 7°C rain · Illustrative data, not a live forecast.' : 'SAMPLE UPDATES · Demonstration departure · Demonstration arrival · Delay and rescheduling examples. Not live operational news.'
-  return <section className={`brand-ticker ${weather ? 'weather' : 'aviation'}`} aria-label={label}>
-    <strong>{label}</strong><div className="ticker-window"><p className={paused ? 'paused' : ''}>{text}</p></div>
-    <button aria-label={`${paused ? 'Resume' : 'Pause'} ${label.toLowerCase()}`} aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? '▶' : 'Ⅱ'}</button>
-  </section>
-}
 function ExternalTraffic() {
   return <a className="traffic-link" href="https://globe.airplanes.live/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◎</span><span><strong>Explore global air traffic ↗</strong><small>globe.airplanes.live · External website</small></span></a>
 }
@@ -46,16 +39,17 @@ function About() {
     <div className="founder-grid"><section className="panel"><h2>Contact — academic demo details</h2><dl><dt>Email</dt><dd><a href="mailto:info@skylink.com">info@skylink.com</a></dd><dt>Web</dt><dd>skylink.ca</dd><dt>Phone</dt><dd>+1 (709) 999-9999</dd></dl><p className="fine-print">Contact details supplied for this academic demonstration.</p></section><section className="panel"><h2>Learning through practice</h2><p>Exploring software engineering with Java, JavaScript, Python, HTML, CSS, HTTP, REST APIs, testing and cloud tools.</p><p className="fine-print">Technologies describe learning goals and project tooling.</p><ExternalTraffic /></section></div></>
 }
 function Documentation() {
-  return <section className="panel"><h1>Project documentation</h1><p>Academic software project by Feras Zen and Darrell Declaro. Flight records come from the configured project API. The news and 24-hour weather tickers are clearly labelled illustrative samples, not live services.</p><p>Administrator sessions use memory-only JWTs; reloading requires signing in again. Never share passwords or tokens.</p><ul><li><a href="https://github.com/feraszen/flight-system-frontend" target="_blank" rel="noopener noreferrer">Frontend repository and README ↗</a></li><li><a href="https://github.com/dralodrec/Flight-Management-System-with-Docker-API-AWS" target="_blank" rel="noopener noreferrer">Backend repository and API documentation ↗</a></li></ul><p>Existing project tests and deployment documentation remain in the repositories. This preview does not claim a commercial service or live forecast.</p></section>
+  return <section className="panel"><h1>Project documentation</h1><p>Academic software project by Feras Zen and Darrell Declaro. Flight records come from the configured project API. Flight updates poll the project API every minute and are labelled demo records, not worldwide flight news. The weather ticker displays 24-hour model forecasts from Open-Meteo, refreshed every 30 minutes, with source, forecast period and fetch time.</p><p>Administrator sessions use memory-only JWTs; reloading requires signing in again. Never share passwords or tokens.</p><ul><li><a href="https://github.com/feraszen/flight-system-frontend" target="_blank" rel="noopener noreferrer">Frontend repository and README ↗</a></li><li><a href="https://github.com/dralodrec/Flight-Management-System-with-Docker-API-AWS" target="_blank" rel="noopener noreferrer">Backend repository and API documentation ↗</a></li></ul><p>Existing project tests and deployment documentation remain in the repositories. Forecasts are not airport instrument observations or aviation briefing products. This preview does not claim a commercial service.</p></section>
 }
 function Footer() {
   const [notice, setNotice] = useState('')
-  return <footer className="brand-footer"><div className="footer-columns"><div><h2>Sky Link</h2><strong>SMART AIRPORT & TRAVEL MANAGEMENT</strong><p>An academic software development project.</p></div><div className="footer-links"><Link to={`${base}/about`}>About us</Link><Link to={`${base}/documentation`}>Documentation</Link><a href="https://github.com/feraszen/flight-system-frontend" target="_blank" rel="noopener noreferrer">Project repository ↗</a><span>Feras Zen & Darrell Declaro</span></div><div><p>Follow us — demo links</p><div className="social-buttons">{[['Facebook','f'],['Instagram','◎'],['LinkedIn','in'],['YouTube','▶']].map(([name,icon]) => <button key={name} aria-label={`${name} — demo only`} onClick={() => setNotice(`${name} is for demonstration only; no social account is connected.`)}>{icon}</button>)}</div>{notice && <p role="status">{notice}</p>}</div></div><div className="footer-bottom"><span>© {copyrightYear} {brand}. All rights reserved.</span><span>Academic demonstration</span><a href="#preview-top">Back to top ↑</a></div></footer>
+  return <footer className="brand-footer"><div className="footer-columns"><div><h2>Sky Link</h2><strong>SMART AIRPORT & TRAVEL MANAGEMENT</strong><p>An academic software development project.</p></div><div className="footer-links"><Link to={`${base}/about`}>About us</Link><Link to={`${base}/documentation`}>Documentation</Link><a href="https://github.com/feraszen/flight-system-frontend" target="_blank" rel="noopener noreferrer">Project repository ↗</a><span>Feras Zen & Darrell Declaro</span><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Weather data: Open-Meteo ↗</a></div><div><p>Follow us — demo links</p><div className="social-buttons">{[['Facebook','f'],['Instagram','◎'],['LinkedIn','in'],['YouTube','▶']].map(([name,icon]) => <button key={name} aria-label={`${name} — demo only`} onClick={() => setNotice(`${name} is for demonstration only; no social account is connected.`)}>{icon}</button>)}</div>{notice && <p role="status">{notice}</p>}</div></div><div className="footer-bottom"><span>© {copyrightYear} {brand}. All rights reserved.</span><span>Academic demonstration</span><a href="#preview-top">Back to top ↑</a></div></footer>
 }
-export default function BrandPreview({ loadAirports, loadFlights }) {
+export default function BrandPreview({ loadAirports, loadFlights, loadWeather = loadAirportWeather }) {
+  const loadFlightUpdates = useCallback(async signal => summarizeFlights(await loadFlights(signal)), [loadFlights])
   const { pathname, search } = useLocation()
   const initialAirportId = new URLSearchParams(search).get('airport') || ''
-  return <div className="brand-preview" id="preview-top"><a className="skip-link" href="#preview-main">Skip to content</a><header className="brand-header"><Link className="brand-logo" to={`${base}/home`} aria-label="Sky Link preview home"><img src="/brand-preview/skylink-transparent.png" alt="Sky Link SMART AIRPORT & TRAVEL MANAGEMENT" /></Link><nav aria-label="Preview navigation">{[['Home','home'],['Arrivals','arrivals'],['Departures','departures'],['Administration','management/airports'],['About us','about']].map(([name,path]) => <NavLink key={path} to={`${base}/${path}`}>{name}</NavLink>)}</nav><span className="preview-label">DESIGN PREVIEW</span></header><Ticker /><Ticker weather /><main id="preview-main" className="brand-main">{!['/preview','/preview/home'].includes(pathname) && <div className="subpage-home"><Link to={`${base}/home`}>← Home</Link></div>}<Routes>
+  return <div className="brand-preview" id="preview-top"><a className="skip-link" href="#preview-main">Skip to content</a><header className="brand-header"><Link className="brand-logo" to={`${base}/home`} aria-label="Sky Link preview home"><img src="/brand-preview/skylink-transparent.png" alt="Sky Link SMART AIRPORT & TRAVEL MANAGEMENT" /></Link><nav aria-label="Preview navigation">{[['Home','home'],['Arrivals','arrivals'],['Departures','departures'],['Administration','management/airports'],['About us','about']].map(([name,path]) => <NavLink key={path} to={`${base}/${path}`}>{name}</NavLink>)}</nav><span className="preview-label">DESIGN PREVIEW</span></header><LiveTicker load={loadFlightUpdates} interval={60000} /><LiveTicker weather load={loadWeather} interval={1800000} /><main id="preview-main" className="brand-main">{!['/preview','/preview/home'].includes(pathname) && <div className="subpage-home"><Link to={`${base}/home`}>← Home</Link></div>}<Routes>
     <Route path="/preview" element={<Home loadAirports={loadAirports} />} /><Route path="/preview/home" element={<Home loadAirports={loadAirports} />} />
     <Route path="/preview/arrivals" element={<FlightBoard key={search} initialAirportId={initialAirportId} networkLabel="UTC TIME" direction="arrivals" loadAirports={loadAirports} loadFlights={loadFlights} />} /><Route path="/preview/departures" element={<FlightBoard networkLabel="UTC TIME" direction="departures" loadAirports={loadAirports} loadFlights={loadFlights} />} />
     <Route path="/preview/about" element={<About />} /><Route path="/preview/documentation" element={<Documentation />} />
