@@ -1,31 +1,111 @@
-# SkyLink — Flight Management Frontend
+# Sky Link — Smart Airport & Travel Management
 
-React/Vite frontend for the Semester 4 Final Sprint. Feras owns frontend/UI; Darrell owns backend/DevOps and reviews integration.
+A full-stack academic Flight Management System built by **Feras Zen** and **Darrell Declaro** for the Semester 4 Final Sprint. This repository contains the React/Vite frontend; the Java Spring Boot backend is maintained separately.
 
-## Current application
+**[Open the cloud application](https://chore-amplify-cloud-deployment.d2jmk986i9inik.amplifyapp.com/)** · **[Backend repository](https://github.com/dralodrec/Flight-Management-System-with-Docker-API-AWS)** · **[Shared Trello board](https://trello.com/b/WACY6XOu)**
 
-- `/`: approved green Home; `/arrivals`: arrivals; `/departures`: departures. Both flight boards read the configured final API (local port 8081 by default), select actual airports, filter by destination/origin ID and sort by the relevant scheduled time. Tables show flight number, other airport, airline, aircraft model, UTC schedule, gate and status. Missing gates show Unassigned. Refresh reads current API data; errors never fall back to sample records.
-- `/management/airports`, `/management/airlines`, `/management/aircraft`, `/management/gates`, `/management/flights`: connected CRUD, relationship selection, validation, error recovery and confirmed deletion.
-- `/admin`: labelled historical design preview with links to connected pages. Sample changes there are temporary and do not call the API.
+> **Release status — December 8, 2026:** Feras confirmed that the cloud website opens with the approved green Sky Link interface as the default. Local Version 0 is complete. Final acceptance of the redesigned cloud release, deployed commit/deployment identifiers, screenshots and demonstration video are still being finalized. Deployment through Darrell's integration branch does not mean every PR has been merged into this repository's `main`.
 
-Feras confirmed successful local manual CRUD/reload/cancel-delete tests for all five entities, retention of the demonstration records, and the public boards' six airport/direction counts. These are user-executed tests, distinct from automated HTTP fixtures. A subsequent backend/MySQL container restart retained the data, confirmed by Feras. Status-edit refresh and referenced-delete protection were also confirmed by Feras. Additional real reassignment/duplicate/error cases, teammate reviews and AWS verification remain pending. See [board migration and evidence](docs/final-flight-board.md).
+## Features
 
-## Run locally (Node 24)
+- **Public flight boards:** arrivals and departures, API-loaded airport selection, search/status filtering, UTC schedules, gate assignments, airline logos and colored flight-status badges. Unassigned gates are identified clearly.
+- **Connected administration:** protected dashboard and CRUD for Airport, Airline, Aircraft, Gate and Flight, with related-record selectors, validation, save-error recovery and deletion confirmation. The backend enforces authorization and reference protection.
+- **Dashboard:** counts from the API, airport directory and flight records. Counts are labelled snapshots; use **Refresh dashboard** after changes.
+- **Flight updates:** project flight records refresh every minute. These are demonstration records, not a worldwide operational flight feed. Aviationstack integration has not been enabled.
+- **24-hour weather:** Open-Meteo forecasts near Toronto Pearson, Dubai and Frankfurt refresh every 30 minutes. Fetch timestamps use the visitor's browser timezone; flight schedules and forecast periods remain UTC. These are model forecasts, not aviation briefing products.
+- **Responsive identity:** forest green and `#F5F7F6`, original Sky Link logo, compact sticky header, desktop/mobile layouts, keyboard focus styles, reduced-motion handling and ticker pause controls.
+- **Information pages:** About us, project documentation, external global flight-tracking link, copyright/footer and clearly labelled demonstration social buttons.
 
-Start Darrell's final backend separately at `http://localhost:8081`, with health at `/actuator/health`. Keep its database separate from the old midterm setup.
+## Application routes
+
+| Route | Purpose |
+|---|---|
+| `/` | Green Sky Link Home |
+| `/arrivals` | Public arrivals board |
+| `/departures` | Public departures board |
+| `/management` | Protected administration overview |
+| `/management/airports` | Airport management |
+| `/management/airlines` | Airline management |
+| `/management/aircraft` | Aircraft management |
+| `/management/gates` | Gate management |
+| `/management/flights` | Flight management |
+| `/about` | Founders and academic contact details |
+| `/documentation` | Project documentation and repository links |
+
+Old public and connected `/preview/*` links redirect to the corresponding canonical routes, preserving query parameters and fragments. `/home` redirects to `/`. The explicit `/preview/admin-design/*` sandbox remains separate: its edits are temporary and never published. Historical `/admin/*` wireframes are also labelled, temporary and network-isolated.
+
+See [default-route promotion and deployment steps](docs/default-green-routes.md).
+
+## Team and architecture
+
+| Developer | Responsibility |
+|---|---|
+| **Feras Zen** | Frontend, UI/UX, responsive layouts, REST integration, frontend tests and documentation |
+| **Darrell Declaro** | Spring Boot API, MySQL, backend tests, Docker, AWS infrastructure and deployment |
+
+```mermaid
+flowchart LR
+    Browser[React application in browser] -->|HTTPS static assets| Amplify[AWS Amplify]
+    Browser -->|HTTPS REST requests| CloudFront[CloudFront API endpoint]
+    CloudFront --> EC2[Spring Boot on EC2]
+    EC2 --> RDS[MySQL on RDS]
+```
+
+The frontend uses React, Vite and React Router; tests use Vitest/Testing Library and Playwright. GitHub Actions runs quality checks and Docker smoke testing. The frontend Docker image uses Node 24 for building and unprivileged NGINX for serving.
+
+## Run locally
+
+Use **Node.js 24**, npm and Git. For the current green application before its full PR chain reaches `main`, clone the implementation branch:
 
 ```bash
-cd "$HOME/Documents/Codex/flight-system-frontend"
+git clone --branch feature/default-green-routes https://github.com/feraszen/flight-system-frontend.git
+cd flight-system-frontend
 npm ci
+```
+
+If you already have the repository, preserve your changes before switching branches. Use the reviewed integration branch once the team completes the merges.
+
+### Option A — use the deployed API
+
+In Git Bash on Windows:
+
+```bash
+VITE_API_BASE_URL=https://d1xef1cm8smnyi.cloudfront.net/api \
+VITE_ADMIN_API_BASE_URL=https://d1xef1cm8smnyi.cloudfront.net/api \
+npm run dev -- --host 127.0.0.1 --port 5173
+```
+
+Open **http://127.0.0.1:5173/**. Connected administration writes affect the configured backend; use disposable test records for acceptance checks. Obtain administrator credentials through the team's private channel, never through this README.
+
+### Option B — use Darrell's local backend
+
+Run the backend/database using the instructions in the separate backend repository. The final local API uses port **8081**, separate from the older midterm API on 8080.
+
+Create a local `.env` from `.env.example` without overwriting an existing configuration:
+
+```bash
 cp -n .env.example .env
 npm run dev
 ```
 
-Open `http://127.0.0.1:5173`. The example config uses `/api` for both public and admin clients; Vite proxies it to port 8081. If `.env` already exists, update its URLs to the final API and restart Vite. A direct browser URL may be `http://localhost:8081/api` for both `VITE_API_BASE_URL` and `VITE_ADMIN_API_BASE_URL`; backend CORS must permit the frontend origin. Do not point this version at the incompatible legacy API on 8080.
+The example contains:
 
-For Amplify use the actual HTTPS API root including `/api` in both variables and rebuild. All `VITE_*` values are public; never put passwords in them or commit `.env`. An empty admin variable disables connected write pages. This configuration is not authentication; backend admin protection/restricted demo access still requires agreement before public deployment.
+```dotenv
+VITE_API_BASE_URL=/api
+VITE_ADMIN_API_BASE_URL=/api
+```
 
-## Verify
+Vite proxies `/api` to `http://localhost:8081`. Backend health is available at `http://localhost:8081/actuator/health`. Direct API URLs such as `http://localhost:8081/api` also require the frontend origin to be allowed by backend CORS.
+
+Keep the dev server terminal open. Stop it with **Ctrl+C** before starting another Vite process for this project. Restart Vite after environment changes. Use port 5173 unless the backend's allowed origins have been updated accordingly.
+
+### Configuration and administrator sessions
+
+Both `VITE_*` values are **public browser configuration**, not secrets. Never put passwords, JWTs or provider keys in them, and never commit `.env`.
+
+Administrator JWTs stay in memory. Signing out, browser reload, token expiry or an unauthorized response ends the session. Writes use the existing authenticated API client; the backend remains the authorization boundary. No password or token belongs in screenshots, videos, logs or repository evidence.
+
+## Tests and GitHub Actions
 
 ```bash
 npm run lint
@@ -36,25 +116,28 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Browser fixtures expect a build using `/api` for both API variables. In PowerShell:
+Browser fixtures expect a production build configured with `/api` for both API roots. PowerShell example:
 
 ```powershell
 $env:VITE_API_BASE_URL='/api'
 $env:VITE_ADMIN_API_BASE_URL='/api'
 npm run build
-$env:PLAYWRIGHT_CHANNEL='chrome'
 npm run test:e2e
 ```
 
-Chrome is optional; omit its channel to use Playwright Chromium. CI installs Chromium, runs coverage/lint/build/audit/browser checks, then builds and smoke-tests the frontend Docker image. The optional actual-service browser check requires final API on 8081, Vite on 5173, and YYZ/DXB/FRA with nonempty flights:
+To use installed Chrome instead of Playwright Chromium, set `$env:PLAYWRIGHT_CHANNEL='chrome'` before the browser command. Windows runner cleanup can remain open after cases are reported; check the final CI result separately.
+
+**Latest documented implementation validation:** 180 unit/component tests, lint and production build passed. [PR #24's Actions run #73](https://github.com/feraszen/flight-system-frontend/actions/runs/48102734287) passed quality checks, the browser suite and Docker build/smoke testing. The workflow retains coverage and browser evidence as artifacts and includes a dependency audit.
+
+Fixture tests verify frontend behavior; they do not prove real MySQL persistence or cloud recovery. The optional real-service GET test requires the separately configured local API/demo data and is not part of routine CI:
 
 ```bash
 SKYLINK_LIVE_API=1 PLAYWRIGHT_CHANNEL=chrome npm run test:e2e
 ```
 
-That check uses only GET. CI explicitly skips it; fixture tests do not establish MySQL or AWS persistence. On restricted Windows sessions, start `npm run preview` separately if automatic server teardown hangs; reuse it for testing and stop it afterward.
-
 ## Docker frontend
+
+With Docker Desktop running:
 
 ```bash
 docker compose config --quiet
@@ -64,35 +147,44 @@ curl http://localhost:8088/healthz
 curl http://localhost:8088/api/airports
 ```
 
-Open `http://localhost:8088`. Node 24 builds the UI and unprivileged NGINX serves it on container port 8080, with localhost host port 8088. `/api` defaults to `http://host.docker.internal:8081`. Both public/admin roots are built as `/api`. This Compose starts only the frontend, not the backend/database. Its health check checks frontend serving, not database readiness.
+Open **http://localhost:8088/**. This Compose starts only the frontend; start the backend/database separately. NGINX serves on container port 8080, mapped to host port 8088. The runtime API upstream defaults to `http://host.docker.internal:8081`.
 
-For a shared backend network, set `API_UPSTREAM` to the actual service root, without `/api`, e.g. `http://backend:8080` only if that service/network is configured. Local Docker engine access from the assistant session was denied; remote image/runtime evidence comes from GitHub Actions. The old isolated midterm scripts on port 3307 are retained for historical use in [local MySQL notes](docs/local-mysql.md); they are not required for this final application.
+Set `API_UPSTREAM` to the actual backend service root **without `/api`** when using another Docker network or deployment. A healthy frontend container confirms serving readiness, not database health.
 
-## Documentation and workflow
+## AWS deployment and acceptance
 
-- AWS handoff: `amplify.yml` builds against `https://d1xef1cm8smnyi.cloudfront.net/api`; see [deployment handoff](docs/deployment-handoff.md) for review gates, SPA rules and cloud acceptance. Local `.env` remains independent.
+- **Frontend:** [AWS Amplify application](https://chore-amplify-cloud-deployment.d2jmk986i9inik.amplifyapp.com/).
+- **API:** `https://d1xef1cm8smnyi.cloudfront.net/api`.
+- **Infrastructure:** Darrell reported the EC2/RDS/CloudFront backend deployment and Amplify integration. The exact final deployed frontend/backend SHAs and Amplify deployment ID must be recorded for submission.
+- **Build:** `amplify.yml` installs dependencies, runs lint/tests and builds `dist`. Keep both API environment values pointing to the HTTPS API root including `/api`.
+- **Routing:** retain the Amplify SPA rewrite for deep links. The application source now renders green Home at `/`; no hosting redirect to `/preview/home` is required.
 
-- [Administrator login and JWT setup / acceptance](docs/admin-auth-integration.md)
+Local CRUD, authentication, reference rejection and restart retention were confirmed by Feras. Earlier cloud CRUD acceptance is recorded separately in [December 7 evidence](docs/cloud-acceptance-2026-12-07.md). On December 8, Feras confirmed the redesigned deployed site opens successfully; that confirmation alone is not a repeat of every cloud CRUD scenario.
 
-- [Current test acceptance register](docs/test-acceptance-register.md), [demo video script](docs/demo-video-script.md) and [mobile readiness](docs/mobile-demo-readiness.md)
+Remaining release evidence: final redesigned-cloud navigation/deep-link reload, five-page authenticated CRUD/reference checks, mobile/sign-out checks, exact deployment identifiers, screenshots, demonstration video and individual submissions. Local Version 0 is complete; the newer cloud acceptance task remains in Testing.
 
-- [Current contract status](docs/api-contract-status.md)
-- [Airport](docs/airport-api-integration.md), [Airline](docs/airline-api-integration.md), [Aircraft](docs/aircraft-api-integration.md), [Gate](docs/gate-api-integration.md), [Flight](docs/flight-api-integration.md) setup and acceptance checklists
-- [Implementation plan](docs/implementation-plan.md), [manual scenarios](docs/manual-tests.md), [deployment handoff](docs/deployment-handoff.md)
-- [Shared Trello board](https://trello.com/b/WACY6XOu)
+## Documentation
 
-Use small feature branches, PRs, successful GitHub Actions and teammate review before merge. Current PRs are stacked; review/merge their dependencies in order. Do not claim a review, branch protection or AWS deployment merely because CI passes. Keep frontend and backend repositories separate; see [CONTRIBUTING.md](CONTRIBUTING.md).
+| Topic | Guide |
+|---|---|
+| Canonical routes and Darrell deployment steps | [Default green routes](docs/default-green-routes.md) |
+| Protected administration layout | [Connected administration identity](docs/connected-admin-identity.md) |
+| Temporary five-entity design sandbox | [Administration preview](docs/admin-design-preview-v2.md) |
+| Authentication and manual acceptance | [JWT integration](docs/admin-auth-integration.md) |
+| API compatibility | [Contract status](docs/api-contract-status.md) |
+| Flight and weather sources | [Live tickers](docs/live-tickers.md) |
+| Logos and flight status styling | [Flight board branding](docs/flight-board-branding.md) |
+| Test evidence | [Acceptance register](docs/test-acceptance-register.md) |
+| Cloud handoff | [Deployment handoff](docs/deployment-handoff.md) |
+| Demonstration preparation | [Video script](docs/demo-video-script.md) · [Mobile readiness](docs/mobile-demo-readiness.md) |
 
-Official references: [Vite](https://vite.dev/guide/), [Vitest](https://vitest.dev/guide/features.html), [Playwright web servers](https://playwright.dev/docs/test-webserver).
+Entity integration guides: [Airport](docs/airport-api-integration.md), [Airline](docs/airline-api-integration.md), [Aircraft](docs/aircraft-api-integration.md), [Gate](docs/gate-api-integration.md), [Flight](docs/flight-api-integration.md).
 
-- [Sky Link interactive identity preview and testing guide](docs/green-identity-preview.md)
+## Collaboration and project status
 
-- [Flight updates and real 24-hour weather: sources, refresh and tests](docs/live-tickers.md)
+Use short-lived branches, small PRs, successful GitHub Actions and teammate review before merging. Keep frontend and backend repositories separate. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-- [Flight board status badges and airline logo sources](docs/flight-board-branding.md)
+- [Local Version 0 milestone — Completed](https://trello.com/c/lkm4QKgy/16-local-version-0-integrate-react-api-and-mysql).
+- [Redesigned cloud acceptance and evidence — Testing](https://trello.com/c/NqaWVTNv/18-sky-link-interactive-administration-redesign-five-management-pages).
 
-- [Interactive administration design preview: setup, scope and tests](docs/admin-design-preview-v2.md)
-
-Approved connected administration layout: [rollout and validation](docs/connected-admin-identity.md).
-
-Default green interface and deployment routing: [canonical routes, compatibility redirects and Darrell deployment steps](docs/default-green-routes.md).
+© 2026 **Sky Link SMART AIRPORT & TRAVEL MANAGEMENT**. An academic software development project. The in-app contact details and social buttons are demonstration content; this project does not claim a commercial travel service.
