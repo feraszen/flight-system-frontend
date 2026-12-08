@@ -12,7 +12,7 @@ const configuredApi = root ? createFlightAdminApi(root) : null
 const configuredSources = root ? { airports: createAirportAdminApi(root), airlines: createAirlineAdminApi(root), aircraft: createAircraftAdminApi(root), gates: createGateAdminApi(root) } : null
 const columns = [{ key: 'flightNumber', label: 'Flight number' }, { key: 'route', label: 'Route' }, { key: 'airlineName', label: 'Airline' }, { key: 'scheduledDeparture', label: 'Departure (UTC)' }, { key: 'scheduledArrival', label: 'Arrival (UTC)' }, { key: 'status', label: 'Status' }]
 
-export default function FlightManagement({ api = configuredApi, sources = configuredSources }) {
+export default function FlightManagement({ api = configuredApi, sources = configuredSources, prerequisiteHref = '/admin' }) {
   const [rows, setRows] = useState([])
   const [lookups, setLookups] = useState({ airports: [], airlines: [], aircraft: [], gates: [] })
   const [status, setStatus] = useState('loading')
@@ -56,7 +56,7 @@ export default function FlightManagement({ api = configuredApi, sources = config
   const visible = rows.filter(row => columns.some(column => String(display(row, column.key)).toLowerCase().includes(query.trim().toLowerCase())))
   return <>
     <div className="page-heading"><div><p className="eyebrow">CONNECTED ADMINISTRATION</p><h1>Manage flights</h1><p>Schedules are shown in UTC. Changes are saved to the configured API.</p></div><button ref={add} disabled={status !== 'ready' || busy || !!editing || !canCreate} onClick={() => { setEditing({}); setDeleting(null); setError(''); setNotice('') }}>Add flight</button></div>
-    {status === 'ready' && !canCreate && <p role="status">Create at least two airports and an aircraft assigned to an airline before adding flights. <a href="/admin">Manage prerequisite records</a></p>}
+    {status === 'ready' && !canCreate && <p role="status">Create at least two airports and an aircraft assigned to an airline before adding flights. <a href={prerequisiteHref}>Manage prerequisite records</a></p>}
     {notice && <p role="status" className="preview-notice">{notice}</p>}
     {error && <p role="alert" className="form-alert">{error}</p>}
     {status === 'loading' && <p role="status">Loading flights and related records…</p>}

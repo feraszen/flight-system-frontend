@@ -1,7 +1,6 @@
-import { useEffect, useState } from 'react'
-import { Link, NavLink, Route, Routes } from 'react-router-dom'
+import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { listAirports, listFlights } from './lib/api'
-import FlightList from './features/flights/FlightList'
+import FlightBoard from './features/flights/FlightBoard'
 import AdminPreview from './features/admin/AdminPreview'
 import AirportManagement from './features/admin/AirportManagement'
 import AirlineManagement from './features/admin/AirlineManagement'
@@ -9,53 +8,11 @@ import AircraftManagement from './features/admin/AircraftManagement'
 import GateManagement from './features/admin/GateManagement'
 import FlightManagement from './features/admin/FlightManagement'
 import AdminAccess from './features/admin/AdminAccess'
-
-function FlightBoard({ direction, loadAirports, loadFlights }) {
-  const [state, setState] = useState({ status: 'loading', airports: [] })
-  const [selectedId, setSelectedId] = useState('')
-  const [attempt, setAttempt] = useState(0)
-
-  useEffect(() => {
-    const controller = new AbortController()
-    loadAirports(controller.signal).then((airports) => {
-      if (!controller.signal.aborted) setState({ status: 'ready', airports })
-    }).catch(() => {
-      if (!controller.signal.aborted) setState({ status: 'error', airports: [] })
-    })
-    return () => controller.abort()
-  }, [loadAirports, attempt])
-
-  const airport = state.airports.find((item) => String(item.id) === selectedId) ?? state.airports[0]
-  const title = direction === 'arrivals' ? 'Arrivals' : 'Departures'
-
-  return (
-    <>
-      <div className="page-heading">
-        <div><p className="eyebrow">FLIGHT INFORMATION</p><h1>{title}</h1>
-          <p>Select an airport to plan your next step.</p></div>
-        <span className="network-label">YYZ / DXB / FRA</span>
-      </div>
-      <section className="panel" aria-label="Airport connection">
-        {state.status === 'loading' && <p role="status">Loading airports…</p>}
-        {state.status === 'error' && <div><p role="alert">Unable to load airports. Check the connection and try again.</p>
-          <button onClick={() => {
-            setState({ status: 'loading', airports: [] })
-            setAttempt((value) => value + 1)
-          }}>Try again</button></div>}
-        {state.status === 'ready' && !airport && <p>No airports available.</p>}
-        {state.status === 'ready' && airport && <div className="airport-picker">
-          <label htmlFor="airport">Airport</label>
-          <select id="airport" value={String(airport.id)} onChange={(event) => setSelectedId(event.target.value)}>
-            {state.airports.map((item) => <option key={item.id} value={String(item.id)}>{item.iataCode} — {item.name}</option>)}
-          </select>
-        </div>}
-      </section>
-      {airport && <FlightList airport={airport} direction={direction} loadFlights={loadFlights} />}
-    </>
-  )
-}
+import BrandPreview from './features/brand/BrandPreview'
 
 export default function App({ loadAirports = listAirports, loadFlights = listFlights }) {
+  const location = useLocation()
+  if (location.pathname === '/preview' || location.pathname.startsWith('/preview/')) return <BrandPreview loadAirports={loadAirports} loadFlights={loadFlights} />
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
     <header className="site-header"><div className="header-inner">

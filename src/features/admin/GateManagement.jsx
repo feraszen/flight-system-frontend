@@ -48,7 +48,7 @@ function GateEditor({ record, airports, onSave, onCancel }) {
   </form>
 }
 
-export default function GateManagement({ api = configuredApi, airportApi = configuredAirportApi }) {
+export default function GateManagement({ api = configuredApi, airportApi = configuredAirportApi, prerequisiteHref = '/management/airports' }) {
   const [rows, setRows] = useState([])
   const [airports, setAirports] = useState([])
   const [status, setStatus] = useState('loading')
@@ -86,7 +86,7 @@ export default function GateManagement({ api = configuredApi, airportApi = confi
   const visible = rows.filter(row => [...gateFields, 'airportCode'].some(key => String(row[key]).toLowerCase().includes(query.trim().toLowerCase())))
   return <>
     <div className="page-heading"><div><p className="eyebrow">CONNECTED ADMINISTRATION</p><h1>Manage gates</h1><p>Changes are saved to the configured API.</p></div><button ref={add} disabled={status !== 'ready' || busy || !!editing || !airports.length} onClick={() => { setEditing({}); setDeleting(null); setNotice(''); setError('') }}>Add gate</button></div>
-    {status === 'ready' && !airports.length && <p role="status">Create an airport before adding gates. <a href="/management/airports">Manage airports</a></p>}
+    {status === 'ready' && !airports.length && <p role="status">Create an airport before adding gates. <a href={prerequisiteHref}>Manage airports</a></p>}
     {notice && <p role="status" className="preview-notice">{notice}</p>}
     {error && <p role="alert" className="form-alert">{error}</p>}
     {status === 'loading' && <p role="status">Loading gates…</p>}

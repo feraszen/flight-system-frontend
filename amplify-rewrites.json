@@ -1,7 +1,44 @@
 [
-  { "source": "/departures", "target": "/index.html", "status": "200", "condition": null },
-  { "source": "/admin", "target": "/index.html", "status": "200", "condition": null },
-  { "source": "/admin/<*>", "target": "/index.html", "status": "200", "condition": null },
-  { "source": "/management", "target": "/index.html", "status": "200", "condition": null },
-  { "source": "/management/<*>", "target": "/index.html", "status": "200", "condition": null }
+  {
+    "source": "/departures",
+    "target": "/index.html",
+    "status": "200",
+    "condition": null
+  },
+  {
+    "source": "/admin",
+    "target": "/index.html",
+    "status": "200",
+    "condition": null
+  },
+  {
+    "source": "/admin/<*>",
+    "target": "/index.html",
+    "status": "200",
+    "condition": null
+  },
+  {
+    "source": "/management",
+    "target": "/index.html",
+    "status": "200",
+    "condition": null
+  },
+  {
+    "source": "/management/<*>",
+    "target": "/index.html",
+    "status": "200",
+    "condition": null
+  },
+  {
+    "source": "/preview",
+    "target": "/index.html",
+    "status": "200",
+    "condition": null
+  },
+  {
+    "source": "/preview/<*>",
+    "target": "/index.html",
+    "status": "200",
+    "condition": null
+  }
 ]

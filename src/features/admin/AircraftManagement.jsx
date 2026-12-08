@@ -50,7 +50,7 @@ function AircraftEditor({ record, airlines, onSave, onCancel }) {
   </form>
 }
 
-export default function AircraftManagement({ api = configuredApi, airlineApi = configuredAirlineApi }) {
+export default function AircraftManagement({ api = configuredApi, airlineApi = configuredAirlineApi, prerequisiteHref = '/management/airlines' }) {
   const [rows, setRows] = useState([])
   const [airlines, setAirlines] = useState([])
   const [status, setStatus] = useState('loading')
@@ -88,7 +88,7 @@ export default function AircraftManagement({ api = configuredApi, airlineApi = c
   const visible = rows.filter(row => [...aircraftFields, 'airlineName'].some(key => String(row[key]).toLowerCase().includes(query.trim().toLowerCase())))
   return <>
     <div className="page-heading"><div><p className="eyebrow">CONNECTED ADMINISTRATION</p><h1>Manage aircraft</h1><p>Changes are saved to the configured API.</p></div><button ref={add} disabled={status !== 'ready' || busy || !!editing || !airlines.length} onClick={() => { setEditing({}); setDeleting(null); setNotice(''); setError('') }}>Add aircraft</button></div>
-    {status === 'ready' && !airlines.length && <p role="status">Create an airline before adding aircraft. <a href="/management/airlines">Manage airlines</a></p>}
+    {status === 'ready' && !airlines.length && <p role="status">Create an airline before adding aircraft. <a href={prerequisiteHref}>Manage airlines</a></p>}
     {notice && <p role="status" className="preview-notice">{notice}</p>}
     {error && <p role="alert" className="form-alert">{error}</p>}
     {status === 'loading' && <p role="status">Loading aircraft…</p>}

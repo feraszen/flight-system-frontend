@@ -84,3 +84,5 @@ For a shared backend network, set `API_UPSTREAM` to the actual service root, wit
 Use small feature branches, PRs, successful GitHub Actions and teammate review before merge. Current PRs are stacked; review/merge their dependencies in order. Do not claim a review, branch protection or AWS deployment merely because CI passes. Keep frontend and backend repositories separate; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Official references: [Vite](https://vite.dev/guide/), [Vitest](https://vitest.dev/guide/features.html), [Playwright web servers](https://playwright.dev/docs/test-webserver).
+
+- [Sky Link interactive identity preview and testing guide](docs/green-identity-preview.md)

@@ -2,7 +2,7 @@ name: Frontend CI
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, chore/amplify-cloud-deployment]
   push:
     branches: [main, 'feature/**', 'fix/**', 'chore/**']
   workflow_dispatch:
