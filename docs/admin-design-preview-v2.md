@@ -1,6 +1,6 @@
 # Interactive administration design preview
 
-Branch: `feature/admin-design-preview-v2`, based on `feature/compact-sticky-header`. Scope is visual acceptance of the overview and airport management before changing the connected administration pages.
+Branch: `feature/admin-all-pages-preview`, stacked on `feature/admin-design-preview-v2` (PR #20). The overview/airport direction was accepted by Feras; this follow-up extends the same identity to all five management pages before changing connected administration.
 
 ## Open
 
@@ -8,33 +8,48 @@ From this repository in Git Bash:
 
 ```sh
 npm ci
-VITE_API_BASE_URL=https://d1xef1cm8smnyi.cloudfront.net/api VITE_ADMIN_API_BASE_URL=https://d1xef1cm8smnyi.cloudfront.net/api npm run dev
+VITE_API_BASE_URL=https://d1xef1cm8smnyi.cloudfront.net/api VITE_ADMIN_API_BASE_URL=https://d1xef1cm8smnyi.cloudfront.net/api npm run dev -- --host 127.0.0.1 --port 5173
 ```
 
-- Overview: `http://127.0.0.1:5173/preview/admin-design`
-- Airport forms: `http://127.0.0.1:5173/preview/admin-design/airports`
+Use port 5173: the agreed backend CORS origins include localhost:5173 and 127.0.0.1:5173. Stop any existing dev server with Ctrl+C before launching another one. If a Vite project lock names a process, stop that project server rather than bypassing its lock.
 
-No administrator password is needed for the design preview: it only reads the existing public GET collections. Real administration remains protected at `/preview/management/*`. Other sidebar sections explicitly link to those existing pages; they have not received this new layout yet.
+| Page | Local route |
+|---|---|
+| Overview | `/preview/admin-design` |
+| Airports | `/preview/admin-design/airports` |
+| Airlines | `/preview/admin-design/airlines` |
+| Aircraft | `/preview/admin-design/aircraft` |
+| Gates | `/preview/admin-design/gates` |
+| Flights | `/preview/admin-design/flights` |
+
+No administrator password is needed for the design preview: it only reads existing public GET collections. Real administration remains protected at `/preview/management/*`, reached through the separate **Open connected administration** link. The main header's Administration link still opens that protected area.
 
 ## Behavior and boundaries
 
-- Shared green/white identity, compact sticky header, colored status badges, left navigation, responsive metric cards, airport directory and four flight records in API order.
-- Counts and initial records come from a snapshot of the configured API's five collections. Failed collections show unavailable, never invented counts or silent sample replacements. Reload retries the public reads and replaces local preview changes. Requests abort on unmount and after 15 seconds.
-- Airport search, add, edit and delete reuse the current validated form/table, injected with a memory-only store. No POST/PUT/DELETE requests are made by the preview. Changes update the airport metric/directory and survive navigation between its two views until reset, reload or leaving the prototype.
-- Duplicate codes and invalid fields are rejected. Referenced airports are protected from local deletion using the flight/gate snapshot. If reference collections are unavailable, all original airports are conservatively protected; new temporary airports can still be deleted.
-- Reset local changes restores the last successful airport snapshot without calling a write endpoint. Data is not saved to localStorage, the database or the cloud. User-facing notices explicitly say preview-only rather than claiming API persistence.
-- No authentication/CORS/backend change and no production Amplify deployment. The preview is not a replacement for connected CRUD acceptance or security testing.
+- Shared forest green/white identity, compact sticky header, sidebar active state, responsive metric cards, airport directory and first four flight records. Airline logos above names and the existing colored flight status badges appear in the preview tables.
+- Counts and initial records come from the configured API's five collections. Failed collections show unavailable, never invented counts or silent sample replacements. A page requiring an unavailable lookup remains unavailable. Reload retries the public reads and replaces local preview changes. Requests abort on unmount and after 15 seconds.
+- Search, add, edit and delete reuse the current forms/tables with explicit `preview` copy and injected local adapters. The store contains no network/write client. No POST/PUT/DELETE requests are made by this preview. The existing connected defaults remain unchanged.
+- All five adapters share one in-memory snapshot: a newly added airline can be assigned to a new aircraft; a new gate can be selected for a flight at its airport. Relationship labels resolve from current local records on listing. Metrics and overview update after local mutations. Navigation within the prototype preserves changes.
+- Validation covers required fields, duplicate codes/registrations, positive capacity, available foreign IDs, aircraft/airline consistency, distinct flight airports, UTC schedule ordering and gate/airport consistency. This is a UI design prototype, not a reimplementation of every backend scheduling rule.
+- Deletion rejects referenced airports, airlines, aircraft and gates. If a dependent collection is unavailable, deletion is conservatively rejected because references cannot be verified. Remove or reassign related local records before deleting their parent.
+- **Reset local changes** restores all five collections from the last loaded snapshot. Reload, leaving the prototype or refreshing the browser discards edits. Nothing is saved to localStorage, MySQL or AWS. Notices explicitly say preview-only.
+- No authentication/CORS/backend changes or production Amplify deployment. This preview does not prove connected CRUD, cloud persistence or security behavior.
 
 ## Task tracker and validation
 
+Trello: https://trello.com/c/NqaWVTNv/18-sky-link-interactive-administration-redesign-five-management-pages
+
 | Task | Owner / repository | Status |
 |---|---|---|
-| Overview, sidebar, metrics and airport prototype | Feras / frontend | Implemented |
-| Snapshot reads, partial failures and local store validation | Feras / frontend | Unit tests |
-| Add/edit/delete, reference rejection, reset and no-write browser checks | Feras / frontend | Automated browser checks |
-| Desktop/tablet/phone visual verification | Feras / frontend | Playwright screenshots at 1440/1073/768/390/320px |
-| User design acceptance | Feras | Pending |
-| Teammate review and separate Amplify preview | Darrell + Feras | Pending |
-| Apply accepted design to all five connected admin pages | Feras / frontend | Subsequent work after acceptance |
+| Overview, sidebar, metrics and airport prototype | Feras / frontend | Implemented; initial direction accepted |
+| Extend identity and local CRUD to Airlines, Aircraft, Gates and Flights | Feras / frontend | Implemented |
+| Shared local relationships, references and source failure handling | Feras / frontend | Unit/component checks |
+| CRUD across pages, reference rejection, reset and GET-only requests | Feras / frontend | Playwright checks |
+| Desktop/tablet/phone evidence for new pages | Feras / frontend | Screenshots at 1440/768/320px |
+| User acceptance of all five pages | Feras | Pending |
+| Teammate PR review, dependency merges and Amplify preview | Darrell + Feras | Pending |
+| Apply accepted layout to protected connected administration | Feras / frontend | Subsequent work after acceptance |
 
-Run `npm run lint`, `npm test`, `npm run build`, then `npm run test:e2e`. GitHub Actions retains coverage, dependency audit, full browser evidence and Docker smoke testing. Fixture-based checks do not prove cloud writes or persistence; this prototype deliberately performs neither.
+Validation for this follow-up: `npm run lint`, 168 passing unit/component tests, and production build. The two prototype Playwright scenarios passed locally, including shared local CRUD across all five entities and responsive screenshots. The local Windows Playwright runner can remain open after reporting completed cases; GitHub Actions is the authoritative full-suite exit result.
+
+GitHub Actions retains coverage, dependency audit, full browser evidence and Docker smoke testing. Fixture-based checks do not prove cloud writes or persistence; this prototype deliberately performs neither. Live user acceptance and teammate review remain separate evidence.

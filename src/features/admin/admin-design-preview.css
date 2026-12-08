@@ -77,3 +77,17 @@
   .design-airports .admin-table td, .design-airports .admin-table th[scope="row"] { grid-template-columns: 5rem minmax(0, 1fr); gap: .5rem; }
   .design-airports .admin-actions { flex-wrap: wrap; }
 }
+
+/* Shared management surfaces; the wider scheduler changes to labeled cards sooner. */
+.admin-design .design-entity .airline-identity { display: inline-flex; flex-direction: column; align-items: flex-start; gap: .35rem; max-width: 100%; overflow-wrap: normal; }
+.admin-design .design-entity .airline-identity img, .admin-design .design-entity .airline-placeholder { width: 32px; height: 32px; object-fit: contain; }
+.admin-design .design-entity .flight-status { max-width: 100%; font-size: .7rem; }
+.design-entity .admin-form-grid { grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); }
+.design-entity input, .design-entity select { max-width: 100%; min-width: 0; }
+@container (max-width: 1050px) {
+  .design-entity--flights .admin-table, .design-entity--flights .admin-table tbody, .design-entity--flights .admin-table tr { display: block; }
+  .design-entity--flights .admin-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .design-entity--flights .admin-table tr { padding: .75rem 0; border-bottom: 1px solid var(--border); }
+  .design-entity--flights .admin-table th[scope="row"], .design-entity--flights .admin-table td { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: .5rem; padding: .5rem 0; border: 0; }
+  .design-entity--flights .admin-table [data-label]::before { content: attr(data-label); font-size: .75rem; color: var(--muted); font-weight: 400; }
+}

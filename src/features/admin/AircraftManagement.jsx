@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { aircraftFields, createAircraftAdminApi } from '../../lib/aircraft-admin-api'
 import { createAirlineAdminApi } from '../../lib/airline-admin-api'
+import { AirlineIdentity } from '../flights/FlightPresentation'
 import './admin.css'
 
 const labels = { registrationNumber: 'Registration number', manufacturer: 'Manufacturer', model: 'Model', capacity: 'Passenger capacity', airlineId: 'Airline' }
@@ -50,7 +51,7 @@ function AircraftEditor({ record, airlines, onSave, onCancel }) {
   </form>
 }
 
-export default function AircraftManagement({ api = configuredApi, airlineApi = configuredAirlineApi, prerequisiteHref = '/management/airlines' }) {
+export default function AircraftManagement({ api = configuredApi, airlineApi = configuredAirlineApi, prerequisiteHref = '/management/airlines', preview = false }) {
   const [rows, setRows] = useState([])
   const [airlines, setAirlines] = useState([])
   const [status, setStatus] = useState('loading')
@@ -74,7 +75,7 @@ export default function AircraftManagement({ api = configuredApi, airlineApi = c
   async function save(values, id) {
     const saved = id ? await api.update(id, values) : await api.create(values)
     setRows(previous => id ? previous.map(row => row.id === id ? saved : row) : [...previous, saved])
-    setNotice('Aircraft saved by the API. Refresh the list to verify persisted data.'); closeForm()
+    setNotice(preview ? 'Aircraft saved in this preview. No cloud data changed.' : 'Aircraft saved by the API. Refresh the list to verify persisted data.'); closeForm()
   }
   async function remove() {
     if (deleteLock.current) return
@@ -82,21 +83,21 @@ export default function AircraftManagement({ api = configuredApi, airlineApi = c
     try {
       await api.remove(deleting.id)
       setRows(previous => previous.filter(row => row.id !== deleting.id)); setDeleting(null)
-      setNotice('Aircraft deleted by the API.'); add.current?.focus()
+      setNotice(preview ? 'Aircraft removed from this preview. No cloud data changed.' : 'Aircraft deleted by the API.'); add.current?.focus()
     } catch (reason) { setError(reason.message) } finally { deleteLock.current = false; setBusy(false) }
   }
   const visible = rows.filter(row => [...aircraftFields, 'airlineName'].some(key => String(row[key]).toLowerCase().includes(query.trim().toLowerCase())))
   return <>
-    <div className="page-heading"><div><p className="eyebrow">CONNECTED ADMINISTRATION</p><h1>Manage aircraft</h1><p>Changes are saved to the configured API.</p></div><button ref={add} disabled={status !== 'ready' || busy || !!editing || !airlines.length} onClick={() => { setEditing({}); setDeleting(null); setNotice(''); setError('') }}>Add aircraft</button></div>
+    <div className="page-heading"><div><p className="eyebrow">{preview ? 'ADMINISTRATION / DESIGN PREVIEW' : 'CONNECTED ADMINISTRATION'}</p><h1>Manage aircraft</h1><p>{preview ? "Changes stay in this preview only." : "Changes are saved to the configured API."}</p></div><button ref={add} disabled={status !== 'ready' || busy || !!editing || !airlines.length} onClick={() => { setEditing({}); setDeleting(null); setNotice(''); setError('') }}>Add aircraft</button></div>
     {status === 'ready' && !airlines.length && <p role="status">Create an airline before adding aircraft. <a href={prerequisiteHref}>Manage airlines</a></p>}
     {notice && <p role="status" className="preview-notice">{notice}</p>}
     {error && <p role="alert" className="form-alert">{error}</p>}
     {status === 'loading' && <p role="status">Loading aircraft…</p>}
     {status === 'error' && <button onClick={() => { setStatus('loading'); setError(''); setAttempt(value => value + 1) }}>Retry</button>}
     {editing && <AircraftEditor key={editing.id ?? 'new'} record={editing.id ? editing : null} airlines={airlines} onSave={save} onCancel={closeForm} />}
-    {deleting && <section className="panel delete-confirmation" role="group" aria-label="Delete aircraft"><h2>Delete {deleting.registrationNumber}?</h2><p>This removes the aircraft from the API. Referenced aircraft may be rejected.</p><div className="admin-actions"><button ref={cancelDelete} disabled={busy} className="secondary-button" onClick={() => { setDeleting(null); setError(''); deleteTrigger.current?.focus() }}>Cancel deletion</button><button disabled={busy} className="danger-button" onClick={remove}>{busy ? 'Deleting…' : 'Confirm delete'}</button></div></section>}
+    {deleting && <section className="panel delete-confirmation" role="group" aria-label="Delete aircraft"><h2>Delete {deleting.registrationNumber}?</h2><p>{preview ? "This removes the record from this preview only. Referenced records may be rejected." : 'This removes the aircraft from the API. Referenced aircraft may be rejected.'}</p><div className="admin-actions"><button ref={cancelDelete} disabled={busy} className="secondary-button" onClick={() => { setDeleting(null); setError(''); deleteTrigger.current?.focus() }}>Cancel deletion</button><button disabled={busy} className="danger-button" onClick={remove}>{busy ? 'Deleting…' : 'Confirm delete'}</button></div></section>}
     {status === 'ready' && <section className="panel"><div className="admin-list-toolbar"><label htmlFor="aircraft-search">Search aircraft</label><input id="aircraft-search" type="search" value={query} onChange={event => setQuery(event.target.value)} /><button className="secondary-button" disabled={!!editing || !!deleting || busy} onClick={() => { setStatus('loading'); setError(''); setNotice(''); setAttempt(value => value + 1) }}>Refresh list</button></div>
-      {!visible.length ? <p>{query ? 'No matching aircraft.' : 'No aircraft yet. Add an aircraft to begin.'}</p> : <table className="admin-table"><caption className="visually-hidden">Aircrafts from the API</caption><thead><tr><th scope="col">Registration</th><th scope="col">Manufacturer / model</th><th scope="col">Capacity</th><th scope="col">Airline</th><th scope="col">Actions</th></tr></thead><tbody>{visible.map(row => <tr key={row.id}><th scope="row" data-label="Registration">{row.registrationNumber}</th><td data-label="Manufacturer / model">{row.manufacturer} / {row.model}</td><td data-label="Capacity">{row.capacity}</td><td data-label="Airline">{row.airlineName}</td><td data-label="Actions"><div className="admin-actions"><button disabled={!!editing || busy} className="secondary-button" aria-label={`Edit ${row.registrationNumber}`} onClick={() => { setEditing(row); setDeleting(null); setError(''); setNotice('') }}>Edit</button><button disabled={!!editing || busy} className="text-danger" aria-label={`Delete ${row.registrationNumber}`} onClick={event => { deleteTrigger.current = event.currentTarget; setDeleting(row); setError(''); setNotice('') }}>Delete</button></div></td></tr>)}</tbody></table>}
+      {!visible.length ? <p>{query ? 'No matching aircraft.' : 'No aircraft yet. Add an aircraft to begin.'}</p> : <table className="admin-table"><caption className="visually-hidden">{preview ? "Aircraft design preview records" : "Aircrafts from the API"}</caption><thead><tr><th scope="col">Registration</th><th scope="col">Manufacturer / model</th><th scope="col">Capacity</th><th scope="col">Airline</th><th scope="col">Actions</th></tr></thead><tbody>{visible.map(row => <tr key={row.id}><th scope="row" data-label="Registration">{row.registrationNumber}</th><td data-label="Manufacturer / model">{row.manufacturer} / {row.model}</td><td data-label="Capacity">{row.capacity}</td><td data-label="Airline">{preview ? <AirlineIdentity name={row.airlineName} /> : row.airlineName}</td><td data-label="Actions"><div className="admin-actions"><button disabled={!!editing || busy} className="secondary-button" aria-label={`Edit ${row.registrationNumber}`} onClick={() => { setEditing(row); setDeleting(null); setError(''); setNotice('') }}>Edit</button><button disabled={!!editing || busy} className="text-danger" aria-label={`Delete ${row.registrationNumber}`} onClick={event => { deleteTrigger.current = event.currentTarget; setDeleting(row); setError(''); setNotice('') }}>Delete</button></div></td></tr>)}</tbody></table>}
     </section>}
   </>
 }

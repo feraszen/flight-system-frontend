@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { airlineFields, createAirlineAdminApi } from '../../lib/airline-admin-api'
+import { AirlineIdentity } from '../flights/FlightPresentation'
 import './admin.css'
 
 const labels = { name: 'Name', iataCode: 'IATA code', country: 'Country' }
@@ -44,7 +45,7 @@ function AirlineEditor({ record, onSave, onCancel }) {
   </form>
 }
 
-export default function AirlineManagement({ api = configuredApi }) {
+export default function AirlineManagement({ api = configuredApi, preview = false }) {
   const [rows, setRows] = useState([])
   const [status, setStatus] = useState('loading')
   const [error, setError] = useState('')
@@ -67,7 +68,7 @@ export default function AirlineManagement({ api = configuredApi }) {
   async function save(values, id) {
     const saved = id ? await api.update(id, values) : await api.create(values)
     setRows(previous => id ? previous.map(row => row.id === id ? saved : row) : [...previous, saved])
-    setNotice('Airline saved by the API. Refresh the list to verify persisted data.'); closeForm()
+    setNotice(preview ? 'Airline saved in this preview. No cloud data changed.' : 'Airline saved by the API. Refresh the list to verify persisted data.'); closeForm()
   }
   async function remove() {
     if (deleteLock.current) return
@@ -75,20 +76,20 @@ export default function AirlineManagement({ api = configuredApi }) {
     try {
       await api.remove(deleting.id)
       setRows(previous => previous.filter(row => row.id !== deleting.id)); setDeleting(null)
-      setNotice('Airline deleted by the API.'); add.current?.focus()
+      setNotice(preview ? 'Airline removed from this preview. No cloud data changed.' : 'Airline deleted by the API.'); add.current?.focus()
     } catch (reason) { setError(reason.message) } finally { deleteLock.current = false; setBusy(false) }
   }
   const visible = rows.filter(row => airlineFields.some(key => row[key].toLowerCase().includes(query.trim().toLowerCase())))
   return <>
-    <div className="page-heading"><div><p className="eyebrow">CONNECTED ADMINISTRATION</p><h1>Manage airlines</h1><p>Changes are saved to the configured API.</p></div><button ref={add} disabled={status !== 'ready' || busy || !!editing} onClick={() => { setEditing({}); setDeleting(null); setNotice(''); setError('') }}>Add airline</button></div>
+    <div className="page-heading"><div><p className="eyebrow">{preview ? 'ADMINISTRATION / DESIGN PREVIEW' : 'CONNECTED ADMINISTRATION'}</p><h1>Manage airlines</h1><p>{preview ? "Changes stay in this preview only." : "Changes are saved to the configured API."}</p></div><button ref={add} disabled={status !== 'ready' || busy || !!editing} onClick={() => { setEditing({}); setDeleting(null); setNotice(''); setError('') }}>Add airline</button></div>
     {notice && <p role="status" className="preview-notice">{notice}</p>}
     {error && <p role="alert" className="form-alert">{error}</p>}
     {status === 'loading' && <p role="status">Loading airlines…</p>}
     {status === 'error' && <button onClick={() => { setStatus('loading'); setError(''); setAttempt(value => value + 1) }}>Retry</button>}
     {editing && <AirlineEditor key={editing.id ?? 'new'} record={editing.id ? editing : null} onSave={save} onCancel={closeForm} />}
-    {deleting && <section className="panel delete-confirmation" role="group" aria-label="Delete airline"><h2>Delete {deleting.iataCode}?</h2><p>This removes the airline from the API. Referenced airlines may be rejected.</p><div className="admin-actions"><button ref={cancelDelete} disabled={busy} className="secondary-button" onClick={() => { setDeleting(null); setError(''); deleteTrigger.current?.focus() }}>Cancel deletion</button><button disabled={busy} className="danger-button" onClick={remove}>{busy ? 'Deleting…' : 'Confirm delete'}</button></div></section>}
+    {deleting && <section className="panel delete-confirmation" role="group" aria-label="Delete airline"><h2>Delete {deleting.iataCode}?</h2><p>{preview ? "This removes the record from this preview only. Referenced records may be rejected." : 'This removes the airline from the API. Referenced airlines may be rejected.'}</p><div className="admin-actions"><button ref={cancelDelete} disabled={busy} className="secondary-button" onClick={() => { setDeleting(null); setError(''); deleteTrigger.current?.focus() }}>Cancel deletion</button><button disabled={busy} className="danger-button" onClick={remove}>{busy ? 'Deleting…' : 'Confirm delete'}</button></div></section>}
     {status === 'ready' && <section className="panel"><div className="admin-list-toolbar"><label htmlFor="airline-search">Search airlines</label><input id="airline-search" type="search" value={query} onChange={event => setQuery(event.target.value)} /><button className="secondary-button" disabled={!!editing || !!deleting || busy} onClick={() => { setStatus('loading'); setError(''); setNotice(''); setAttempt(value => value + 1) }}>Refresh list</button></div>
-      {!visible.length ? <p>{query ? 'No matching airlines.' : 'No airlines yet. Add an airline to begin.'}</p> : <table className="admin-table"><caption className="visually-hidden">Airlines from the API</caption><thead><tr><th scope="col">IATA code</th><th scope="col">Name</th><th scope="col">Country</th><th scope="col">Actions</th></tr></thead><tbody>{visible.map(row => <tr key={row.id}><th scope="row" data-label="IATA code">{row.iataCode}</th><td data-label="Name">{row.name}</td><td data-label="Country">{row.country}</td><td data-label="Actions"><div className="admin-actions"><button disabled={!!editing || busy} className="secondary-button" aria-label={`Edit ${row.iataCode}`} onClick={() => { setEditing(row); setDeleting(null); setError(''); setNotice('') }}>Edit</button><button disabled={!!editing || busy} className="text-danger" aria-label={`Delete ${row.iataCode}`} onClick={event => { deleteTrigger.current = event.currentTarget; setDeleting(row); setError(''); setNotice('') }}>Delete</button></div></td></tr>)}</tbody></table>}
+      {!visible.length ? <p>{query ? 'No matching airlines.' : 'No airlines yet. Add an airline to begin.'}</p> : <table className="admin-table"><caption className="visually-hidden">{preview ? "Airlines design preview records" : "Airlines from the API"}</caption><thead><tr><th scope="col">IATA code</th><th scope="col">Name</th><th scope="col">Country</th><th scope="col">Actions</th></tr></thead><tbody>{visible.map(row => <tr key={row.id}><th scope="row" data-label="IATA code">{row.iataCode}</th><td data-label="Name">{preview ? <AirlineIdentity name={row.name} /> : row.name}</td><td data-label="Country">{row.country}</td><td data-label="Actions"><div className="admin-actions"><button disabled={!!editing || busy} className="secondary-button" aria-label={`Edit ${row.iataCode}`} onClick={() => { setEditing(row); setDeleting(null); setError(''); setNotice('') }}>Edit</button><button disabled={!!editing || busy} className="text-danger" aria-label={`Delete ${row.iataCode}`} onClick={event => { deleteTrigger.current = event.currentTarget; setDeleting(row); setError(''); setNotice('') }}>Delete</button></div></td></tr>)}</tbody></table>}
     </section>}
   </>
 }

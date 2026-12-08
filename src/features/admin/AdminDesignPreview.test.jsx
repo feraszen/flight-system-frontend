@@ -18,3 +18,11 @@ it('shows unavailable counts on failure without substituting fabricated numbers'
   expect(await screen.findByText(/Some source data is unavailable/)).toBeInTheDocument()
   expect(screen.getByRole('region', { name: 'Airport count' })).toHaveTextContent('Unavailable')
 })
+
+it.each(['airlines', 'aircraft', 'gates', 'flights'])('opens the %s design locally without connected management navigation', async resource => {
+  const loaders = Object.fromEntries(['airports', 'airlines', 'aircraft', 'gates', 'flights'].map(key => [key, vi.fn().mockResolvedValue(key === 'airports' ? [airport] : [])]))
+  render(<MemoryRouter initialEntries={[`/preview/admin-design/${resource}`]}><AdminDesignPreview loaders={loaders} /></MemoryRouter>)
+  await screen.findByText('API snapshot loaded')
+  expect(await screen.findByRole('heading', { name: `Manage ${resource}` })).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: new RegExp(`^.*${resource[0].toUpperCase() + resource.slice(1)}$`) })).toHaveAttribute('href', `/preview/admin-design/${resource}`)
+})
