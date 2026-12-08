@@ -35,6 +35,14 @@ Weather condition symbols (clear, cloud, fog, rain, snow and thunderstorm) are m
 - Darrell reviews this separately from identity changes. To enable actual global flight data later, implement the provider-backed endpoint and server-side key/cache handling, then agree its response contract before changing this ticker's source label. No provider secret belongs in React or `VITE_*` variables.
 - Confirm actual browser access to the weather endpoint and project API before deploying the branch preview. Do not claim successful cloud deployment from CI alone.
 
+## Mobile layout correction — December 8, 2026
+
+Feras reported overlapping moving text on a phone. At widths up to 700px, each ticker now uses two grid rows: its label/local timestamp above, and a clipped moving-text window beside a 44px pause/resume button below. This removes the narrow side-by-side source column that competed with the moving feed. Desktop styling and refresh behavior remain unchanged. Reduced-motion users still receive static wrapping content.
+
+Regression: `e2e/mobile-tickers.spec.js` first failed against the prior one-row layout, then passed after the CSS change. It verifies source/feed separation, clipping, control separation, pause/resume, reduced motion and no document overflow at 320/390/700px. Together with `e2e/live-tickers.spec.js`, all four targeted browser scenarios passed their assertions, including local timestamps and stale/polling behavior. Screenshots are attached to Playwright evidence. These are browser-emulated fixture checks, not physical-phone or cloud acceptance.
+
+Review `fix/mobile-ticker-layout` after its base `feature/about-academic-identity` (PR #26), then rebuild Amplify and repeat the check on the reported phone before closing the task.
+
 ## References
 
 - [Open-Meteo API documentation and weather variables](https://open-meteo.com/en/docs)
