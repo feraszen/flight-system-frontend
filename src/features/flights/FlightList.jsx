@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { AirlineIdentity, FlightStatusBadge } from './FlightPresentation'
 
 export default function FlightList({ airport, direction, loadFlights }) {
   const [state, setState] = useState({ status: 'loading', flights: [] })
@@ -52,11 +53,11 @@ export default function FlightList({ airport, direction, loadFlights }) {
           return <tr key={flight.id}>
             <th scope="row" data-label="Flight">{flight.flightNumber}</th>
             <td data-label={isArrival ? 'From' : 'To'}><strong>{otherCode}</strong></td>
-            <td data-label="Airline">{flight.airlineName}</td>
+            <td data-label="Airline"><AirlineIdentity name={flight.airlineName} /></td>
             <td data-label="Aircraft">{flight.aircraftModel}</td>
             <td data-label="Scheduled (UTC)"><time dateTime={scheduled}>{new Date(scheduled).toISOString().slice(0, 16).replace('T', ' ')} UTC</time></td>
             <td data-label="Gate">{gate || 'Unassigned'}</td>
-            <td data-label="Status">{flight.status}</td>
+            <td data-label="Status"><FlightStatusBadge status={flight.status} /></td>
           </tr>
         })}</tbody>
       </table>}

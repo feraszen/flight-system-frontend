@@ -3,17 +3,22 @@ import { afterEach, expect, it, vi } from 'vitest'
 import LiveTicker from './LiveTicker'
 
 afterEach(() => vi.useRealTimers())
+it('uses the same status badges as flight tables inside flight updates', async () => {
+  const statuses = ['SCHEDULED', 'CANCELLED', 'ARRIVED', 'BOARDING', 'DELAYED', 'DEPARTED']
+  render(<LiveTicker load={vi.fn().mockResolvedValue([statuses.join(' · ')])} interval={60000} />)
+  for (const status of statuses) expect(await screen.findByText(status)).toHaveClass(`flight-status--${status.toLowerCase()}`)
+})
 it('refreshes records, retains the last successful result as stale on failure and aborts on unmount', async () => {
   vi.useFakeTimers()
   const load = vi.fn().mockResolvedValueOnce(['AC101 · DELAYED']).mockRejectedValue(new Error('Offline'))
   const view = render(<LiveTicker load={load} interval={60000} />)
   await act(async () => {})
-  expect(screen.getByText(/AC101 · DELAYED/)).toBeInTheDocument()
+  expect(screen.getByRole('region', { name: 'Flight updates' })).toHaveTextContent('AC101 · DELAYED')
   expect(screen.queryByText(/Project API · demo records/)).not.toBeInTheDocument()
   await act(async () => { await vi.advanceTimersByTimeAsync(60000) })
   expect(load).toHaveBeenCalledTimes(2)
   expect(screen.getByText(/STALE/)).toBeInTheDocument()
-  expect(screen.getByText(/AC101 · DELAYED/)).toBeInTheDocument()
+  expect(screen.getByRole('region', { name: 'Flight updates' })).toHaveTextContent('AC101 · DELAYED')
   view.unmount()
   expect(load.mock.calls[1][0].aborted).toBe(true)
   await act(async () => { await vi.advanceTimersByTimeAsync(60000) })

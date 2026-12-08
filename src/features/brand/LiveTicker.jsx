@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react'
 import { formatLocalFetchTime } from './live-feeds'
 import TickerIcon from './TickerIcon'
+import { flightStatuses } from '../../lib/flight-contract'
+import { FlightStatusBadge } from '../flights/FlightPresentation'
 
 const iconPattern = /(☀|🌤|☁|🌧|🌫|🌨|⛈|💨|🛫|🛬|⏱|✖|✈|🎫|◇)/u
+const flightTokenPattern = /(\b(?:SCHEDULED|CANCELLED|ARRIVED|BOARDING|DELAYED|DEPARTED)\b|🛫|🛬|⏱|✖|✈|🎫)/u
 
 export default function LiveTicker({ weather = false, load, interval }) {
   const [paused, setPaused] = useState(false)
@@ -38,7 +41,7 @@ export default function LiveTicker({ weather = false, load, interval }) {
   const text = feed.items.length ? feed.items.join('   •   ') : feed.status === 'error' ? `${weather ? 'Weather' : 'Flight updates'} unavailable. Retrying automatically.` : `Loading ${weather ? '24-hour forecasts' : 'project flight updates'}…`
   return <section className={`brand-ticker ${weather ? 'weather' : 'aviation'}`} aria-label={label}>
     <div className="ticker-source"><strong>{label}</strong><small>{feed.status === 'stale' ? 'STALE · ' : ''}{updated ? <>Updated <time dateTime={feed.updatedAt}>{updated.slice(0, 10)}{' '}<span className="ticker-local-time">{updated.slice(11)}</span></time></> : feed.status === 'error' ? 'Unavailable' : 'Connecting…'}</small></div>
-    <div className="ticker-window"><p className={paused ? 'paused' : ''} style={{ animationDuration: `${Math.max(45, text.length / 10)}s` }}>{text.split(iconPattern).map((part, index) => iconPattern.test(part) ? <span className="ticker-icon" aria-hidden="true" key={index}><TickerIcon symbol={part} /></span> : part)}</p></div>
+    <div className="ticker-window"><p className={paused ? 'paused' : ''} style={{ animationDuration: `${Math.max(45, text.length / 10)}s` }}>{text.split(weather ? iconPattern : flightTokenPattern).map((part, index) => !weather && flightStatuses.includes(part) ? <FlightStatusBadge status={part} key={index} /> : iconPattern.test(part) ? <span className="ticker-icon" aria-hidden="true" key={index}><TickerIcon symbol={part} /></span> : part)}</p></div>
     <button aria-label={`${paused ? 'Resume' : 'Pause'} ${label.toLowerCase()}`} aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? '▶' : 'Ⅱ'}</button>
   </section>
 }

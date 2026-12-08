@@ -88,3 +88,5 @@ Official references: [Vite](https://vite.dev/guide/), [Vitest](https://vitest.de
 - [Sky Link interactive identity preview and testing guide](docs/green-identity-preview.md)
 
 - [Flight updates and real 24-hour weather: sources, refresh and tests](docs/live-tickers.md)
+
+- [Flight board status badges and airline logo sources](docs/flight-board-branding.md)
