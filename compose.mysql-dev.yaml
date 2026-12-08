@@ -1,0 +1,22 @@
+name: skylink-mysql-dev
+services:
+  mysql:
+    image: mysql:8.4
+    ports:
+      - '127.0.0.1:3307:3306'
+    environment:
+      MYSQL_DATABASE: flight_network
+      MYSQL_USER: flight_dev
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Run bash scripts/start-mysql-dev.sh first}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Run bash scripts/start-mysql-dev.sh first}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ['CMD-SHELL', 'MYSQL_PWD="$$MYSQL_PASSWORD" mysql --protocol=TCP -h 127.0.0.1 -u "$$MYSQL_USER" "$$MYSQL_DATABASE" --silent --skip-column-names -e "SELECT 1"']
+      interval: 5s
+      timeout: 5s
+      retries: 36
+      start_period: 30s
+    restart: unless-stopped
+volumes:
+  mysql_data:

@@ -1,0 +1,25 @@
+:is(.flight-table, .brand-ticker, .admin-design) .flight-status { display: inline-flex; justify-content: center; align-items: center; justify-self: start; width: max-content; min-width: 0; max-width: 100%; border-radius: .45rem; padding: .3rem .65rem; font-size: .8125rem; font-weight: 750; margin-top: 0; line-height: 1.4; letter-spacing: .015em; white-space: nowrap; }
+:is(.flight-table, .brand-ticker, .admin-design) .flight-status--scheduled, :is(.flight-table, .brand-ticker, .admin-design) .flight-status--arrived { background: #c6f0ce; color: #124a24; }
+:is(.flight-table, .brand-ticker, .admin-design) .flight-status--delayed { background: #ffe4ae; color: #764600; }
+:is(.flight-table, .brand-ticker, .admin-design) .flight-status--cancelled { background: #fee2e2; color: #991b1b; }
+:is(.flight-table, .brand-ticker, .admin-design) .flight-status--boarding { background: #dbeafe; color: #1e40af; }
+:is(.flight-table, .brand-ticker, .admin-design) .flight-status--departed { background: #e0f2fe; color: #075985; }
+:is(.flight-table, .brand-ticker, .admin-design) .flight-status--unknown { background: #e5e7eb; color: #374151; }
+.flight-table .airline-identity { margin: 0; font: inherit; color: inherit; display: inline-flex; align-items: center; gap: .625rem; max-width: 100%; }
+.flight-table .airline-identity img, .flight-table .airline-placeholder { width: 32px; height: 32px; flex: 0 0 32px; object-fit: contain; }
+.flight-table .airline-identity > span:last-child { display: inline; min-width: 0; margin: 0; font: inherit; color: inherit; overflow-wrap: break-word; word-break: normal; }
+.flight-table .airline-placeholder { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: #425e54; background: #edf3ef; }
+.flight-panel { container-type: inline-size; }
+.flight-panel .flight-table { table-layout: auto; }
+@container (max-width: 1050px) {
+  .flight-panel .flight-table { display: block; }
+  .flight-panel .flight-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .flight-panel .flight-table tbody { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: .75rem; padding: .75rem; }
+  .flight-panel .flight-table tr { display: block; min-width: 0; padding: .75rem; border: 1px solid var(--border); border-radius: .5rem; }
+  .flight-panel .flight-table th[scope="row"], .flight-panel .flight-table td { display: grid; grid-template-columns: 5rem minmax(0, 1fr); align-items: center; gap: .25rem .75rem; padding: .5rem 0; border: 0; }
+  .flight-panel .flight-table [data-label]::before { content: attr(data-label); color: var(--muted); font-size: .75rem; font-weight: 400; }
+  .flight-panel .flight-table td > .airline-identity, .flight-panel .flight-table td > .flight-status { grid-column: 2; justify-self: start; }
+}
+@media (forced-colors: active) { .flight-status { border: 1px solid CanvasText; } }
+
+.brand-ticker .flight-status { padding: .15rem .45rem; font-size: .75rem; vertical-align: baseline; }

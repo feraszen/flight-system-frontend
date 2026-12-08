@@ -1,0 +1,95 @@
+.brand-preview { --accent: #064e3b; --muted: #425e54; --border: #cfddd5; color: #18332b; background: #f5f7f6; min-height: 100vh; }
+.brand-preview a, .brand-preview button, .brand-preview input, .brand-preview select { font: inherit; }
+.brand-preview p { color: var(--muted); }
+html:has(.brand-preview) { scroll-padding-top: calc(var(--skylink-header-height, 120px) + .75rem); }
+.brand-preview > .skip-link { position: fixed; z-index: 110; }
+.brand-header { position: sticky; top: 0; z-index: 100; padding: .375rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: .75rem; background: #f5f7f6; border-bottom: 1px solid var(--border); }
+.brand-logo { display: block; position: relative; overflow: hidden; flex: 0 0 128px; width: 128px; height: 106px; background: transparent; border-radius: .25rem; }
+.brand-logo img { position: absolute; width: 320px; max-width: none; height: auto; left: -96px; top: -32px; }
+.brand-header nav { justify-content: center; }
+.brand-header nav a { border: 0; border-radius: .35rem; }
+.brand-header nav a.active { background: var(--accent); color: white; }
+.preview-label { font-size: .6875rem; letter-spacing: .08em; padding: .5rem; background: #e4eee8; border-radius: .3rem; white-space: nowrap; }
+.brand-ticker { display: flex; align-items: center; gap: 1rem; padding: .375rem 2rem; min-height: 44px; }
+.brand-ticker.aviation { background: #101512; color: white; }
+.brand-ticker.weather { background: #b7daf5; color: #101719; }
+.ticker-source { flex: 0 0 210px; min-width: 0; }
+.ticker-source strong, .ticker-source small { display: block; }
+.ticker-source small { font-size: .6875rem; line-height: 1.5; overflow-wrap: anywhere; }
+.ticker-local-time { white-space: nowrap; overflow-wrap: normal; }
+.ticker-icon { display: inline-block; font-size: 1.15em; vertical-align: -.05em; }
+.ticker-weather-icon { display: inline-block; width: 1.2em; height: 1.2em; vertical-align: -.2em; }
+.ticker-source a { color: inherit; }
+@supports (width: 1cqi) {
+  .ticker-window { container-type: inline-size; }
+  .brand-ticker p { animation-name: full-feed-scroll; }
+  @keyframes full-feed-scroll { from { transform: translateX(0); } to { transform: translateX(min(0px, calc(100cqi - 100%))); } }
+}
+.brand-ticker strong { font-size: .8125rem; text-transform: uppercase; flex: 0 0 145px; }
+.ticker-window { overflow: hidden; flex: 1; min-width: 0; }
+.brand-ticker p { color: inherit; margin: 0; white-space: nowrap; width: max-content; animation: brand-news 45s linear infinite alternate; font-size: .875rem; }
+.brand-ticker p.paused, .brand-ticker:hover p, .brand-ticker:focus-within p { animation-play-state: paused; }
+.brand-ticker button { background: transparent; border: 1px solid currentColor; color: inherit; flex: 0 0 44px; padding: .25rem; }
+@keyframes brand-news { from { transform: translateX(0); } to { transform: translateX(-35%); } }
+.brand-main { max-width: 1360px; min-height: 55vh; margin: auto; padding: 2rem; }
+.brand-hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2rem; align-items: center; padding: .5rem 0 2rem; }
+.brand-hero h1 { font-size: clamp(2rem, 3.4vw, 3.2rem); line-height: 1.12; letter-spacing: -.035em; }
+.brand-hero p { max-width: 40rem; }
+.brand-cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.brand-button { display: inline-flex; justify-content: center; align-items: center; min-height: 48px; background: var(--accent); color: white; padding: .75rem 1.5rem; border: 1px solid var(--accent); border-radius: .35rem; text-decoration: none; font-weight: 650; }
+.brand-button.outline { color: var(--accent); background: white; }
+.network-art { margin: 0; color: var(--accent); }
+.network-art svg { width: 100%; display: block; }
+.network-art figcaption { font-size: .75rem; text-align: center; color: var(--muted); }
+.brand-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.brand-card { display: flex; gap: 1rem; padding: 1.5rem; background: white; border: 1px solid var(--border); border-radius: .5rem; text-decoration: none; }
+.brand-card:hover { border-color: var(--accent); background: #f0f7f3; }
+.brand-card p { font-size: .875rem; margin: .5rem 0 1rem; }
+.brand-card strong { font-size: .875rem; }
+.card-icon { font-size: 2.75rem; line-height: 1; }
+.airport-strip { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; padding: 1rem; background: white; border: 1px solid var(--border); border-radius: .5rem; margin-bottom: 1rem; }
+.airport-strip a { padding: .5rem; border-radius: .25rem; background: #edf4f0; min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; font-size: .8125rem; }
+.traffic-link { display: flex; align-items: center; gap: 1rem; border: 1px solid #8ab7a2; border-radius: .4rem; padding: 1rem 1.25rem; background: #f3faf5; text-decoration: none; }
+.traffic-link > span:first-child { font-size: 2rem; }
+.traffic-link small { display: block; color: var(--muted); margin-top: .25rem; }
+.founder-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0; }
+.founder-grid .panel { margin: 0; }
+.founder { display: flex; align-items: flex-start; gap: 1.25rem; }
+.founder strong { display: block; margin-top: .5rem; font-size: .875rem; font-weight: 500; }
+.initials { width: 72px; height: 72px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; background: #e0ece5; font-size: 1.75rem; font-weight: 700; color: var(--accent); }
+.brand-preview dl { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: .75rem; }
+.brand-preview dt { font-weight: 700; }
+.brand-preview dd { margin: 0; overflow-wrap: anywhere; }
+.fine-print { font-size: .8125rem; }
+.brand-preview .flight-table thead { background: var(--accent); color: white; }
+.brand-preview .flight-panel .panel-heading { background: white; }
+.preview-management { display: grid; grid-template-columns: 190px minmax(0, 1fr); column-gap: 1.5rem; align-items: start; }
+.preview-management > * { grid-column: 2; min-width: 0; }
+.preview-management > .admin-tabs { grid-column: 1; grid-row: 2 / span 12; display: flex; flex-direction: column; padding: .75rem; background: var(--accent); border: 0; border-radius: .4rem; position: sticky; top: 1rem; }
+.preview-management .admin-tabs a { color: white; border: 0; }
+.preview-management .admin-tabs a.active { background: #e8f4ed; color: var(--accent); border-radius: .25rem; }
+.brand-footer { background: #064e3b; color: white; padding: 2rem max(2rem, calc((100vw - 1296px) / 2)); }
+.brand-footer a { color: white; text-underline-offset: .2em; }
+.brand-footer p { color: #e0eee6; font-size: .8125rem; }
+.brand-footer strong { font-size: .8125rem; }
+.footer-columns { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 2rem; }
+.footer-columns h2 { font-size: 1.8rem; margin-bottom: .5rem; }
+.footer-links { display: flex; flex-wrap: wrap; gap: .75rem; align-content: start; font-size: .875rem; }
+.footer-links span { flex-basis: 100%; margin-top: .5rem; }
+.social-buttons { display: flex; gap: .5rem; }
+.social-buttons button { border: 1px solid #c1d9cb; border-radius: 50%; width: 44px; padding: .5rem; background: transparent; color: white; }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; border-top: 1px solid #7da28f; padding-top: 1rem; margin-top: 1.5rem; font-size: .75rem; }
+.footer-bottom a { padding: .5rem 1rem; border: 1px solid #c1d9cb; border-radius: .25rem; min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
+@media (max-width: 1000px) { .brand-header { flex-wrap: wrap; } .preview-label { display: none; } .brand-hero { gap: 1rem; } .brand-card { padding: 1rem; } .card-icon { display: none; } }
+@media (max-width: 700px) {
+  .brand-header { padding: .375rem .75rem; justify-content: center; gap: .25rem; } .brand-header nav { gap: .125rem; } .brand-header nav a { padding: .625rem; min-height: 44px; }
+  .brand-logo { flex-basis: 104px; width: 104px; height: 86px; } .brand-logo img { width: 260px; left: -78px; top: -26px; } .brand-main { padding: 1.5rem 1rem; }
+  .brand-ticker { padding: .375rem .75rem; gap: .5rem; } .brand-ticker strong { flex-basis: 65px; font-size: .6875rem; } .brand-ticker p { font-size: .8125rem; }
+  .ticker-source { flex-basis: 100px; } .ticker-source small { font-size: .625rem; }
+  .brand-hero, .brand-cards, .founder-grid, .footer-columns { grid-template-columns: minmax(0, 1fr); }
+  .network-art { max-width: 420px; margin: auto; } .brand-hero { padding-bottom: 1.5rem; } .brand-card { gap: .75rem; } .card-icon { display: block; font-size: 2rem; }
+  .founder { flex-direction: column; } .brand-footer { padding: 1.5rem 1rem; } .footer-columns { gap: 1rem; }
+  .brand-preview .flight-table thead { background: transparent; }
+  .preview-management { display: block; } .preview-management > .admin-tabs { position: static; flex-direction: row; flex-wrap: wrap; margin-bottom: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .brand-ticker p { animation: none; white-space: normal; width: auto; } }

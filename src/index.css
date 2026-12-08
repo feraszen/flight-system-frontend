@@ -1,0 +1,81 @@
+:root {
+  font-family: Inter, 'Segoe UI', sans-serif;
+  color: #16303d; background: #f4f7f8; font-synthesis: none;
+  --muted: #526875; --accent: #08665b; --border: #dce5e8;
+}
+* { box-sizing: border-box; }
+/* Native CSS cursor: the tip is the click point; no tracking or animation. */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  html, body, #root, #root * { cursor: url('/cursor-airplane.svg?v=2') 6 6, auto; }
+  #root a, #root button, #root select, #root summary { cursor: url('/cursor-airplane.svg?v=2') 6 6, pointer; }
+  #root input, #root textarea, #root [contenteditable='true'] { cursor: text; }
+  #root :disabled, #root [aria-disabled='true'] { cursor: not-allowed; }
+  #root [aria-busy='true'] { cursor: progress; }
+}
+body { margin: 0; min-width: 320px; }
+a { color: var(--accent); }
+button, select { font: inherit; }
+button, select, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid #b85b00; outline-offset: 4px; }
+.skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 2; padding: 1rem; background: white; }
+.skip-link:focus { top: 1rem; }
+.site-header { background: white; border-bottom: 1px solid var(--border); }
+.header-inner { max-width: 1160px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 1.5rem 2rem; }
+.brand { display: flex; align-items: center; gap: .75rem; color: #16303d; text-decoration: none; font-size: 1.5rem; font-weight: 750; }
+.brand-symbol { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; background: var(--accent); color: white; border-radius: .5rem; }
+.brand small { display: block; font-size: .625rem; letter-spacing: .1em; color: var(--muted); margin-top: .25rem; }
+nav { display: flex; flex-wrap: wrap; gap: .5rem; }
+nav a { color: var(--muted); padding: .75rem 1rem; text-decoration: none; border-bottom: 2px solid transparent; font-weight: 600; }
+nav a.active { color: var(--accent); border-color: var(--accent); }
+.main-content { max-width: 1160px; min-height: 70vh; margin: auto; padding: 3rem 2rem; }
+.page-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
+.eyebrow { font-size: .75rem; letter-spacing: .15em; font-weight: 700; color: var(--accent); }
+h1 { font-size: clamp(2rem, 5vw, 3rem); margin: .5rem 0; letter-spacing: -.04em; }
+h2 { font-size: 1.125rem; margin: 0; }
+h3 { font-size: 1.125rem; }
+p { color: var(--muted); line-height: 1.6; }
+.panel { background: white; border: 1px solid var(--border); border-radius: .5rem; padding: 1.5rem; margin-bottom: 1.5rem; }
+.airport-picker { display: flex; flex-direction: column; gap: .5rem; max-width: 36rem; }
+label { font-weight: 650; font-size: .875rem; }
+select { width: 100%; min-height: 3rem; padding: .75rem; background: white; border: 1px solid #8da3ae; border-radius: .25rem; color: inherit; }
+button { min-height: 2.75rem; padding: .625rem 1rem; background: var(--accent); border: none; border-radius: .25rem; color: white; cursor: pointer; }
+.flight-panel { padding: 0; overflow: hidden; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.flight-message { padding: 1.5rem; }
+.secondary-button { background: white; color: var(--accent); border: 1px solid var(--accent); }
+button:disabled { opacity: .6; cursor: wait; }
+.flight-table { width: 100%; border-collapse: collapse; text-align: left; table-layout: fixed; }
+.flight-table th, .flight-table td { padding: 1rem .75rem; border-bottom: 1px solid var(--border); vertical-align: top; overflow-wrap: anywhere; }
+.flight-table thead { background: #f4f7f8; font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; }
+.flight-table th[scope="row"] { white-space: nowrap; font-size: .875rem; }
+.flight-table td span { display: block; font-size: .75rem; color: var(--muted); margin-top: .25rem; }
+.flight-table tbody tr:last-child > * { border-bottom: 0; }
+.panel-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; padding: 1.5rem; border-bottom: 1px solid var(--border); }
+.panel-heading span { color: var(--muted); font-size: .875rem; }
+.empty-state { text-align: center; padding: 3rem 1.5rem; }
+.empty-state > span { font-size: 2rem; color: var(--accent); }
+.empty-state p { max-width: 32rem; margin: auto; }
+.admin-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .75rem; }
+.admin-row p { margin: .5rem 0 0; }
+.badge { border: 1px solid var(--border); padding: .375rem .75rem; font-size: .75rem; border-radius: .25rem; color: var(--muted); }
+.site-footer { max-width: 1160px; margin: auto; border-top: 1px solid var(--border); padding: 1.5rem 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; font-size: .75rem; color: var(--muted); }
+@media (max-width: 700px) {
+  .header-inner { align-items: flex-start; flex-direction: column; padding: 1rem; gap: 1rem; }
+  nav { width: 100%; gap: 0; }
+  nav a { padding: .75rem; font-size: .875rem; }
+  .main-content { padding: 2rem 1rem; }
+  .page-heading { align-items: flex-start; flex-direction: column; }
+  .panel { padding: 1rem; }
+  .flight-panel { padding: 0; }
+  .flight-table, .flight-table tbody, .flight-table tr { display: block; }
+  .flight-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .flight-table tr { padding: 1rem; border-bottom: 1px solid var(--border); }
+  .flight-table th[scope="row"], .flight-table td { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: .25rem .75rem; padding: .5rem 0; border: 0; overflow-wrap: anywhere; }
+  .flight-table [data-label]::before { content: attr(data-label); color: var(--muted); font-size: .75rem; font-weight: 400; }
+  .flight-table td span { grid-column: 2; margin: 0; }
+  .site-footer { padding: 1.5rem 1rem; }
+}
+
+.flight-information-heading { font-size: .9rem; gap: .9rem; margin-bottom: 1.8rem; }
+.flight-information-heading .eyebrow { font-size: .675rem; }
+.flight-information-heading h1 { font-size: clamp(1.8rem, 4.5vw, 2.7rem); margin: .45rem 0; }

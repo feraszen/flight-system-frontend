@@ -1,0 +1,39 @@
+name: Local MySQL development setup
+on:
+  push:
+    branches: [main, 'feature/**', 'fix/**']
+    paths: ['compose.mysql-dev.yaml', 'scripts/**', '.github/workflows/mysql-dev.yml']
+  pull_request:
+    paths: ['compose.mysql-dev.yaml', 'scripts/**', '.github/workflows/mysql-dev.yml']
+permissions:
+  contents: read
+jobs:
+  mysql:
+    name: Verify isolated MySQL authentication and persistence
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .nvmrc
+      - name: Check scripts and start an authenticated database
+        run: |
+          bash -n scripts/start-mysql-dev.sh scripts/start-legacy-api.sh
+          bash scripts/start-mysql-dev.sh
+          git check-ignore .env.mysql-dev
+      - name: Write an isolated CI record and restart
+        run: |
+          docker compose --env-file .env.mysql-dev -f compose.mysql-dev.yaml exec -T mysql sh -c \
+            'MYSQL_PWD="$MYSQL_PASSWORD" mysql -u "$MYSQL_USER" "$MYSQL_DATABASE" -e "CREATE TABLE ci_probe (id INT PRIMARY KEY); INSERT INTO ci_probe VALUES (1);"'
+          docker compose --env-file .env.mysql-dev -f compose.mysql-dev.yaml stop mysql
+          docker compose --env-file .env.mysql-dev -f compose.mysql-dev.yaml up -d --wait --wait-timeout 240
+          result=$(docker compose --env-file .env.mysql-dev -f compose.mysql-dev.yaml exec -T mysql sh -c \
+            'MYSQL_PWD="$MYSQL_PASSWORD" mysql -u "$MYSQL_USER" "$MYSQL_DATABASE" --silent --skip-column-names -e "SELECT COUNT(*) FROM ci_probe"')
+          test "$result" = 1
+      - name: Show service status
+        if: always()
+        run: docker compose --env-file .env.mysql-dev -f compose.mysql-dev.yaml ps
+      - name: Clean up disposable CI resources
+        if: always()
+        run: docker compose --env-file .env.mysql-dev -f compose.mysql-dev.yaml down --volumes
