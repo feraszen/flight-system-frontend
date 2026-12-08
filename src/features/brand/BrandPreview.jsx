@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import FlightBoard from '../flights/FlightBoard'
 import AdminAccess from '../admin/AdminAccess'
+import AdminDesignPreview from '../admin/AdminDesignPreview'
 import AirportManagement from '../admin/AirportManagement'
 import AirlineManagement from '../admin/AirlineManagement'
 import AircraftManagement from '../admin/AircraftManagement'
@@ -67,6 +68,7 @@ export default function BrandPreview({ loadAirports, loadFlights, loadWeather = 
   return <div className="brand-preview" id="preview-top"><a className="skip-link" href="#preview-main">Skip to content</a><header ref={headerRef} className="brand-header"><Link className="brand-logo" to={`${base}/home`} aria-label="Sky Link preview home"><img src="/brand-preview/skylink-transparent.png" alt="Sky Link SMART AIRPORT & TRAVEL MANAGEMENT" /></Link><nav aria-label="Preview navigation">{[['Home','home'],['Arrivals','arrivals'],['Departures','departures'],['Administration','management/airports'],['About us','about']].map(([name,path]) => <NavLink key={path} to={`${base}/${path}`}>{name}</NavLink>)}</nav><span className="preview-label">DESIGN PREVIEW</span></header><LiveTicker load={loadFlightUpdates} interval={60000} /><LiveTicker weather load={loadWeather} interval={1800000} /><main id="preview-main" className="brand-main"><Routes>
     <Route path="/preview" element={<Home loadAirports={loadAirports} />} /><Route path="/preview/home" element={<Home loadAirports={loadAirports} />} />
     <Route path="/preview/arrivals" element={<FlightBoard key={search} initialAirportId={initialAirportId} direction="arrivals" loadAirports={loadAirports} loadFlights={loadFlights} />} /><Route path="/preview/departures" element={<FlightBoard direction="departures" loadAirports={loadAirports} loadFlights={loadFlights} />} />
+    <Route path="/preview/admin-design/*" element={<AdminDesignPreview />} />
     <Route path="/preview/about" element={<About />} /><Route path="/preview/documentation" element={<Documentation />} />
     <Route path="/preview/management" element={<div className="preview-management"><AdminAccess basePath="/preview/management" /></div>}><Route path="airports" element={<AirportManagement />} /><Route path="airlines" element={<AirlineManagement />} /><Route path="aircraft" element={<AircraftManagement prerequisiteHref="/preview/management/airlines" />} /><Route path="gates" element={<GateManagement prerequisiteHref="/preview/management/airports" />} /><Route path="flights" element={<FlightManagement prerequisiteHref="/preview/management/airports" />} /></Route>
     <Route path="*" element={<section className="panel"><h1>Preview page not found</h1><p>Use the navigation in the header to continue.</p></section>} />

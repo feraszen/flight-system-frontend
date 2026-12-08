@@ -90,3 +90,5 @@ Official references: [Vite](https://vite.dev/guide/), [Vitest](https://vitest.de
 - [Flight updates and real 24-hour weather: sources, refresh and tests](docs/live-tickers.md)
 
 - [Flight board status badges and airline logo sources](docs/flight-board-branding.md)
+
+- [Interactive administration design preview: setup, scope and tests](docs/admin-design-preview-v2.md)
