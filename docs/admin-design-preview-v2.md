@@ -46,9 +46,9 @@ Trello: https://trello.com/c/NqaWVTNv/18-sky-link-interactive-administration-red
 | Shared local relationships, references and source failure handling | Feras / frontend | Unit/component checks |
 | CRUD across pages, reference rejection, reset and GET-only requests | Feras / frontend | Playwright checks |
 | Desktop/tablet/phone evidence for new pages | Feras / frontend | Screenshots at 1440/768/320px |
-| User acceptance of all five pages | Feras | Pending |
+| User acceptance of all five pages | Feras | Accepted 2026-12-08 |
 | Teammate PR review, dependency merges and Amplify preview | Darrell + Feras | Pending |
-| Apply accepted layout to protected connected administration | Feras / frontend | Subsequent work after acceptance |
+| Apply accepted layout to protected connected administration | Feras / frontend | Follow-up: [connected rollout](connected-admin-identity.md) |
 
 Validation for this follow-up: `npm run lint`, 168 passing unit/component tests, and production build. The two prototype Playwright scenarios passed locally, including shared local CRUD across all five entities and responsive screenshots. The local Windows Playwright runner can remain open after reporting completed cases; GitHub Actions is the authoritative full-suite exit result.
 

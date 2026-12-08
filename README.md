@@ -92,3 +92,5 @@ Official references: [Vite](https://vite.dev/guide/), [Vitest](https://vitest.de
 - [Flight board status badges and airline logo sources](docs/flight-board-branding.md)
 
 - [Interactive administration design preview: setup, scope and tests](docs/admin-design-preview-v2.md)
+
+Approved connected administration layout: [rollout and validation](docs/connected-admin-identity.md).
