@@ -22,6 +22,16 @@ it('shows founder/contact details and non-navigating demo social controls', asyn
   expect(screen.getByRole('status')).toHaveTextContent('demonstration only')
   expect(screen.getByRole('link', { name: /Explore global air traffic/ })).toHaveAttribute('rel', 'noopener noreferrer')
 })
+it('identifies the academic project, keeps illustrative contacts as text and links the actual website', () => {
+  setup('/about')
+  expect(screen.getByText(/Semester 4 Final Sprint/)).toBeInTheDocument()
+  expect(screen.getByRole('heading', { name: 'Academic demonstration only' })).toBeInTheDocument()
+  expect(screen.getByText(/not configured as contact channels/)).toBeInTheDocument()
+  for (const detail of ['info@skylink.com', 'skylink.ca', '+1 (709) 999-9999']) {
+    expect(screen.getByText(detail).closest('a')).toBeNull()
+  }
+  expect(screen.getByRole('link', { name: 'Visit project website' })).toHaveAttribute('href', 'https://chore-amplify-cloud-deployment.d2jmk986i9inik.amplifyapp.com/')
+})
 it('keeps the Home navigation link in the header without a duplicate subpage button', () => {
   setup('/preview/about')
   expect(screen.getByRole('link', { name: 'Home', exact: true })).toBeInTheDocument()

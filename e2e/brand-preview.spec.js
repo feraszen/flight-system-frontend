@@ -13,7 +13,7 @@ test('compact header stays above scrolling pages and Home appears only in its na
     const header = page.locator('.brand-header')
     await expect(page.getByRole('link', { name: 'Home', exact: true })).toHaveCount(1)
     await expect(page.locator('.brand-main').getByRole('link', { name: /Home/ })).toHaveCount(0)
-    expect((await page.locator('.brand-logo').boundingBox()).width).toBeLessThanOrEqual(128)
+    expect((await header.locator('.brand-logo').boundingBox()).width).toBeLessThanOrEqual(128)
     await page.mouse.wheel(0, 900)
     await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0)
     expect((await header.boundingBox()).y).toBe(0)

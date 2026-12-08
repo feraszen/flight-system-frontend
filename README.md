@@ -14,7 +14,7 @@ A full-stack academic Flight Management System built by **Feras Zen** and **Darr
 - **Flight updates:** project flight records refresh every minute. These are demonstration records, not a worldwide operational flight feed. Aviationstack integration has not been enabled.
 - **24-hour weather:** Open-Meteo forecasts near Toronto Pearson, Dubai and Frankfurt refresh every 30 minutes. Fetch timestamps use the visitor's browser timezone; flight schedules and forecast periods remain UTC. These are model forecasts, not aviation briefing products.
 - **Responsive identity:** forest green and `#F5F7F6`, original Sky Link logo, compact sticky header, desktop/mobile layouts, keyboard focus styles, reduced-motion handling and ticker pause controls.
-- **Information pages:** About us, project documentation, external global flight-tracking link, copyright/footer and clearly labelled demonstration social buttons.
+- **Information pages:** About us identifies the Semester 4 Final Sprint academic project and team roles. Illustrative contact details are plain text and clearly labelled for academic demonstration only; the actual project link uses AWS Amplify. Project documentation, external global flight tracking, copyright/footer and demo social buttons are included.
 
 ## Application routes
 
@@ -168,6 +168,7 @@ Remaining release evidence: final redesigned-cloud navigation/deep-link reload, 
 | Topic | Guide |
 |---|---|
 | Canonical routes and Darrell deployment steps | [Default green routes](docs/default-green-routes.md) |
+| Approved About us, contact scope and shared navigation icons | [Academic identity](docs/about-academic-identity.md) |
 | Protected administration layout | [Connected administration identity](docs/connected-admin-identity.md) |
 | Temporary five-entity design sandbox | [Administration preview](docs/admin-design-preview-v2.md) |
 | Authentication and manual acceptance | [JWT integration](docs/admin-auth-integration.md) |

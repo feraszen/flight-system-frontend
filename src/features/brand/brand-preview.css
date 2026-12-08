@@ -7,7 +7,8 @@ html:has(.brand-preview) { scroll-padding-top: calc(var(--skylink-header-height,
 .brand-logo { display: block; position: relative; overflow: hidden; flex: 0 0 128px; width: 128px; height: 106px; background: transparent; border-radius: .25rem; }
 .brand-logo img { position: absolute; width: 320px; max-width: none; height: auto; left: -96px; top: -32px; }
 .brand-header nav { justify-content: center; }
-.brand-header nav a { border: 0; border-radius: .35rem; }
+.brand-header nav a { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; color: var(--accent); border: 0; border-radius: .35rem; }
+.navigation-icon { width: 1.35rem; height: 1.35rem; flex: 0 0 auto; }
 .brand-header nav a.active { background: var(--accent); color: white; }
 .preview-label { font-size: .6875rem; letter-spacing: .08em; padding: .5rem; background: #e4eee8; border-radius: .3rem; white-space: nowrap; }
 .brand-ticker { display: flex; align-items: center; gap: 1rem; padding: .375rem 2rem; min-height: 44px; }
@@ -56,6 +57,24 @@ html:has(.brand-preview) { scroll-padding-top: calc(var(--skylink-header-height,
 .founder-grid .panel { margin: 0; }
 .founder { display: flex; align-items: flex-start; gap: 1.25rem; }
 .founder strong { display: block; margin-top: .5rem; font-size: .875rem; font-weight: 500; }
+.about-heading { text-align: center; max-width: 55rem; margin: 0 auto 2rem; }
+.about-heading h1 { color: var(--accent); }
+.about-tagline { font-size: clamp(1.125rem, 2vw, 1.5rem); margin-bottom: .5rem; }
+.about-page .founder { align-items: center; }
+.about-page .founder > div { min-width: 0; }
+.about-page .founder h2 { color: var(--accent); font-size: clamp(1.25rem, 2vw, 1.65rem); }
+.about-page .founder strong { display: inline-block; padding: .25rem .625rem; background: #e0f1e7; color: var(--accent); border-radius: .3rem; font-weight: 650; }
+.about-page .initials { color: white; background: var(--accent); }
+.academic-notice { display: flex; gap: 1rem; padding: 1.25rem; border: 1px solid #377d60; border-radius: .5rem; margin: 1.75rem 0 1rem; }
+.academic-notice .navigation-icon { width: 2rem; height: 2rem; color: var(--accent); }
+.academic-notice h2 { color: var(--accent); }
+.academic-notice p { margin: .5rem 0 0; }
+.brand-preview .demo-contact-details { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 2rem; margin: 1.5rem 0; }
+.demo-contact-details > div { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; min-width: 0; }
+.demo-contact-details dt::after { content: ':'; }
+.project-website { text-align: center; margin: 1.5rem 0; }
+.brand-footer .footer-brand-mark { float: left; width: 88px; height: 66px; margin: 0 .75rem .5rem 0; }
+.brand-footer .footer-brand-mark img { width: 320px; left: -116px; top: -32px; filter: brightness(0) invert(1); }
 .initials { width: 72px; height: 72px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; background: #e0ece5; font-size: 1.75rem; font-weight: 700; color: var(--accent); }
 .brand-preview dl { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: .75rem; }
 .brand-preview dt { font-weight: 700; }
@@ -89,6 +108,9 @@ html:has(.brand-preview) { scroll-padding-top: calc(var(--skylink-header-height,
   .brand-hero, .brand-cards, .founder-grid, .footer-columns { grid-template-columns: minmax(0, 1fr); }
   .network-art { max-width: 420px; margin: auto; } .brand-hero { padding-bottom: 1.5rem; } .brand-card { gap: .75rem; } .card-icon { display: block; font-size: 2rem; }
   .founder { flex-direction: column; } .brand-footer { padding: 1.5rem 1rem; } .footer-columns { gap: 1rem; }
+  .brand-header nav a { gap: .3rem; } .brand-header .navigation-icon { width: 1.1rem; height: 1.1rem; }
+  .about-page .founder { align-items: flex-start; } .academic-notice { padding: 1rem; gap: .75rem; }
+  .brand-preview .demo-contact-details { flex-direction: column; align-items: center; }
   .brand-preview .flight-table thead { background: transparent; }
   .preview-management { display: block; } .preview-management > .admin-tabs { position: static; flex-direction: row; flex-wrap: wrap; margin-bottom: 1rem; }
 }
