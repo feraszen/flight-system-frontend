@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import FlightBoard from '../flights/FlightBoard'
 import AdminAccess from '../admin/AdminAccess'
@@ -46,14 +46,29 @@ function Footer() {
   return <footer className="brand-footer"><div className="footer-columns"><div><h2>Sky Link</h2><strong>SMART AIRPORT & TRAVEL MANAGEMENT</strong><p>An academic software development project.</p></div><div className="footer-links"><Link to={`${base}/about`}>About us</Link><Link to={`${base}/documentation`}>Documentation</Link><a href="https://github.com/feraszen/flight-system-frontend" target="_blank" rel="noopener noreferrer">Project repository ↗</a><span>Feras Zen & Darrell Declaro</span><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Weather data: Open-Meteo ↗</a></div><div><p>Follow us — demo links</p><div className="social-buttons">{[['Facebook','f'],['Instagram','◎'],['LinkedIn','in'],['YouTube','▶']].map(([name,icon]) => <button key={name} aria-label={`${name} — demo only`} onClick={() => setNotice(`${name} is for demonstration only; no social account is connected.`)}>{icon}</button>)}</div>{notice && <p role="status">{notice}</p>}</div></div><div className="footer-bottom"><span>© {copyrightYear} {brand}. All rights reserved.</span><span>Academic demonstration</span><a href="#preview-top">Back to top ↑</a></div></footer>
 }
 export default function BrandPreview({ loadAirports, loadFlights, loadWeather = loadAirportWeather }) {
+  const headerRef = useRef(null)
+  useEffect(() => {
+    const root = document.documentElement
+    const previous = root.style.getPropertyValue('--skylink-header-height')
+    const update = () => root.style.setProperty('--skylink-header-height', `${Math.ceil(headerRef.current?.getBoundingClientRect().height || 0)}px`)
+    update()
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update)
+    if (observer) observer.observe(headerRef.current)
+    else window.addEventListener('resize', update)
+    return () => {
+      observer?.disconnect(); window.removeEventListener('resize', update)
+      if (previous) root.style.setProperty('--skylink-header-height', previous)
+      else root.style.removeProperty('--skylink-header-height')
+    }
+  }, [])
   const loadFlightUpdates = useCallback(async signal => summarizeFlights(await loadFlights(signal)), [loadFlights])
-  const { pathname, search } = useLocation()
+  const { search } = useLocation()
   const initialAirportId = new URLSearchParams(search).get('airport') || ''
-  return <div className="brand-preview" id="preview-top"><a className="skip-link" href="#preview-main">Skip to content</a><header className="brand-header"><Link className="brand-logo" to={`${base}/home`} aria-label="Sky Link preview home"><img src="/brand-preview/skylink-transparent.png" alt="Sky Link SMART AIRPORT & TRAVEL MANAGEMENT" /></Link><nav aria-label="Preview navigation">{[['Home','home'],['Arrivals','arrivals'],['Departures','departures'],['Administration','management/airports'],['About us','about']].map(([name,path]) => <NavLink key={path} to={`${base}/${path}`}>{name}</NavLink>)}</nav><span className="preview-label">DESIGN PREVIEW</span></header><LiveTicker load={loadFlightUpdates} interval={60000} /><LiveTicker weather load={loadWeather} interval={1800000} /><main id="preview-main" className="brand-main">{!['/preview','/preview/home'].includes(pathname) && <div className="subpage-home"><Link to={`${base}/home`}>← Home</Link></div>}<Routes>
+  return <div className="brand-preview" id="preview-top"><a className="skip-link" href="#preview-main">Skip to content</a><header ref={headerRef} className="brand-header"><Link className="brand-logo" to={`${base}/home`} aria-label="Sky Link preview home"><img src="/brand-preview/skylink-transparent.png" alt="Sky Link SMART AIRPORT & TRAVEL MANAGEMENT" /></Link><nav aria-label="Preview navigation">{[['Home','home'],['Arrivals','arrivals'],['Departures','departures'],['Administration','management/airports'],['About us','about']].map(([name,path]) => <NavLink key={path} to={`${base}/${path}`}>{name}</NavLink>)}</nav><span className="preview-label">DESIGN PREVIEW</span></header><LiveTicker load={loadFlightUpdates} interval={60000} /><LiveTicker weather load={loadWeather} interval={1800000} /><main id="preview-main" className="brand-main"><Routes>
     <Route path="/preview" element={<Home loadAirports={loadAirports} />} /><Route path="/preview/home" element={<Home loadAirports={loadAirports} />} />
-    <Route path="/preview/arrivals" element={<FlightBoard key={search} initialAirportId={initialAirportId} networkLabel="UTC TIME" direction="arrivals" loadAirports={loadAirports} loadFlights={loadFlights} />} /><Route path="/preview/departures" element={<FlightBoard networkLabel="UTC TIME" direction="departures" loadAirports={loadAirports} loadFlights={loadFlights} />} />
+    <Route path="/preview/arrivals" element={<FlightBoard key={search} initialAirportId={initialAirportId} direction="arrivals" loadAirports={loadAirports} loadFlights={loadFlights} />} /><Route path="/preview/departures" element={<FlightBoard direction="departures" loadAirports={loadAirports} loadFlights={loadFlights} />} />
     <Route path="/preview/about" element={<About />} /><Route path="/preview/documentation" element={<Documentation />} />
     <Route path="/preview/management" element={<div className="preview-management"><AdminAccess basePath="/preview/management" /></div>}><Route path="airports" element={<AirportManagement />} /><Route path="airlines" element={<AirlineManagement />} /><Route path="aircraft" element={<AircraftManagement prerequisiteHref="/preview/management/airlines" />} /><Route path="gates" element={<GateManagement prerequisiteHref="/preview/management/airports" />} /><Route path="flights" element={<FlightManagement prerequisiteHref="/preview/management/airports" />} /></Route>
-    <Route path="*" element={<section className="panel"><h1>Preview page not found</h1><Link to={`${base}/home`}>Return Home</Link></section>} />
+    <Route path="*" element={<section className="panel"><h1>Preview page not found</h1><p>Use the navigation in the header to continue.</p></section>} />
     </Routes></main><Footer /></div>
 }

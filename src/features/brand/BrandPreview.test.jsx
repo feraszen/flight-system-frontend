@@ -22,6 +22,17 @@ it('shows founder/contact details and non-navigating demo social controls', asyn
   expect(screen.getByRole('status')).toHaveTextContent('demonstration only')
   expect(screen.getByRole('link', { name: /Explore global air traffic/ })).toHaveAttribute('rel', 'noopener noreferrer')
 })
+it('keeps the Home navigation link in the header without a duplicate subpage button', () => {
+  setup('/preview/about')
+  expect(screen.getByRole('link', { name: 'Home', exact: true })).toBeInTheDocument()
+  expect(screen.queryByRole('link', { name: '← Home' })).not.toBeInTheDocument()
+  expect(screen.queryByRole('link', { name: 'Return Home' })).not.toBeInTheDocument()
+})
+it('removes the redundant UTC TIME label from the flight information heading', () => {
+  setup('/preview/departures')
+  expect(screen.getByRole('heading', { name: 'Departures', exact: true })).toBeInTheDocument()
+  expect(screen.queryByText('UTC TIME', { exact: true })).not.toBeInTheDocument()
+})
 it('retains the original arrivals route', async () => {
   setup('/')
   expect(await screen.findByText('No airports available.')).toBeInTheDocument()

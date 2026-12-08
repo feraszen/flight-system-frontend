@@ -34,7 +34,6 @@ h1 { font-size: clamp(2rem, 5vw, 3rem); margin: .5rem 0; letter-spacing: -.04em;
 h2 { font-size: 1.125rem; margin: 0; }
 h3 { font-size: 1.125rem; }
 p { color: var(--muted); line-height: 1.6; }
-.network-label { color: var(--muted); font-size: .875rem; letter-spacing: .1em; white-space: nowrap; }
 .panel { background: white; border: 1px solid var(--border); border-radius: .5rem; padding: 1.5rem; margin-bottom: 1.5rem; }
 .airport-picker { display: flex; flex-direction: column; gap: .5rem; max-width: 36rem; }
 label { font-weight: 650; font-size: .875rem; }
@@ -76,3 +75,7 @@ button:disabled { opacity: .6; cursor: wait; }
   .flight-table td span { grid-column: 2; margin: 0; }
   .site-footer { padding: 1.5rem 1rem; }
 }
+
+.flight-information-heading { font-size: .9rem; gap: .9rem; margin-bottom: 1.8rem; }
+.flight-information-heading .eyebrow { font-size: .675rem; }
+.flight-information-heading h1 { font-size: clamp(1.8rem, 4.5vw, 2.7rem); margin: .45rem 0; }

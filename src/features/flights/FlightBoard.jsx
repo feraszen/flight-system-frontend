@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import FlightList from './FlightList'
 
-export default function FlightBoard({ direction, loadAirports, loadFlights, initialAirportId = '', networkLabel = 'YYZ / DXB / FRA' }) {
+export default function FlightBoard({ direction, loadAirports, loadFlights, initialAirportId = '' }) {
   const [state, setState] = useState({ status: 'loading', airports: [] })
   const [selectedId, setSelectedId] = useState(initialAirportId)
   const [attempt, setAttempt] = useState(0)
@@ -21,10 +21,9 @@ export default function FlightBoard({ direction, loadAirports, loadFlights, init
 
   return (
     <>
-      <div className="page-heading">
+      <div className="page-heading flight-information-heading">
         <div><p className="eyebrow">FLIGHT INFORMATION</p><h1>{title}</h1>
           <p>Select an airport to plan your next step.</p></div>
-        <span className="network-label">{networkLabel}</span>
       </div>
       <section className="panel" aria-label="Airport connection">
         {state.status === 'loading' && <p role="status">Loading airports…</p>}

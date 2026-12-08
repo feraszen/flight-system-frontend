@@ -1,9 +1,11 @@
 .brand-preview { --accent: #064e3b; --muted: #425e54; --border: #cfddd5; color: #18332b; background: #f5f7f6; min-height: 100vh; }
 .brand-preview a, .brand-preview button, .brand-preview input, .brand-preview select { font: inherit; }
 .brand-preview p { color: var(--muted); }
-.brand-header { padding: .5rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: #f5f7f6; }
-.brand-logo { display: block; position: relative; overflow: hidden; flex: 0 0 160px; width: 160px; height: 132px; background: transparent; border-radius: .25rem; }
-.brand-logo img { position: absolute; width: 400px; max-width: none; height: auto; left: -120px; top: -40px; }
+html:has(.brand-preview) { scroll-padding-top: calc(var(--skylink-header-height, 120px) + .75rem); }
+.brand-preview > .skip-link { position: fixed; z-index: 110; }
+.brand-header { position: sticky; top: 0; z-index: 100; padding: .375rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: .75rem; background: #f5f7f6; border-bottom: 1px solid var(--border); }
+.brand-logo { display: block; position: relative; overflow: hidden; flex: 0 0 128px; width: 128px; height: 106px; background: transparent; border-radius: .25rem; }
+.brand-logo img { position: absolute; width: 320px; max-width: none; height: auto; left: -96px; top: -32px; }
 .brand-header nav { justify-content: center; }
 .brand-header nav a { border: 0; border-radius: .35rem; }
 .brand-header nav a.active { background: var(--accent); color: white; }
@@ -30,8 +32,6 @@
 .brand-ticker button { background: transparent; border: 1px solid currentColor; color: inherit; flex: 0 0 44px; padding: .25rem; }
 @keyframes brand-news { from { transform: translateX(0); } to { transform: translateX(-35%); } }
 .brand-main { max-width: 1360px; min-height: 55vh; margin: auto; padding: 2rem; }
-.subpage-home { display: flex; justify-content: flex-end; margin-bottom: 1rem; }
-.subpage-home a { display: inline-flex; align-items: center; min-height: 44px; border: 1px solid var(--accent); border-radius: .25rem; padding: .5rem 1rem; text-decoration: none; }
 .brand-hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2rem; align-items: center; padding: .5rem 0 2rem; }
 .brand-hero h1 { font-size: clamp(2rem, 3.4vw, 3.2rem); line-height: 1.12; letter-spacing: -.035em; }
 .brand-hero p { max-width: 40rem; }
@@ -63,7 +63,6 @@
 .fine-print { font-size: .8125rem; }
 .brand-preview .flight-table thead { background: var(--accent); color: white; }
 .brand-preview .flight-panel .panel-heading { background: white; }
-.brand-preview .network-label { color: var(--accent); }
 .preview-management { display: grid; grid-template-columns: 190px minmax(0, 1fr); column-gap: 1.5rem; align-items: start; }
 .preview-management > * { grid-column: 2; min-width: 0; }
 .preview-management > .admin-tabs { grid-column: 1; grid-row: 2 / span 12; display: flex; flex-direction: column; padding: .75rem; background: var(--accent); border: 0; border-radius: .4rem; position: sticky; top: 1rem; }
@@ -83,8 +82,8 @@
 .footer-bottom a { padding: .5rem 1rem; border: 1px solid #c1d9cb; border-radius: .25rem; min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
 @media (max-width: 1000px) { .brand-header { flex-wrap: wrap; } .preview-label { display: none; } .brand-hero { gap: 1rem; } .brand-card { padding: 1rem; } .card-icon { display: none; } }
 @media (max-width: 700px) {
-  .brand-header { padding: .75rem 1rem; justify-content: center; } .brand-header nav { gap: .125rem; } .brand-header nav a { padding: .625rem; min-height: 44px; }
-  .brand-logo { flex-basis: 160px; } .brand-main { padding: 1.5rem 1rem; }
+  .brand-header { padding: .375rem .75rem; justify-content: center; gap: .25rem; } .brand-header nav { gap: .125rem; } .brand-header nav a { padding: .625rem; min-height: 44px; }
+  .brand-logo { flex-basis: 104px; width: 104px; height: 86px; } .brand-logo img { width: 260px; left: -78px; top: -26px; } .brand-main { padding: 1.5rem 1rem; }
   .brand-ticker { padding: .375rem .75rem; gap: .5rem; } .brand-ticker strong { flex-basis: 65px; font-size: .6875rem; } .brand-ticker p { font-size: .8125rem; }
   .ticker-source { flex-basis: 100px; } .ticker-source small { font-size: .625rem; }
   .brand-hero, .brand-cards, .founder-grid, .footer-columns { grid-template-columns: minmax(0, 1fr); }
