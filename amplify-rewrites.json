@@ -1,5 +1,29 @@
 [
   {
+    "source": "/arrivals",
+    "target": "/index.html",
+    "status": "200",
+    "condition": null
+  },
+  {
+    "source": "/about",
+    "target": "/index.html",
+    "status": "200",
+    "condition": null
+  },
+  {
+    "source": "/documentation",
+    "target": "/index.html",
+    "status": "200",
+    "condition": null
+  },
+  {
+    "source": "/home",
+    "target": "/index.html",
+    "status": "200",
+    "condition": null
+  },
+  {
     "source": "/departures",
     "target": "/index.html",
     "status": "200",
