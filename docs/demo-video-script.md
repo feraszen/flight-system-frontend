@@ -1,5 +1,13 @@
 # SkyLink demo video script
 
+## Final cloud recording ownership — December 9, 2026
+
+**Darrell records the demonstration video; Feras captures the final screenshots.** Deliverables remain pending. Use the [cloud website](https://chore-amplify-cloud-deployment.d2jmk986i9inik.amplifyapp.com/) and actual deployed airport choices/records. Deployment 6 frontend SHA reported and GitHub merge verified: `0fed6658479bf5cc6c29ce9a781f7b02d26a0542`. Record any replacement deployment and the final backend SHA before recording.
+
+Feras confirmed cloud login, all five CRUD/reload flows, public-board propagation, referenced-delete rejection and logout. Direct public-route 404s remain a separate release gate pending Amplify rewrite application and retest. See [December 9 acceptance](cloud-acceptance-2026-12-09.md). Finish that gate before capturing final submission evidence; no new feature work is needed for the recording.
+
+Use disposable records for any recorded writes, retain original demonstration data, and show successful authentication without recording credential entry or JWTs. Demonstrate Home/About, boards, five management pages, CRUD persistence, reference protection, sign-out and mobile tickers. Use each developer's accurate role when narrating. The older local preparation/data/count examples below are historical alternatives; do not present their airport IDs/counts as current RDS data.
+
 Suggested duration 7–9 minutes; confirm the assignment's exact limit before recording. Use actual results on recording day. If AWS is pending, label the recording a local integration demo and record the cloud segment later.
 
 ## Preparation

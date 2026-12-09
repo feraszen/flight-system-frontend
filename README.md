@@ -4,7 +4,7 @@ A full-stack academic Flight Management System built by **Feras Zen** and **Darr
 
 **[Open the cloud application](https://chore-amplify-cloud-deployment.d2jmk986i9inik.amplifyapp.com/)** · **[Backend repository](https://github.com/dralodrec/Flight-Management-System-with-Docker-API-AWS)** · **[Shared Trello board](https://trello.com/b/WACY6XOu)**
 
-> **Release status — December 8, 2026:** Feras confirmed that the cloud website opens with the approved green Sky Link interface as the default. Local Version 0 is complete. Final acceptance of the redesigned cloud release, deployed commit/deployment identifiers, screenshots and demonstration video are still being finalized. Deployment through Darrell's integration branch does not mean every PR has been merged into this repository's `main`.
+> **Release status — December 9, 2026:** Darrell reported successful Amplify Deployment 6; GitHub confirms deployment PR #5 merged at `0fed6658479bf5cc6c29ce9a781f7b02d26a0542`. Feras confirmed cloud administrator login, all five CRUD/reload flows, flight-board propagation, referenced-delete protection and logout. Public direct-route 404s still require Amplify rewrite application/retest. **Feras owns final screenshots; Darrell owns the demonstration video**; both deliveries remain pending. Deployment through Darrell's integration branch does not mean every PR has been merged into this repository's `main`.
 
 ## Features
 
@@ -161,7 +161,7 @@ Set `API_UPSTREAM` to the actual backend service root **without `/api`** when us
 
 Local CRUD, authentication, reference rejection and restart retention were confirmed by Feras. Earlier cloud CRUD acceptance is recorded separately in [December 7 evidence](docs/cloud-acceptance-2026-12-07.md). On December 8, Feras confirmed the redesigned deployed site opens successfully; that confirmation alone is not a repeat of every cloud CRUD scenario.
 
-Remaining release evidence: final redesigned-cloud navigation/deep-link reload, five-page authenticated CRUD/reference checks, mobile/sign-out checks, exact deployment identifiers, screenshots, demonstration video and individual submissions. Local Version 0 is complete; the newer cloud acceptance task remains in Testing.
+December 9 authenticated acceptance is now Feras-confirmed for login, all five CRUD/reload flows, board propagation, referenced deletion and logout. See [Deployment 6 acceptance and limits](docs/cloud-acceptance-2026-12-09.md). Final direct-route reloads remain pending after the Amplify rewrite fix; browser-emulated mobile ticker checks passed independently. Remaining evidence: final release identifiers (including backend SHA), **screenshots by Feras**, **demonstration video by Darrell**, and individual submissions. Keep the cloud acceptance task in Testing until the remaining gates pass.
 
 ## Documentation
 
