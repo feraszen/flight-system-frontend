@@ -119,5 +119,7 @@ html:has(.brand-preview) { scroll-padding-top: calc(var(--skylink-header-height,
   .brand-preview .flight-table thead { background: transparent; }
   .preview-management { display: block; } .preview-management > .admin-tabs { position: static; flex-direction: row; flex-wrap: wrap; margin-bottom: 1rem; }
 }
-@media (prefers-reduced-motion: reduce) { .brand-ticker p { animation: none; white-space: normal; width: auto; } }
-@media (max-width: 700px) and (prefers-reduced-motion: reduce) { .brand-ticker p { flex: 0 1 auto; overflow-wrap: anywhere; } }
+@media (prefers-reduced-motion: reduce) {
+  .brand-ticker .ticker-window { display: block; max-height: 6.5rem; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+  .brand-ticker p { animation: none; white-space: normal; width: auto; overflow-wrap: anywhere; }
+}

@@ -43,6 +43,14 @@ Regression: `e2e/mobile-tickers.spec.js` first failed against the prior one-row 
 
 Review `fix/mobile-ticker-layout` after its base `feature/about-academic-identity` (PR #26), then rebuild Amplify and repeat the check on the reported phone before closing the task.
 
+## Reduced-motion correction — December 9, 2026
+
+Feras's physical-phone screenshot showed static feeds wrapping to their full length and pushing Home below the viewport. This matches the reduced-motion CSS path; the device preference itself was not inspected. Reproduced with browser reduced-motion emulation before the fix (feed height approximately 244px).
+
+Reduced-motion feeds now have a maximum height of 6.5rem and native vertical scrolling; all text remains in the DOM and readable. They remain unanimated, without overriding the device preference. The feed is labelled and keyboard-focusable so users can scroll it with the keyboard as well as touch/mouse. Normal animated mode, polling, timestamps and status colors are retained.
+
+Regression checks cover 320/390/700px height/overflow, no animation and keyboard scrolling to additional content. Screenshots are in Playwright artifacts. Local lint, 181 unit/component tests, build and targeted browser checks passed. These are fixture/emulation results; the final phone screenshot requires Darrell to deploy this correction and Feras to repeat the physical-device check. The earlier desktop screenshots remain evidence of their captured release, not proof of this later deployment.
+
 ## References
 
 - [Open-Meteo API documentation and weather variables](https://open-meteo.com/en/docs)
