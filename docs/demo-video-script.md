@@ -1,5 +1,11 @@
 # SkyLink demo video script
 
+## Approved recording — December 11, 2026
+
+[Watch the approved SkyLink demonstration](https://drive.google.com/file/d/1krbcV38looweu-BqmkK5VOZJC9i5ZA_8/view?usp=sharing).
+
+Darrell recorded the video; Feras approved the existing recording and confirmed the shared link works. The local recording is approximately 41 minutes 25 seconds, 853×480, with an audio track. Assistant review sampled frames across the recording; audio was not evaluated. Approval does not imply every requirement was independently verified from the video. See [submission evidence](submission-evidence.md) for release identity and remaining gates. The preparation and suggested timing below are historical planning, not a requirement to re-record the approved video.
+
 ## Final cloud recording ownership — December 9, 2026
 
 **Darrell records the demonstration video; Feras captures the final screenshots.** Deliverables remain pending. Use the [cloud website](https://chore-amplify-cloud-deployment.d2jmk986i9inik.amplifyapp.com/) and actual deployed airport choices/records. Deployment 6 frontend SHA reported and GitHub merge verified: `0fed6658479bf5cc6c29ce9a781f7b02d26a0542`. Record any replacement deployment and the final backend SHA before recording.

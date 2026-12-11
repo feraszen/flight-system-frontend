@@ -1,5 +1,7 @@
 # Deployment 6 acceptance — December 9, 2026
 
+December 11 evidence update: Feras confirmed sending the 18 screenshots to Darrell, approved the recorded video and confirmed its shared link works. See [approved delivery record](submission-evidence.md). The pending delivery labels below describe the December 9 state; this later update supersedes those labels only. Direct-route acceptance, reviewed main integration, final CI and exact release identity still need confirmation.
+
 Darrell reported Amplify Deployment ID 6, SUCCEED, completed at 14:41:01 UTC on `chore/amplify-cloud-deployment`. GitHub independently confirms deployment PR dralodrec/flight-system-frontend#5 merged with SHA `0fed6658479bf5cc6c29ce9a781f7b02d26a0542`. The Amplify console/job was not independently inspected.
 
 ## Independent read-only cloud checks

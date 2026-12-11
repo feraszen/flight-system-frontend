@@ -4,7 +4,9 @@ A full-stack academic Flight Management System built by **Feras Zen** and **Darr
 
 **[Open the cloud application](https://chore-amplify-cloud-deployment.d2jmk986i9inik.amplifyapp.com/)** · **[Backend repository](https://github.com/dralodrec/Flight-Management-System-with-Docker-API-AWS)** · **[Shared Trello board](https://trello.com/b/WACY6XOu)**
 
-> **Release status — December 9, 2026:** Darrell reported successful Amplify Deployment 6; GitHub confirms deployment PR #5 merged at `0fed6658479bf5cc6c29ce9a781f7b02d26a0542`. Feras confirmed cloud administrator login, all five CRUD/reload flows, flight-board propagation, referenced-delete protection and logout. Public direct-route 404s still require Amplify rewrite application/retest. **Feras owns final screenshots; Darrell owns the demonstration video**; both deliveries remain pending. Deployment through Darrell's integration branch does not mean every PR has been merged into this repository's `main`.
+> **Submission evidence — December 11, 2026:** Feras approved Darrell's recorded demonstration and confirmed that the shared video link works. Feras also confirmed sending the 18 screenshots to Darrell. [Watch the approved demo](https://drive.google.com/file/d/1krbcV38looweu-BqmkK5VOZJC9i5ZA_8/view?usp=sharing). This records delivery and approval, not closure of the remaining `main` integration, Amplify rewrites or final CI/release identification gates. See [submission evidence and remaining gates](docs/submission-evidence.md).
+
+The earlier Deployment 6 acceptance remains historical: GitHub confirmed deployment PR #5 at `0fed6658479bf5cc6c29ce9a781f7b02d26a0542`, and Feras confirmed login, five CRUD/reload flows, board propagation, reference protection and logout. The video later shows Amplify Deployment 7 as deployed; the exact frontend/backend commit pair for the recording still needs Darrell's confirmation. Deployment through Darrell's integration branch does not automatically update this repository's `main`.
 
 ## Features
 
@@ -127,7 +129,7 @@ npm run test:e2e
 
 To use installed Chrome instead of Playwright Chromium, set `$env:PLAYWRIGHT_CHANNEL='chrome'` before the browser command. Windows runner cleanup can remain open after cases are reported; check the final CI result separately.
 
-**Latest documented implementation validation:** 180 unit/component tests, lint and production build passed. [PR #24's Actions run #73](https://github.com/feraszen/flight-system-frontend/actions/runs/48102734287) passed quality checks, the browser suite and Docker build/smoke testing. The workflow retains coverage and browser evidence as artifacts and includes a dependency audit.
+**Latest documented implementation validation:** 181 unit/component tests passed. [PR #30's Actions run #83](https://github.com/feraszen/flight-system-frontend/actions/runs/48438155994) passed lint, coverage tests, production build, dependency audit, browser tests and Docker smoke testing. The workflow retains coverage and browser evidence as artifacts. These results belong to that implementation commit; final merged-release CI remains a separate gate.
 
 Fixture tests verify frontend behavior; they do not prove real MySQL persistence or cloud recovery. The optional real-service GET test requires the separately configured local API/demo data and is not part of routine CI:
 
@@ -161,7 +163,7 @@ Set `API_UPSTREAM` to the actual backend service root **without `/api`** when us
 
 Local CRUD, authentication, reference rejection and restart retention were confirmed by Feras. Earlier cloud CRUD acceptance is recorded separately in [December 7 evidence](docs/cloud-acceptance-2026-12-07.md). On December 8, Feras confirmed the redesigned deployed site opens successfully; that confirmation alone is not a repeat of every cloud CRUD scenario.
 
-December 9 authenticated acceptance is now Feras-confirmed for login, all five CRUD/reload flows, board propagation, referenced deletion and logout. See [Deployment 6 acceptance and limits](docs/cloud-acceptance-2026-12-09.md). Final direct-route reloads remain pending after the Amplify rewrite fix; browser-emulated mobile ticker checks passed independently. Remaining evidence: final release identifiers (including backend SHA), **screenshots by Feras**, **demonstration video by Darrell**, and individual submissions. Keep the cloud acceptance task in Testing until the remaining gates pass.
+December 9 authenticated acceptance is Feras-confirmed for login, all five CRUD/reload flows, board propagation, referenced deletion and logout. See [Deployment 6 acceptance and limits](docs/cloud-acceptance-2026-12-09.md). Screenshots by Feras have been sent and Darrell's video is approved, with link access confirmed by Feras. Final direct-route reload acceptance, reviewed `main` integration, final merged CI, exact release identifiers and individual submissions remain separate gates. Keep final release acceptance open until those gates pass.
 
 ## Documentation
 
