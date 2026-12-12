@@ -1,0 +1,32 @@
+SKY LINK - SCREENSHOT INVENTORY AND REVIEW
+Owner: Feras Zen
+Reviewed: December 11, 2026
+
+18 original image files verified readable and visually reviewed.
+Image dimensions are file pixels, not confirmed CSS viewport sizes.
+Exact capture times, release SHAs and Amplify deployment IDs remain PENDING.
+File modification dates and app Updated/Loaded labels are not capture timestamps.
+Delivery to Darrell was confirmed by Feras; explicit receipt is pending.
+
+[FILE VERIFIED] 01-Public/01-home.png - Home (1193x1017 pixels)
+[FILE VERIFIED] 01-Public/02-arrivals.png - YYZ arrivals (1199x1015 pixels)
+[FILE VERIFIED] 01-Public/03-departures.png - YYZ departures (1209x1007 pixels)
+[FILE VERIFIED] 01-Public/04-about-us.png - About us and team roles (1206x1018 pixels)
+[FILE VERIFIED] 01-Public/05-documentation.png - Project documentation (1210x1003 pixels)
+[FILE VERIFIED] 02-Administration/06-login.png - Empty signed-out login (1206x1023 pixels)
+[FILE VERIFIED] 02-Administration/07-dashboard.png - Administration overview dashboard (1212x1016 pixels)
+[FILE VERIFIED] 02-Administration/08-airports.png - Airport management (1216x1020 pixels)
+[FILE VERIFIED] 02-Administration/09-airlines.png - Airline management (1214x1015 pixels)
+[FILE VERIFIED] 02-Administration/10-aircraft.png - Aircraft management (1187x937 pixels)
+[FILE VERIFIED] 02-Administration/11-gates.png - Gate management (1220x976 pixels)
+[FILE VERIFIED] 02-Administration/12-flights.png - Flight management (1763x1015 pixels)
+[FILE VERIFIED] 03-Validation/13-referenced-delete-rejected.png - Referenced Air Canada deletion rejected and record retained (1210x1021 pixels)
+[FILE VERIFIED] 04-Mobile/14-mobile-home.jpg - Physical-phone Home layout (735x1600 pixels)
+[FILE VERIFIED] 04-Mobile/15-mobile-administration.png - Narrow administration navigation and tickers (370x803 pixels)
+[FILE VERIFIED] 04-Mobile/16-mobile-airlines.png - Narrow airline management (367x800 pixels)
+[FILE VERIFIED] 04-Mobile/17-mobile-arrivals.png - Narrow YYZ arrivals card (370x805 pixels)
+[FILE VERIFIED] 04-Mobile/18-mobile-departures.png - Narrow YYZ departures card (367x797 pixels)
+
+14 is Home only, not ticker proof. Images 15-18 replace the old optional-shot plan.
+Static pictures cannot prove animation, a CRUD sequence or direct reload success.
+Keep original images unchanged. Publish only screenshot evidence and register; do not include the individual reflection document.

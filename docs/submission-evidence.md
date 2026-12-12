@@ -10,9 +10,9 @@ The supplied local recording is approximately 41:25, 853×480, with an audio tra
 
 ## Screenshots
 
-Feras confirmed saving and sending screenshots 01–18 to Darrell. The local evidence folder and ZIP were inspected during the project review and each contained 18 images. The images cover public pages, sign-in/dashboard, five management pages, referenced-delete rejection and mobile views. They are external evidence files, not committed into this repository; no public screenshot download link has been provided. Darrell's receipt has not been independently checked.
+Feras confirmed saving and sending screenshots 01–18 to Darrell. The local evidence folder and ZIP were inspected during the project review and each contained 18 images. The images cover public pages, sign-in/dashboard, five management pages, referenced-delete rejection and mobile views. The originals are now included in the [cloud screenshot evidence index](evidence/cloud-screenshots/README.md), with a reconciled 18-row capture register. Darrell's receipt has not been independently checked.
 
-The capture register still needs accurate filenames, capture details and release identifiers. Do not assign a later SHA/deployment to older screenshots without evidence. Static screenshots do not prove ticker motion, all CRUD operations or server restart recovery.
+The capture register matches all 18 filenames and records image dimensions and file hashes. Unverified capture details and all release identifiers remain explicitly pending. Do not assign a later SHA/deployment to older screenshots without evidence. Static screenshots do not prove ticker motion, all CRUD operations or server restart recovery.
 
 ## Release identity and gates
 
