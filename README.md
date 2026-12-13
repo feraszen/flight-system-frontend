@@ -4,11 +4,20 @@ A full-stack academic Flight Management System built by **Feras Zen** and **Darr
 
 **[Open the cloud application](https://chore-amplify-cloud-deployment.d2jmk986i9inik.amplifyapp.com/)** · **[Backend repository](https://github.com/dralodrec/Flight-Management-System-with-Docker-API-AWS)** · **[Shared Trello board](https://trello.com/b/WACY6XOu)**
 
-> **Submission status — December 11, 2026:** Feras approved Darrell's recorded demonstration and confirmed access to the [shared video](https://drive.google.com/file/d/1krbcV38looweu-BqmkK5VOZJC9i5ZA_8/view?usp=sharing). All [18 screenshots and their register](docs/evidence/cloud-screenshots/README.md) are available on the implementation branch, and Feras confirmed sending them to Darrell. [PR #34](https://github.com/feraszen/flight-system-frontend/pull/34) proposes integrating the complete application and evidence into `main`; **merge and post-merge Actions on main remain pending**. See [submission evidence and remaining gates](docs/submission-evidence.md).
+> **Final submission record — December 13, 2026:** The complete application and 18 screenshots are integrated into `main` through [PR #34](https://github.com/feraszen/flight-system-frontend/pull/34). The verified submission baseline is `9641bfdbf103efff050af93e5b4f61ae77a109cb`; both frontend repositories resolved to that SHA at final verification. [Frontend CI #95](https://github.com/feraszen/flight-system-frontend/actions/runs/48924711295) passed on that exact main commit. Later documentation commits have their own Actions results and do not change the recorded production identifiers below.
 
-Canonical `/arrivals`, `/about` and `/documentation` passed direct opening and browser reload after the Amplify Rewrite update. Use these URLs **without a trailing slash**; `/arrivals/` separately returned 404. Feras confirmed administrator login works. These results do not confirm the final deployed frontend/backend SHAs or Amplify deployment ID, which remain pending Darrell's confirmation.
+Feras approved the [demonstration video](https://drive.google.com/file/d/1krbcV38looweu-BqmkK5VOZJC9i5ZA_8/view?usp=sharing), confirmed access to its shared link, and confirmed reviewing all [18 screenshots and their register](docs/evidence/cloud-screenshots/README.md). The screenshot Trello card is completed. Instructor/anonymous access and the individual Teams submission must still be checked separately.
 
-Deployment 6 acceptance and the recording's display of Deployment 7 are historical evidence, not an inferred identifier for the current release. Deployment through Darrell's integration branch does not automatically update this repository's `main`.
+| Production identifier | Recorded value and evidence |
+|---|---|
+| Deployed frontend SHA | `f17782c2aae73a7e28b1208faba66b1e5a29bdc2` — Darrell confirmation and supplied Amplify console screenshot |
+| Backend EC2 source SHA | `224ab90d8c8328ec4bbace30edc9f35cf039a614` — Darrell confirmation; EC2 was not independently inspected |
+| Amplify deployment | **8 — SUCCEED**, completed **December 11, 2026, 22:10:38 UTC** — Darrell confirmation and supplied console screenshot |
+| Deployment branch | `chore/amplify-cloud-deployment` in Darrell's frontend fork |
+
+The repository baseline and deployed frontend have different SHAs; they must not be presented as the same revision. Deployment 6 and the recording's display of Deployment 7 are historical evidence. Do not retrospectively assign Deployment 8 to earlier screenshots or the recording. Preserve the agreed cloud version; this documentation update does not request or trigger a manual AWS deployment.
+
+Canonical `/arrivals`, `/about` and `/documentation` passed independent direct opening and browser reload without trailing slashes. Feras confirmed administrator login and cloud acceptance testing. Darrell reports seven tested routes return HTTP 200. The previously failing `/arrivals/` variant was not independently retested in the final verification. See the [submission evidence record](docs/submission-evidence.md).
 
 ## Features
 
@@ -59,15 +68,15 @@ The frontend uses React, Vite and React Router; tests use Vitest/Testing Library
 
 ## Run locally
 
-Use **Node.js 24**, npm and Git. For the current green application before its full PR chain reaches `main`, clone the implementation branch:
+Use **Node.js 24**, npm and Git. Clone the complete application from `main`:
 
 ```bash
-git clone --branch docs/cloud-screenshot-evidence https://github.com/feraszen/flight-system-frontend.git
+git clone --branch main https://github.com/feraszen/flight-system-frontend.git
 cd flight-system-frontend
 npm ci
 ```
 
-If you already have the repository, preserve your changes before switching branches. Use the reviewed integration branch once the team completes the merges.
+If you already have the repository, preserve your changes before switching branches. The submission baseline can be inspected at commit `9641bfdbf103efff050af93e5b4f61ae77a109cb`.
 
 ### Option A — use the deployed API
 
@@ -131,7 +140,7 @@ npm run test:e2e
 
 To use installed Chrome instead of Playwright Chromium, set `$env:PLAYWRIGHT_CHANNEL='chrome'` before the browser command. Windows runner cleanup can remain open after cases are reported; check the final CI result separately.
 
-**Verified source-branch CI:** [Frontend CI #88](https://github.com/feraszen/flight-system-frontend/actions/runs/48895781254) passed lint, coverage tests, production build, dependency audit, browser tests and Docker smoke testing for `4687837a7de027f75ff57bebc2bb696de2cb999b`. The documented implementation has 181 unit/component tests. This result precedes the current documentation update and is not a successful post-merge `main` run. PR #34 review, merge and CI on the resulting main commit remain pending.
+**Verified final-baseline CI:** [Frontend CI #95](https://github.com/feraszen/flight-system-frontend/actions/runs/48924711295) passed lint, coverage tests, production build, dependency audit, browser tests and Docker smoke testing on main commit `9641bfdbf103efff050af93e5b4f61ae77a109cb`. The documented implementation has 181 unit/component tests. [Post-merge CI #92](https://github.com/feraszen/flight-system-frontend/actions/runs/48923418525) and [MySQL authentication/persistence run #8](https://github.com/feraszen/flight-system-frontend/actions/runs/48923418480) also passed on the preceding integration commit. These are commit-specific results; check Actions for subsequent documentation commits separately.
 
 Fixture tests verify frontend behavior; they do not prove real MySQL persistence or cloud recovery. The optional real-service GET test requires the separately configured local API/demo data and is not part of routine CI:
 
@@ -159,13 +168,13 @@ Set `API_UPSTREAM` to the actual backend service root **without `/api`** when us
 
 - **Frontend:** [AWS Amplify application](https://chore-amplify-cloud-deployment.d2jmk986i9inik.amplifyapp.com/).
 - **API:** `https://d1xef1cm8smnyi.cloudfront.net/api`.
-- **Infrastructure:** Darrell reported the EC2/RDS/CloudFront backend deployment and Amplify integration. The exact final deployed frontend/backend SHAs and Amplify deployment ID must be recorded for submission.
+- **Infrastructure:** Darrell confirmed EC2/RDS/CloudFront backend deployment and Amplify integration. Deployment 8 and its frontend/backend identifiers are recorded above with their evidence sources.
 - **Build:** `amplify.yml` installs dependencies, runs lint/tests and builds `dist`. Keep both API environment values pointing to the HTTPS API root including `/api`.
 - **Routing:** retain the Amplify SPA rewrite for deep links. The application source now renders green Home at `/`; no hosting redirect to `/preview/home` is required.
 
 Local CRUD, authentication, reference rejection and restart retention were confirmed by Feras. Earlier cloud CRUD acceptance is recorded separately in [December 7 evidence](docs/cloud-acceptance-2026-12-07.md). On December 8, Feras confirmed the redesigned deployed site opens successfully; that confirmation alone is not a repeat of every cloud CRUD scenario.
 
-December 9 authenticated acceptance is Feras-confirmed for login, all five CRUD/reload flows, board propagation, referenced deletion and logout. See [Deployment 6 acceptance and limits](docs/cloud-acceptance-2026-12-09.md). Screenshots by Feras have been sent and Darrell's video is approved, with link access confirmed by Feras. Canonical direct-route reload acceptance has passed for `/arrivals`, `/about` and `/documentation` without trailing slashes. Reviewed `main` integration through PR #34, post-merge CI, exact release identifiers and individual submissions remain pending; `/arrivals/` is a separate unresolved variant. Keep final release acceptance open until those gates pass.
+December 9 authenticated acceptance is Feras-confirmed for login, all five CRUD/reload flows, board propagation, referenced deletion and logout. See [Deployment 6 acceptance and limits](docs/cloud-acceptance-2026-12-09.md). Screenshots by Feras have been sent and Darrell's video is approved, with link access confirmed by Feras. Canonical direct-route reload acceptance has passed for `/arrivals`, `/about` and `/documentation` without trailing slashes. PR #34 integration and final-baseline main CI are complete, and Deployment 8 identifiers are recorded above. PR #34 was merged under Feras's explicit exception to waiting for teammate review; no formal Darrell approval is claimed. The final individual Teams submission remains a separate student action. Historical capture metadata and the unverified trailing-slash variant remain disclosed limitations.
 
 ## Documentation
 
@@ -190,7 +199,8 @@ Entity integration guides: [Airport](docs/airport-api-integration.md), [Airline]
 Use short-lived branches, small PRs, successful GitHub Actions and teammate review before merging. Keep frontend and backend repositories separate. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 - [Local Version 0 milestone — Completed](https://trello.com/c/lkm4QKgy/16-local-version-0-integrate-react-api-and-mysql).
-- [Redesigned cloud acceptance and evidence — Testing](https://trello.com/c/NqaWVTNv/18-sky-link-interactive-administration-redesign-five-management-pages).
+- [Final cloud screenshots — Completed](https://trello.com/c/fpXW15kB/19-final-cloud-screenshots-feras).
+- [Final cloud routing and release freeze — Completed](https://trello.com/c/CtY7GIBQ/21-final-cloud-routing-and-release-freeze-darrell-feras).
 
 © 2026 **Sky Link SMART AIRPORT & TRAVEL MANAGEMENT**. An academic software development project. The in-app contact details and social buttons are demonstration content; this project does not claim a commercial travel service.
 
